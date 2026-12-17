@@ -22,6 +22,7 @@ from sector import Terrain, make_lift, select_routes, shape_snow, spawn_on_piste
 from height_reference import apply_reference
 from snowpark import direction, make_park, rail_frame, sculpt_park
 from buildings import add_buildings_to_preview, make_buildings
+from buildings_v2 import make_detailed_buildings
 
 ROOT = Path(__file__).resolve().parents[1]
 DEM_PATH = ROOT / "data" / "raw" / "Copernicus_DSM_COG_10_S34_00_W071_00_DEM.tif"
@@ -151,7 +152,7 @@ def snow_masks(terrain, powder, mask_w, flow_w):
 
 
 def make_map(cfg, terrain, base_y, size_y, raw, snow, flow, objects, spawns,
-             custom_objects=None, mesh_library=None):
+             custom_objects=None, mesh_library=None, texture_library=None):
     first = spawns[0]
     sx, sz = cfg["sector"]["size_m"]
     custom_objects = custom_objects or []
@@ -175,7 +176,7 @@ def make_map(cfg, terrain, base_y, size_y, raw, snow, flow, objects, spawns,
         "allow-background-mountains": True, "override-time": False, "day-time": 0.0, "sun-angle": 0.0,
         "chunks-count": 1, "chunks": {"value-0": chunk},
         "spawnpoints-count": len(spawns), "spawnpoints": {f"value-{i}": s for i, s in enumerate(spawns)},
-        "mesh-library": mesh_library, "texture-library": {},
+        "mesh-library": mesh_library, "texture-library": texture_library or {},
     }
 
 
@@ -335,8 +336,14 @@ def main():
             crossfalls.append(angles)
             record["crossfall_p90_deg"] = round(float(np.percentile(angles, 90)), 2)
     snow, flow = snow_masks(terrain, powder, sector["mask_resolution"], sector["flow_resolution"])
-    custom_objects, mesh_library, building_records, building_style = make_buildings(
-        terrain, powder, sector, pistes, lifts, starts)
+    if sector.get("building_style", {}).get("generator") == 2:
+        (custom_objects, mesh_library, texture_library,
+         building_records, building_style) = make_detailed_buildings(
+            terrain, powder, sector, pistes, lifts, starts)
+    else:
+        custom_objects, mesh_library, building_records, building_style = make_buildings(
+            terrain, powder, sector, pistes, lifts, starts)
+        texture_library = {}
     objects, lift_records = zip(*(make_lift(terrain, sector, lift) for lift in lifts))
     spawns = [spawn_on_piste(terrain, sector, l.name, *starts[l.name]) for l in lifts]
     if "snowpark" in sector:
@@ -344,7 +351,8 @@ def main():
         objects = [*objects, *rails]
         spawns.append(park_spawn)
     data = make_map(cfg, terrain, base_y, size_y, r16.tobytes(), snow, flow, objects, spawns,
-                    custom_objects=custom_objects, mesh_library=mesh_library)
+                    custom_objects=custom_objects, mesh_library=mesh_library,
+                    texture_library=texture_library)
     xmin, zmin, xmax, zmax = terrain.bounds.bounds
     info = {
         "sector": sector["name"], "map_id": data["id"], "mod_version": data["mod-version"],

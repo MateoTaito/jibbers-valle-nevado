@@ -15,7 +15,7 @@ import shapely
 from PIL import Image
 from scipy.ndimage import map_coordinates
 from scipy.spatial.transform import Rotation
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, Polygon
 
 
 def decode_blob(b64: str) -> bytes:
@@ -394,6 +394,231 @@ def check_buildings(ch, heights, alpha, mesh_library, sector, surface, spawns, n
     return objects
 
 
+def _box_poly(cx, cz, sx, sz, yaw_deg):
+    a = math.radians(yaw_deg)
+    c, s = math.cos(a), math.sin(a)
+    pts = []
+    for lx, lz in ((-sx/2, -sz/2), (sx/2, -sz/2), (sx/2, sz/2), (-sx/2, sz/2)):
+        pts.append((cx + lx*c + lz*s, cz - lx*s + lz*c))
+    return Polygon(pts)
+
+
+def _euler_matrix(rot):
+    rx, ry, rz = (math.radians(v) for v in rot)
+    Rx = np.array([[1, 0, 0], [0, math.cos(rx), -math.sin(rx)],
+                   [0, math.sin(rx), math.cos(rx)]])
+    Ry = np.array([[math.cos(ry), 0, math.sin(ry)], [0, 1, 0],
+                   [-math.sin(ry), 0, math.cos(ry)]])
+    Rz = np.array([[math.cos(rz), -math.sin(rz), 0],
+                   [math.sin(rz), math.cos(rz), 0], [0, 0, 1]])
+    return Ry @ Rx @ Rz
+
+
+def _same_material(a, b, tol=1e-6):
+    """Compare the map material fields. A Unity re-export also carries default
+    extra-props/keywords of CustomObjectLit, which are harmless if inactive."""
+    extras = {"extra-props", "keywords-count", "keywords"}
+    core = {k: v for k, v in a.items() if k not in extras}
+    if set(core) != set(b):
+        return False
+    for k in b:
+        va, vb = core[k], b[k]
+        if isinstance(va, bool) or isinstance(vb, bool):
+            if va != vb:
+                return False
+        elif isinstance(va, (int, float)) and isinstance(vb, (int, float)):
+            if abs(va - vb) > tol:
+                return False
+        elif va != vb:
+            return False
+    ext = a.get("extra-props")
+    if ext is not None:
+        if not isinstance(ext, dict):
+            return False
+        for flag in ("_UseOverlay", "_UseLiquid", "_UseWindSway", "_UseMovingParts",
+                     "_EmissionPulse", "_EmissionFlicker"):
+            if flag in ext:
+                val = ext[flag]
+                if isinstance(val, dict):
+                    val = val.get("v", val.get("floatValue", 0.0))
+                if isinstance(val, (int, float)) and abs(val) > 1e-6:
+                    return False
+    return True
+
+
+def check_detailed_buildings(d, ch, mesh_library, texture_library, sector_cfg,
+                             surface, spawns, native_lines):
+    """Validate the textured landmark buildings and their colliders/foundations."""
+    from buildings_v2 import _material_dict, WEDGE_LOW
+
+    zones = sector_cfg["building_zones"]
+    style = sector_cfg["building_style"]
+    expected = [b for z in zones for b in z["buildings"]]
+    assert style.get("generator") == 2
+    assert len(expected) == 9, "Se esperaban nueve edificios detallados"
+    objects = list(ch["custom-objects"].values())
+    assert ch["custom-objects-count"] == len(ch["custom-objects"]) == len(expected)
+
+    prefix = style["texture_prefix"]
+    mesh_roles = {
+        style["mesh_box"]: "box", style["mesh_roof"]: "roof",
+        style["mesh_gable"]: "gable", style["mesh_wedge"]: "wedge",
+    }
+    assert set(mesh_library) == set(mesh_roles), "Mallas de edificios inesperadas"
+    decoded = {}
+    for key, role in mesh_roles.items():
+        verts, norms, tris = _decode_building_mesh(key, mesh_library[key])
+        if role == "box":
+            assert np.allclose(verts.min(0), [-.5, -.5, -.5]) and \
+                   np.allclose(verts.max(0), [.5, .5, .5])
+        elif role == "roof":
+            assert np.allclose(verts.min(0), [-.5, -0.045, -.5]) and \
+                   np.allclose(verts.max(0), [.5, 1, .5])
+        elif role == "gable":
+            assert np.allclose(verts.min(0), [-.5, 0, -.5]) and \
+                   np.allclose(verts.max(0), [.5, 1, .5])
+        else:
+            assert np.allclose(verts.min(0), [-.5, 0, -.5]) and \
+                   np.allclose(verts.max(0), [.5, 1, .5])
+        decoded[key] = (verts, norms, tris)
+
+    expected_textures = set()
+    for spec in style["materials"].values():
+        for k in ("texture", "emission_texture"):
+            if spec.get(k):
+                expected_textures.add(prefix + spec[k])
+    assert set(texture_library) == expected_textures, "Texturas de fachada inesperadas"
+    for key, tex in texture_library.items():
+        assert tex["format"] == 4 and tex["encoding"] == "png", f"{key}: formato"
+        assert tex["linear"] is False and tex["width"] > 16 and tex["height"] > 16
+        png = decode_blob(tex["data"])
+        im = Image.open(io.BytesIO(png))
+        assert im.format == "PNG" and im.size == (tex["width"], tex["height"])
+        arr = np.asarray(im.convert("RGB"))
+        assert arr.std() > 1.0, f"{key}: textura plana"
+
+    expected_mats = {name: _material_dict(spec, prefix)
+                     for name, spec in style["materials"].items()}
+    used_mats = set()
+    used_mesh = set()
+    seen_obj_keys = set()
+    total_parts = total_colliders = 0
+    footprints = []
+    for spec in expected:
+        x, z = map(float, spec["center_xz"])
+        yaw = float(spec.get("yaw", 0.0))
+        width, depth = map(float, spec["size_m"])
+        wall, roof_h = float(spec["wall_m"]), float(spec["roof_m"])
+        cand = [(o, k) for k, o in zip(ch["custom-objects"].keys(), objects)
+                if abs(o["position-x"] - x) < 0.01 and abs(o["position-z"] - z) < 0.01]
+        assert len(cand) == 1, f"{spec['name']}: objeto ausente o duplicado"
+        obj, obj_key = cand[0]
+        assert obj_key not in seen_obj_keys
+        seen_obj_keys.add(obj_key)
+        assert obj["surface-type"] == 0 and not obj["timed-visibility"]
+        assert np.allclose(xyz(obj, "scale"), 1)
+        assert np.allclose(xyz(obj, "rotation")[[0, 2]], 0, atol=1e-3)
+        assert abs(math.remainder(obj["rotation-y"] - yaw, 360)) < 0.02
+        base_y = obj["position-y"]
+        assert obj["parts-count"] == len(obj["parts"]) >= 6
+        assert obj["colliders-count"] == len(obj["colliders"]) >= 1
+        parts = list(obj["parts"].values())
+        meshes_here = set()
+        top_y = -math.inf
+        for part in parts:
+            mk = part["mesh"]
+            assert mk in decoded, f"{spec['name']}: malla desconocida {mk}"
+            meshes_here.add(mk)
+            used_mesh.add(mk)
+            assert part["materials-count"] == 1 and len(part["materials"]) == 1
+            mat = part["materials"]["value-0"]
+            matched = [name for name, exp in expected_mats.items()
+                       if _same_material(mat, exp)]
+            assert matched, f"{spec['name']}: material inesperado"
+            used_mats.add(matched[0])
+            for tk in ("base-tex", "metallic-tex", "roughness-tex", "normal-tex", "emission-tex"):
+                ref = mat.get(tk) or ""
+                assert ref == "" or ref in texture_library
+            assert mat["render-mode"] == 0 and mat["cull-mode"] == 2 and mat["lit"]
+            assert 0.0 <= mat["metallic"] <= 1.0 and 0.0 <= mat["smoothness"] <= 1.0
+            scale = xyz(part, "local-scale")
+            assert np.all(np.isfinite(scale)) and np.all(scale > 0.01)
+            rot = xyz(part, "local-rotation")
+            pos = xyz(part, "local-position")
+            assert np.all(np.isfinite(pos)) and np.all(np.isfinite(rot))
+            verts_l = decoded[mk][0]
+            world = (verts_l * scale) @ _euler_matrix(rot).T + pos
+            assert np.isfinite(world).all()
+            top_y = max(top_y, float(world[:, 1].max()))
+            assert world[:, 1].min() >= base_y - 0.35
+            assert world[:, 1].max() <= base_y + wall + roof_h + 10.0
+            assert abs(world[:, 0] - x).max() <= max(width, depth)/2 + 9.0
+            assert abs(world[:, 2] - z).max() <= max(width, depth)/2 + 9.0
+        assert top_y >= base_y + wall + roof_h - 0.5, f"{spec['name']}: altura insuficiente"
+        total_parts += len(parts)
+        col_polys = []
+        col_tops = []
+        for col in obj["colliders"].values():
+            assert col["shape"] == 0 and col["surface-type"] == 0
+            assert col["mesh-ref"] == "" and col["direction"] == 0
+            assert np.allclose(xyz(col, "local-scale"), 1, atol=1e-5)
+            assert np.allclose(xyz(col, "local-rotation")[[0, 2]], 0, atol=1e-3)
+            assert abs(math.remainder(col["local-rotation-y"] - yaw, 360)) < 0.02
+            size = xyz(col, "size")
+            assert np.all(size > 0.1)
+            centre = xyz(col, "local-position")
+            assert abs((centre[1] - size[1]/2) - base_y) < 0.03, "Colisión no apoyada en la base"
+            col_polys.append(_box_poly(centre[0], centre[2], size[0], size[2], yaw))
+            col_tops.append(centre[1] + size[1]/2)
+        total_colliders += len(col_polys)
+        from shapely.ops import unary_union
+        col_union = unary_union(col_polys)
+        wall_poly = _box_poly(x, z, width, depth, yaw)
+        assert col_union.area >= 0.80 * width * depth, f"{spec['name']}: colisión incompleta"
+        assert col_union.difference(wall_poly.buffer(6.0)).area < 0.5, "Colisión demasiado grande"
+        col_top = max(col_tops)
+        # Foundation and free-wall checks over the collider footprint.
+        boundary = LineString(col_union.exterior.coords).segmentize(0.8)
+        bx, bz = shapely.get_coordinates(boundary).T
+        xmin, zmin, xmax, zmax = col_union.bounds
+        xs, zs = np.meshgrid(np.linspace(xmin, xmax, 9), np.linspace(zmin, zmax, 7))
+        inside = shapely.contains_xy(col_union, xs, zs)
+        pts = np.column_stack([np.r_[bx, xs[inside]], np.r_[bz, zs[inside]]])
+        snow = np.array([surface(px, pz)[0] for px, pz in pts])
+        snow_min, snow_max = float(snow.min()), float(snow.max())
+        assert base_y <= snow_min - 0.08, f"{spec['name']}: base por encima de la nieve"
+        assert snow_min - base_y <= 2.0, f"{spec['name']}: cimentación demasiado profunda"
+        assert col_top >= snow_max + 0.65, f"{spec['name']}: muro enterrado"
+        for line in native_lines:
+            assert wall_poly.distance(line) > 10.0, f"{spec['name']} junto a un andarivel"
+        for sp in spawns.values():
+            sx, sz = sp["position-x"], sp["position-z"]
+            ys = math.radians(sp["rotation-y"])
+            fwd = np.array([math.sin(ys), math.cos(ys)])
+            launch = LineString([(sx, sz), (sx, sz) + 25*fwd])
+            assert wall_poly.distance(Point(sx, sz)) > 8.0, f"{spec['name']} junto a {sp['name']}"
+            assert wall_poly.distance(launch) > 6.0, f"{spec['name']} bloquea {sp['name']}"
+        footprints.append(col_union)
+        print(f"  {spec['name']}: {width:g}×{depth:g} m, {len(parts)} partes, "
+              f"{len(col_polys)} colliders, nieve {snow_min:.2f}..{snow_max:.2f} m, "
+              f"base {base_y - snow_min:.2f} m bajo mínima, muro libre {col_top - snow_max:.2f} m")
+    for i, a in enumerate(footprints):
+        for b in footprints[i+1:]:
+            assert a.distance(b) > 1.5, "Edificios solapados"
+    expected_mesh_keys = set(mesh_roles)
+    assert used_mesh == expected_mesh_keys, "No se usaron todas las mallas"
+    assert used_mats == set(expected_mats), "No se usaron todos los materiales"
+    referenced = set()
+    for spec_val in expected_mats.values():
+        for k in ("base-tex", "metallic-tex", "roughness-tex", "normal-tex", "emission-tex"):
+            if spec_val.get(k):
+                referenced.add(spec_val[k])
+    assert referenced == set(texture_library), "Texturas sin usar"
+    print(f"  Total edificios detallados: {len(expected)} objetos, {total_parts} partes, "
+          f"{total_colliders} colliders, {len(used_mesh)} mallas, "
+          f"{len(texture_library)} texturas, {len(used_mats)} materiales.")
+
+
 def main(path: Path):
     d = json.loads(path.read_text())
     required = ["id", "name", "version", "mod-version", "author", "chunks", "spawnpoints"]
@@ -430,16 +655,20 @@ def main(path: Path):
               f"custom={ch['custom-objects-count']} trees={ch['tree-prototypes-count']} repeats={ch['repeats']}")
         assert ch["snow-mask-4channel"]
         heights = ch["position-y"] + arr.astype(float) * (ch["size-y"]/65535)
-        decorated = d["id"] in ("valle-nevado-prado-14", "valle-nevado-prado-15", "valle-nevado-prado-16")
+        decorated = d["id"] in ("valle-nevado-prado-14", "valle-nevado-prado-15",
+                                "valle-nevado-prado-16", "valle-nevado-prado-17")
         park = decorated
         station_exits = park or d["id"] == "valle-nevado-prado-13"
         check_placements(ch, heights, alpha, d["spawnpoints"],
                          station_exits or d["id"] == "valle-nevado-prado-12", station_exits, park)
-        if d["id"] in ("valle-nevado-prado-15", "valle-nevado-prado-16"):
+        has_buildings = d["id"] in ("valle-nevado-prado-15", "valle-nevado-prado-16",
+                                    "valle-nevado-prado-17")
+        if has_buildings:
             sector_cfg = json.loads(Path(__file__).with_name("prado15.json").read_text())["sector"]
-            if d["id"] == "valle-nevado-prado-16":
+            if d["id"] in ("valle-nevado-prado-16", "valle-nevado-prado-17"):
                 sector_cfg.update(json.loads(Path(__file__).with_name("prado16.json").read_text())["sector"])
-            assert d["mesh-library"] and not d["texture-library"]
+            if d["id"] == "valle-nevado-prado-17":
+                sector_cfg.update(json.loads(Path(__file__).with_name("prado17.json").read_text())["sector"])
             origin = xyz(ch)
             size = xyz(ch, "size")
             def surface(x, z):
@@ -457,15 +686,21 @@ def main(path: Path):
                 lift = obj["lift"]
                 posts = [base + xyz(lift["masts"], f"value-{i}") for i in range(lift["masts-count"])]
                 native_lines.append(LineString([q[[0, 2]] for q in [base, *posts, base + xyz(lift, "end-position")]]))
-            print("  Edificios de óxido:")
-            check_buildings(ch, heights, alpha, d["mesh-library"], sector_cfg,
-                            surface, d["spawnpoints"], native_lines)
+            if d["id"] == "valle-nevado-prado-17":
+                assert d["mesh-library"] and d["texture-library"]
+                print("  Edificios detallados:")
+                check_detailed_buildings(d, ch, d["mesh-library"], d["texture-library"],
+                                         sector_cfg, surface, d["spawnpoints"], native_lines)
+            else:
+                assert d["mesh-library"] and not d["texture-library"]
+                print("  Edificios de óxido:")
+                check_buildings(ch, heights, alpha, d["mesh-library"], sector_cfg,
+                                surface, d["spawnpoints"], native_lines)
         elif d["id"] not in ("valle-nevado-prado-12", "valle-nevado-prado-13"):
-            assert ch["custom-objects-count"] == 0 and not d["mesh-library"]
-        if d["id"] == "valle-nevado-prado-16":
+            assert ch["custom-objects-count"] == 0 and not d["mesh-library"] and not d["texture-library"]
+        if d["id"] in ("valle-nevado-prado-16", "valle-nevado-prado-17"):
             print("  Velocidades de salida:")
-            check_spawn_velocities(d["spawnpoints"], json.loads(
-                Path(__file__).with_name("prado16.json").read_text())["sector"])
+            check_spawn_velocities(d["spawnpoints"], sector_cfg)
     print("OK")
 
 

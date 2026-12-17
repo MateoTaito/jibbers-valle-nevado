@@ -1,0 +1,78 @@
+{
+  "base_config": "prado16.json",
+  "map": {
+    "id": "valle-nevado-prado-17",
+    "name": "Valle Nevado - Prado 1.7",
+    "output_subdir": "prado-1.7",
+    "mod_version": "1.7"
+  },
+  "sector": {
+    "building_style": {
+      "generator": 2,
+      "texture_prefix": "ValleNevado/Generated/valle-nevado-prado-17_",
+      "mesh_box": "ValleNevado/Generated/valle-nevado-prado-17_BuildingWall",
+      "mesh_roof": "ValleNevado/Generated/valle-nevado-prado-17_GableRoof",
+      "mesh_gable": "ValleNevado/Generated/valle-nevado-prado-17_GableWall",
+      "mesh_wedge": "ValleNevado/Generated/valle-nevado-prado-17_SlopedTower",
+      "overhang_m": 0.95,
+      "foundation_m": 0.40,
+      "materials": {
+        "facade_hotel_tower": {"texture": "FacadeHotelTower", "metallic": 0.15, "smoothness": 0.25},
+        "facade_hotel_wing": {"texture": "FacadeHotelWing", "metallic": 0.12, "smoothness": 0.24},
+        "facade_hotel_podium": {"texture": "FacadeHotelPodium", "metallic": 0.12, "smoothness": 0.26},
+        "facade_hotel_stair": {"texture": "FacadeHotelStair", "metallic": 0.18, "smoothness": 0.26},
+        "facade_chalet": {"texture": "FacadeChalet", "metallic": 0.10, "smoothness": 0.22},
+        "facade_bajo_lodge": {"texture": "FacadeBajoLodge", "metallic": 0.08, "smoothness": 0.22},
+        "facade_bajo_annex": {"texture": "FacadeBajoAnnex", "metallic": 0.08, "smoothness": 0.22},
+        "facade_bajo_hut": {"texture": "FacadeBajoHut", "metallic": 0.08, "smoothness": 0.22},
+        "facade_bajo_bay": {"texture": "FacadeBajoBay", "metallic": 0.08, "smoothness": 0.24},
+        "facade_plaza_base": {"texture": "FacadePlazaBase", "metallic": 0.05, "smoothness": 0.20},
+        "facade_plaza_main": {"texture": "FacadePlazaMain", "metallic": 0.10, "smoothness": 0.23},
+        "facade_plaza_bay": {"texture": "FacadePlazaBay", "metallic": 0.10, "smoothness": 0.24},
+        "facade_plaza_bay_base": {"texture": "FacadePlazaBayBase", "metallic": 0.05, "smoothness": 0.22},
+        "facade_plaza_gallery": {"texture": "FacadePlazaGallery", "metallic": 0.08, "smoothness": 0.22},
+        "facade_plaza_white": {"texture": "FacadePlazaWhite", "metallic": 0.04, "smoothness": 0.18},
+        "facade_plaza_annex": {"texture": "FacadePlazaAnnex", "metallic": 0.10, "smoothness": 0.22},
+        "facade_gable_wood": {"texture": "FacadeGableWood", "metallic": 0.08, "smoothness": 0.20},
+        "window_glass": {"texture": "WindowGlass", "metallic": 0.15, "smoothness": 0.55},
+        "roof_dark": {"texture": "RoofDark", "metallic": 0.25, "smoothness": 0.26},
+        "roof_snow": {"texture": "RoofSnow", "metallic": 0.0, "smoothness": 0.12},
+        "screen_led": {"texture": "ScreenLed", "emission_from_base": true,
+                        "emission_color": [0.60, 0.60, 0.60, 1.0],
+                        "metallic": 0.0, "smoothness": 0.35},
+        "sign_blue": {"texture": "SignBlue", "metallic": 0.10, "smoothness": 0.30},
+        "banner_blue": {"texture": "BannerBlue", "metallic": 0.0, "smoothness": 0.22},
+        "trim_dark": {"base_color": [0.115, 0.085, 0.065, 1.0], "metallic": 0.20, "smoothness": 0.26},
+        "deck_wood": {"base_color": [0.295, 0.175, 0.105, 1.0], "metallic": 0.06, "smoothness": 0.20},
+        "orange_panel": {"base_color": [0.62, 0.205, 0.075, 1.0], "metallic": 0.18, "smoothness": 0.26},
+        "opening_dark": {"base_color": [0.035, 0.038, 0.048, 1.0], "metallic": 0.10, "smoothness": 0.45}
+      }
+    },
+    "building_zones": [
+      {
+        "name": "Bajo Cero",
+        "buildings": [
+          {"name": "Refugio Bajo Cero", "type": "bajocero_lodge", "center_xz": [-204, 622.5], "yaw": -8, "front_z": -1, "size_m": [30, 13], "wall_m": 6.3, "roof_m": 2.8},
+          {"name": "Anexo Bajo Cero", "type": "bajocero_annex", "center_xz": [-235, 619], "yaw": -8, "front_z": -1, "size_m": [14, 11], "wall_m": 4.2, "roof_m": 2.2},
+          {"name": "Cabaña Bajo Cero", "type": "bajocero_hut", "center_xz": [-174, 629], "yaw": 6, "front_z": -1, "size_m": [11, 9], "wall_m": 3.6, "roof_m": 1.8}
+        ]
+      },
+      {
+        "name": "Hotel Vaivén",
+        "buildings": [
+          {"name": "Hotel ala oeste", "type": "hotel_wing", "center_xz": [94, -68], "yaw": 0, "front_z": 1, "size_m": [16, 12], "wall_m": 9.4, "roof_m": 2.8},
+          {"name": "Hotel cuerpo central", "type": "hotel_tower", "center_xz": [120, -71], "yaw": 0, "front_z": 1, "size_m": [26, 14], "wall_m": 16.0, "roof_m": 5.5},
+          {"name": "Hotel ala este", "type": "hotel_chalet", "center_xz": [146, -71], "yaw": -3, "front_z": 1, "size_m": [17, 12], "wall_m": 8.0, "roof_m": 4.2}
+        ]
+      },
+      {
+        "name": "Plaza de la Góndola",
+        "buildings": [
+          {"name": "Pabellón de la plaza", "type": "plaza_main", "center_xz": [-223, -440], "yaw": 0, "front_z": 1, "size_m": [32, 14], "wall_m": 8.0, "roof_m": 2.8},
+          {"name": "Ala oeste de la plaza", "type": "plaza_gallery", "center_xz": [-254, -399], "yaw": 0, "front_z": 1, "size_m": [15, 30], "wall_m": 6.2, "roof_m": 2.4},
+          {"name": "Anexo de la plaza", "type": "plaza_annex", "center_xz": [-192, -426], "yaw": 0, "front_z": 1, "size_m": [15, 10], "wall_m": 5.0, "roof_m": 3.4}
+        ]
+      }
+    ]
+  }
+}

@@ -2,8 +2,16 @@
 
 Cambios del mapa y del proyecto. Las versiones del mapa siguen el campo
 `mod_version` alcanzado por la salida en `output/` (`tools/config.json` =
-1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3; `tools/prado14.json` = 1.4; `tools/prado15.json` = 1.5; `tools/prado16.json` = 1.6). La versión de formato
+1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3; `tools/prado14.json` = 1.4; `tools/prado15.json` = 1.5; `tools/prado16.json` = 1.6; `tools/prado17.json` = 1.7). La versión de formato
 (`version: 0.5` de Jibbers Map Tools) es independiente.
+
+## 1.7 — 2026-12-17
+
+- Nueve edificios rediseñados como composiciones aproximadas a partir de las ocho imágenes de referencia `resources/Hotel_vista_*.png` y `resources/Vista_*.png`.
+- **Bajo Cero:** refugio de madera con cubierta de nieve, ventanal mirador, chimeneas, terraza con barandilla, banderines azules y kiosco naranja; anexo bajo y cabaña con porche. **Hotel Vaivén:** torre de 21,5 m con techo inclinado, podio acristalado, franja de escalera y antenas; ala oeste abuhardillada y chalet con balcón, chimenea y ventanal en el hastial. **Plaza de la Góndola:** pabellón con zócalo de escaparates, bay central, pantalla LED emisiva y ala de ventanas pequeñas; nave con portal oscuro, panel naranja y cartel azul; anexo A-frame con balcón y hastial de madera.
+- Generador `tools/buildings_v2.py` (`building_style.generator = 2`): 4 mallas compartidas, 23 texturas PNG procedurales, 27 materiales `Custom/CustomObjectLit`, 133 partes y 13 `BoxCollider`. Bases de 0,38 a 0,71 m bajo la nieve mínima de la huella y muros libres de 1,4 a 14,7 m.
+- La escena 1.7 persiste las texturas como PNG sRGB con `TextureImporter` y conserva mallas, texturas y materiales al reabrir y reexportar. El validador Python comprueba mallas, texturas, materiales, apoyos, colisiones y despejes; el mapa reexportado pasa el validador y la auditoría (9 objetos, 133 partes, 13 colliders, 4 mallas, 23 texturas).
+- Versiones 1.1–1.6 regeneradas con los mismos SHA-256. Vistas en `output/prado-1.7/edificios.png` y `output/prado-1.7/preview.png`. Pendiente probar el aspecto y la colisión dentro de Jibbers.
 
 ## 1.6 — 2026-12-17
 
