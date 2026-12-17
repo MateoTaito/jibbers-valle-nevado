@@ -1,0 +1,225 @@
+#pragma kernel Curve
+#pragma kernel Mirror
+#pragma kernel Circle
+#pragma kernel MeshStamp
+
+RWTexture2D<float> Heightmap;
+Texture2D<float>   Src;
+
+int2 start;
+int2 end;
+int  res;
+
+float topOverride    = -1;
+float bottomOverride = -1;
+int   mode           = 1;
+
+StructuredBuffer<float> BakedCurve;
+int bakedCurveRes;
+
+StructuredBuffer<float> BakedCrossSection;
+int bakedCrossSectionRes;
+
+float curveWidth;
+float crossSectionDepth;
+float crossSectionSideFlatten;
+float edgeBlend;
+float edgeFalloff;
+int   edgeBlendMode; // 0 = All, 1 = Sides (left/right), 2 = Ends (front/back)
+float startBlend;
+float endBlend;
+
+StructuredBuffer<float> BakedTilt;
+int bakedTiltRes;
+float tiltDepth;
+
+// ── Circle params ────────────────────────────────────────────────────────────
+int2   circleCenter;
+float  circleRadius;
+float  circleHeightOverride; // normalised 0..1, or < 0 = use centre pixel height
+float  circleDepth;
+float2 circleTiltSlope;       // (n.x, n.z) / n.y of the tilt-plane normal; (0,0) = flat
+float  circleTiltHeightScale; // pixel-space rise -> normalised height
+
+// ── Helpers ──────────────────────────────────────────────────────────────────
+float SampleBakedCurve(float t)
+{
+    float fi    = t * (bakedCurveRes - 1);
+    int   lo    = (int)floor(fi);
+    int   hi    = (int)ceil(fi);
+    return lerp(BakedCurve[lo], BakedCurve[hi], frac(fi));
+}
+
+float SampleBakedCrossSection(float t)
+{
+    float fi = t * (bakedCrossSectionRes - 1);
+    int   lo = (int)floor(fi);
+    int   hi = (int)ceil(fi);
+    return lerp(BakedCrossSection[lo], BakedCrossSection[hi], frac(fi));
+}
+
+float SampleBakedTilt(float t)
+{
+    float fi = t * (bakedTiltRes - 1);
+    int   lo = (int)floor(fi);
+    int   hi = (int)ceil(fi);
+    return lerp(BakedTilt[lo], BakedTilt[hi], frac(fi));
+}
+
+// ── Curve kernel ─────────────────────────────────────────────────────────────
+[numthreads(8, 8, 1)]
+void Curve(uint3 id : SV_DispatchThreadID)
+{
+    int x = id.x;
+    int y = id.y;
+    if (x >= res || y >= res) return;
+
+    float2 a = float2(start.x, start.y);
+    float2 b = float2(end.x,   end.y);
+    float2 d = b - a;
+    float  segLen = length(d);
+
+    float2 p   = float2(x, y);
+    float2 dp  = p - a;
+    float2 fwd = normalize(d);
+
+    float ly = dot(dp, fwd);
+    if (ly < 0 || ly > segLen) return;
+
+    float2 right = normalize(float2(fwd.y, -fwd.x));
+    float  lx    = dot(dp, right) + curveWidth * 0.5;
+    if (lx < 0 || lx > curveWidth) return;
+
+    float startH = topOverride    < 0 ? Heightmap[start] : topOverride;
+    float endH   = bottomOverride < 0 ? Heightmap[end]   : bottomOverride;
+
+    float t = saturate(ly / segLen);
+    float flatH  = lerp(startH, endH, t);
+    float curveH = lerp(startH, endH, 1.0 - SampleBakedCurve(t));
+
+    float crossT = saturate(lx / curveWidth);
+    float crossVal = SampleBakedCrossSection(crossT) * crossSectionDepth;
+
+    float tiltVal  = SampleBakedTilt(t);
+    float tiltBias = tiltVal * tiltDepth * (crossT - 0.5);
+
+    float edgeDist = min(crossT, 1.0 - crossT);
+    float sideFade = crossSectionSideFlatten > 0 ? saturate(edgeDist / crossSectionSideFlatten) : 1.0;
+    sideFade = sideFade * sideFade * (3.0 - 2.0 * sideFade);
+
+    float curveResult = lerp(flatH, curveH + crossVal + tiltBias, sideFade);
+
+    float edgeT = min(t, 1.0 - t);
+    float edgeC = min(crossT, 1.0 - crossT);
+    float edge;
+    if (edgeBlendMode == 1)      edge = edgeC;             // Sides (left/right)
+    else if (edgeBlendMode == 2) edge = edgeT;             // Ends (front/back)
+    else                         edge = min(edgeT, edgeC); // All
+    float blend;
+    if (edgeBlend > 0)
+    {
+        float u = saturate(edge / edgeBlend);
+        u = u * u * (3.0 - 2.0 * u);
+        blend = pow(u, edgeFalloff);
+    }
+    else
+    {
+        blend = 1.0;
+    }
+    if (startBlend > 0)
+    {
+        float u = saturate(ly / startBlend);
+        blend *= u * u * (3.0 - 2.0 * u);
+    }
+    if (endBlend > 0)
+    {
+        float u = saturate((segLen - ly) / endBlend);
+        blend *= u * u * (3.0 - 2.0 * u);
+    }
+
+    float original = Heightmap[int2(x, y)];
+    Heightmap[int2(x, y)] = lerp(original, curveResult, blend);
+}
+
+// ── Mirror kernel ─────────────────────────────────────────────────────────────
+[numthreads(8, 8, 1)]
+void Mirror(uint3 id : SV_DispatchThreadID)
+{
+    int x = id.x;
+    int y = id.y;
+    if (x >= res || y >= res) return;
+
+    int mx = x;
+    int my = y;
+    if (mode == 0 || mode == 2) mx = res - 1 - x;
+    if (mode == 1 || mode == 2) my = res - 1 - y;
+
+    Heightmap[int2(x, y)] = Src[int2(mx, my)];
+}
+
+// ── Circle kernel ─────────────────────────────────────────────────────────────
+// radialCurve: t=0 is centre, t=1 is edge, measured IN the tilt plane (footprint
+// contracts along the tilt direction).  h = plane height + curve(t) * circleDepth
+[numthreads(8, 8, 1)]
+void Circle(uint3 id : SV_DispatchThreadID)
+{
+    int x = id.x;
+    int y = id.y;
+    if (x >= res || y >= res) return;
+
+    float2 d    = float2(x, y) - float2(circleCenter.x, circleCenter.y);
+    float  rise = -dot(d, circleTiltSlope);
+    float  dist = sqrt(dot(d, d) + rise * rise);
+    if (dist > circleRadius) return;
+
+    float baseH = circleHeightOverride < 0 ? Heightmap[circleCenter] : circleHeightOverride;
+
+    float t = saturate(dist / circleRadius);
+    float h = baseH + rise * circleTiltHeightScale + SampleBakedCurve(t) * circleDepth;
+
+    float blend = 1.0;
+    if (edgeBlend > 0)
+    {
+        float u = saturate((1.0 - t) / edgeBlend);
+        u = u * u * (3.0 - 2.0 * u);
+        blend = pow(u, edgeFalloff);
+    }
+
+    float original = Heightmap[int2(x, y)];
+    Heightmap[int2(x, y)] = lerp(original, h, blend);
+}
+
+// ── Mesh stamp params ────────────────────────────────────────────────────────
+Texture2D<float>  MeshDepthTex;
+SamplerState      sampler_linear_clamp;   // bilinear filtering, clamp edges
+int2  stampMin;       // top-left corner on heightmap
+int2  stampSize;      // size in heightmap pixels
+float stampFalloff;   // 0..1 fraction of bounds for edge blend
+
+// ── MeshStamp kernel ─────────────────────────────────────────────────────────
+// MeshDepthTex stores normalised terrain height at each texel (0 = no hit).
+// Where the mesh was hit, terrain is set to that height, blended at edges.
+[numthreads(8, 8, 1)]
+void MeshStamp(uint3 id : SV_DispatchThreadID)
+{
+    int x = id.x;
+    int y = id.y;
+    if (x >= res || y >= res) return;
+
+    int2 local = int2(x - stampMin.x, y - stampMin.y);
+    if (local.x < 0 || local.x >= stampSize.x ||
+        local.y < 0 || local.y >= stampSize.y) return;
+
+    float2 uv = (float2(local) + 0.5) / float2(stampSize);
+    float target = MeshDepthTex.SampleLevel(sampler_linear_clamp, uv, 0);
+
+    if (target <= 0) return; // no mesh coverage
+
+    float edgeX = min(uv.x, 1.0 - uv.x);
+    float edgeY = min(uv.y, 1.0 - uv.y);
+    float edge  = min(edgeX, edgeY);
+    float blend = stampFalloff > 0 ? saturate(edge / stampFalloff) : 1.0;
+
+    float current = Heightmap[int2(x, y)];
+    Heightmap[int2(x, y)] = lerp(current, target, blend);
+}

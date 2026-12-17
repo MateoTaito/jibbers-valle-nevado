@@ -1,0 +1,262 @@
+using System.IO;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using Jibbers.MapTools;
+
+namespace ValleNevado.EditorTools
+{
+    /// <summary>
+    /// Imports the generated base .jbrmap with the official fun.jibbers.map-tools
+    /// MapImporter and persists the runtime-created TerrainData, material and mask
+    /// textures as real assets so the scene survives save/reopen.
+    /// </summary>
+    public static class ValleNevadoTools
+    {
+        public const string DefaultMapId = "valle-nevado-prado";
+        const string GeneratedDir = "Assets/ValleNevado/Generated";
+
+        [MenuItem("Jibbers/Valle Nevado/Importar base (valle-nevado-prado)")]
+        public static void ImportBaseMenu()
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                return;
+            ImportBase(DefaultMapId);
+        }
+
+        // Entry point for batchmode:
+        // Unity -batchmode -projectPath ... -executeMethod ValleNevado.EditorTools.ValleNevadoTools.ImportBaseBatch -quit
+        public static void ImportBaseBatch()
+        {
+            ImportBase(DefaultMapId);
+            // Reopen from disk: a valid in-memory preview is not enough if prefab
+            // overrides or the texture references were lost on save.
+            EditorSceneManager.OpenScene($"Assets/Scenes/{DefaultMapId}_base.unity");
+            var exporter = Object.FindFirstObjectByType<MapExporter>();
+            CheckGeometry(exporter);
+            string checkDir = System.Environment.GetEnvironmentVariable("VN_CHECK_EXPORT_DIR");
+            if (!string.IsNullOrEmpty(checkDir))
+                exporter.Export(Path.GetFullPath(checkDir) + Path.DirectorySeparatorChar);
+            EditorApplication.Exit(0);
+        }
+
+        static void CheckGeometry(MapExporter exporter)
+        {
+            var chunk = exporter.chunks[0];
+            var terrain = chunk.terrain;
+            var data = terrain.terrainData;
+            var origin = terrain.transform.position;
+            var mask = chunk.snowMask;
+            var material = terrain.materialTemplate;
+            if (!mask || !chunk.snowMask2 || material.GetTexture("_SnowMask") != mask)
+                throw new InvalidDataException("Faltan las máscaras de nieve en la escena guardada.");
+            float powderMax = material.GetFloat("_PowderMaxHeight");
+            float Clearance(Vector3 p)
+            {
+                float u = (p.x - origin.x) / data.size.x;
+                float v = (p.z - origin.z) / data.size.z;
+                float snow = mask.GetPixelBilinear(u, 1 - v).a * powderMax;
+                return p.y - origin.y - data.GetInterpolatedHeight(u, v) - snow;
+            }
+
+            var lifts = exporter.GetComponentsInChildren<LiftSetup>();
+            var spawns = exporter.GetComponentsInChildren<MapSpawnPoint>();
+            if (lifts.Length == 0 || lifts.Length != spawns.Length)
+                throw new InvalidDataException("Faltan andariveles o puntos de salida.");
+            foreach (var lift in lifts)
+            {
+                lift.Rebuild();
+                var preview = lift.transform.Find("[LiftPreview]");
+                var masts = preview.GetComponentsInChildren<LiftMast>();
+                var obj = lift.GetComponent<MapObject>();
+                float slack = LiftGeometry.GetFloat(obj.parameters, "slack", LiftGeometry.DefaultSlack);
+                var loop = LiftGeometry.BuildLoop(lift.baseStation, lift.topStation, masts, slack);
+                if (loop == null || masts.Length != lift.mastPositions.Count)
+                    throw new InvalidDataException($"No se pudo reconstruir {obj.id}.");
+                float gap = float.PositiveInfinity;
+                for (float d = 0; d < loop.LoopLength; d += 0.5f)
+                    gap = Mathf.Min(gap, Clearance(LiftGeometry.SamplePoint(loop, d)));
+                Debug.Log($"[ValleNevado] {obj.id}: {masts.Length} torres, mínimo cable-nieve {gap:F2} m.");
+                if (gap < 0.5f)
+                    throw new InvalidDataException($"Cable demasiado bajo en {obj.id}.");
+            }
+            foreach (var spawn in spawns)
+            {
+                float gap = Clearance(spawn.transform.position);
+                Debug.Log($"[ValleNevado] {spawn.name}: +{gap:F2} m.");
+                if (gap < 1.05f || gap > 1.5f)
+                    throw new InvalidDataException($"Altura incorrecta: {spawn.name}.");
+            }
+        }
+
+        public static void ImportBase(string mapId)
+        {
+            string sourceFile = Path.Combine(Utility.DataPath, "Maps", mapId + ".jbrmap");
+            if (!File.Exists(sourceFile))
+            {
+                throw new FileNotFoundException("No se encontró el mapa base", sourceFile);
+            }
+
+            Material terrainMat = AssetDatabase.LoadAssetAtPath<Material>(
+                "Packages/fun.jibbers.map-tools/Materials/SnowTerrain.mat");
+            if (terrainMat == null)
+            {
+                foreach (var guid in AssetDatabase.FindAssets("SnowTerrain t:Material",
+                             new[] { "Packages/fun.jibbers.map-tools" }))
+                {
+                    terrainMat = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid));
+                    if (terrainMat != null) break;
+                }
+            }
+            if (terrainMat == null)
+            {
+                throw new FileNotFoundException("No se encontró SnowTerrain.mat en fun.jibbers.map-tools.");
+            }
+
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var root = new GameObject("ValleNevado_Map");
+            var importer = root.AddComponent<MapImporter>();
+
+            var so = new SerializedObject(importer);
+            var pMap = so.FindProperty("mapFileName");
+            if (pMap != null) pMap.stringValue = mapId;
+            var pMat = so.FindProperty("material");
+            if (pMat != null) pMat.objectReferenceValue = terrainMat;
+            var pCustom = so.FindProperty("customObjectMaterial");
+            if (pCustom != null) pCustom.objectReferenceValue = terrainMat;
+            var pCustomUnlit = so.FindProperty("customObjectUnlitMaterial");
+            if (pCustomUnlit != null) pCustomUnlit.objectReferenceValue = terrainMat;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            Undo.RegisterCreatedObjectUndo(root, "Import Valle Nevado Base");
+            importer.Import();
+
+            if (root.transform.childCount == 0)
+            {
+                throw new InvalidDataException("La importación no creó objetos. Revisa la consola.");
+            }
+
+            foreach (var lift in root.GetComponentsInChildren<LiftSetup>())
+            {
+                PrefabUtility.RecordPrefabInstancePropertyModifications(lift);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(lift.GetComponent<MapObject>());
+            }
+            PersistImportedAssets(root, mapId);
+
+            // Simple editing light (outside the map root, so it never gets exported).
+            var lightGo = new GameObject("Directional Light (editor only)");
+            var light = lightGo.AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.intensity = 1.15f;
+            light.color = new Color(1f, 0.96f, 0.88f);
+            lightGo.transform.rotation = Quaternion.Euler(48f, -35f, 0f);
+
+            Directory.CreateDirectory("Assets/Scenes");
+            string scenePath = "Assets/Scenes/" + mapId + "_base.unity";
+            if (!EditorSceneManager.SaveScene(scene, scenePath))
+                throw new IOException("No se pudo guardar " + scenePath);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            Selection.activeGameObject = root;
+            SceneView.lastActiveSceneView?.FrameSelected();
+
+            Debug.Log("[ValleNevado] Base importada y guardada en " + scenePath +
+                ". Haz File > Save As y guarda una copia como Assets/Scenes/ValleNevado.unity para trabajar sin pisar la base.");
+            if (!Application.isBatchMode)
+            {
+                EditorUtility.DisplayDialog(
+                    "Valle Nevado",
+                    "Base importada y guardada en:\n" + scenePath +
+                    "\n\nHaz File > Save As y guarda una copia como Assets/Scenes/ValleNevado.unity para editar sin pisar la base.",
+                    "OK");
+            }
+        }
+
+        static void PersistImportedAssets(GameObject root, string mapId)
+        {
+            Directory.CreateDirectory(GeneratedDir);
+            AssetDatabase.Refresh();
+
+            var exporter = root.GetComponent<MapExporter>();
+            var terrains = root.GetComponentsInChildren<Terrain>(true);
+
+            foreach (var terrain in terrains)
+            {
+                string safeName = Sanitize(terrain.gameObject.name);
+
+                // TerrainData is created in memory by MapImporter; save it as a real asset.
+                TerrainData td = terrain.terrainData;
+                if (td != null && !AssetDatabase.Contains(td))
+                {
+                    td.name = safeName + "_TerrainData";
+                    string tdPath = AssetDatabase.GenerateUniqueAssetPath(
+                        GeneratedDir + "/" + mapId + "_" + safeName + "_TerrainData.asset");
+                    AssetDatabase.CreateAsset(td, tdPath);
+                    terrain.terrainData = td;
+                }
+
+                // Material created by MapImporter is a runtime copy; save it too.
+                // IMPORTANT: persist the mask textures FIRST, then assign them back to the
+                // material and only then save the material asset. Saving the material while
+                // its textures are still runtime-created objects drops those references.
+                Material mat = terrain.materialTemplate;
+                Texture2D mask = mat != null ? mat.GetTexture("_SnowMask") as Texture2D : null;
+                Texture2D mask2 = mat != null && mat.HasProperty("_SnowMask2")
+                    ? mat.GetTexture("_SnowMask2") as Texture2D : null;
+                mask = PersistTexture(mask, mapId + "_" + safeName + "_SnowMask");
+                mask2 = PersistTexture(mask2, mapId + "_" + safeName + "_SnowMask2");
+
+                if (mat != null)
+                {
+                    if (mask != null) mat.SetTexture("_SnowMask", mask);
+                    if (mask2 != null) mat.SetTexture("_SnowMask2", mask2);
+                    if (!AssetDatabase.Contains(mat))
+                    {
+                        mat.name = safeName + "_SnowTerrain";
+                        string matPath = AssetDatabase.GenerateUniqueAssetPath(
+                            GeneratedDir + "/" + mapId + "_" + safeName + "_SnowTerrain.mat");
+                        AssetDatabase.CreateAsset(mat, matPath);
+                        terrain.materialTemplate = mat;
+                    }
+                    EditorUtility.SetDirty(mat);
+                }
+
+                if (exporter != null && exporter.chunks != null)
+                {
+                    foreach (var chunk in exporter.chunks)
+                    {
+                        if (chunk == null || chunk.terrain != terrain) continue;
+                        if (mask != null) chunk.snowMask = mask;
+                        if (mask2 != null) chunk.snowMask2 = mask2;
+                        if (chunk.mapObjectContainer == null)
+                        {
+                            var objects = terrain.transform.Find("MapObjects");
+                            if (objects != null) chunk.mapObjectContainer = objects;
+                        }
+                        EditorUtility.SetDirty(chunk.mapObjectContainer);
+                    }
+                    EditorUtility.SetDirty(exporter);
+                }
+                EditorUtility.SetDirty(terrain);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        static Texture2D PersistTexture(Texture2D tex, string baseName)
+        {
+            if (tex == null) return null;
+            if (AssetDatabase.Contains(tex)) return tex;
+            tex.name = baseName;
+            string path = AssetDatabase.GenerateUniqueAssetPath(GeneratedDir + "/" + baseName + ".asset");
+            AssetDatabase.CreateAsset(tex, path);
+            return tex;
+        }
+
+        static string Sanitize(string s)
+        {
+            foreach (char c in Path.GetInvalidFileNameChars())
+                s = s.Replace(c, '_');
+            return s.Replace(' ', '_');
+        }
+    }
+}

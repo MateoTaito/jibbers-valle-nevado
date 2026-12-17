@@ -1,0 +1,51 @@
+# Changelog
+
+Cambios del mapa y del proyecto. Las versiones del mapa siguen el campo
+`mod_version` alcanzado por la salida en `output/` (`tools/config.json` =
+1.1; `tools/prado12.json` = 1.2 experimental). La versión de formato
+(`version: 0.5` de Jibbers Map Tools) es independiente.
+
+## En curso — 1.2 experimental (`tools/prado12.json`)
+
+Todavía **sin** `.jbrmap` generado en `output/` a la primera publicación del
+repositorio (2026-12-17); es la línea de trabajo en curso.
+
+- DTM GEM-15 v1.1.0 de Google, 15 m (`data/raw/gem15-prado.tif`, entrada
+  local no versionada), mezclado con el DEM regional en los bordes.
+- Corrección de pendientes amplias desde la imagen de relieve
+  `resources/Height_map_gondola.png` + leyenda
+  `resources/Height_color_reference_gondola.png`
+  (`tools/height_reference.py`, peso 0.40, calibrada contra el DTM).
+- `grade_multiplier` ×1,20 anclado a 2.950 m, `piste_cut_m` 0,60 m,
+  relieve fuera de pista 0,75 m y transición de 5 m.
+- Áreas pisadas/powder adicionales (`groomed_areas_xz`, `powder_areas_xz`),
+  plataformas de góndola (`gondola_pad_m`), carriles de telecuuerda y
+  arrastre aplanados, y holguras de cable por tipo de remonte.
+- `tools/fetch_tessadem.py`: descarga opcional de un DEM TessaDEM de
+  128 × 128 para el mismo sector (requiere clave de API local, nunca
+  versionada).
+
+## 1.1 — 2026-12-16
+
+Base jugable y editable publicada en `output/valle-nevado-prado.jbrmap`
+(Formato 0.5, `mod_version` 1.1), validada con `tools/validate_jbrmap.py`.
+
+- Sector Prado / Vaivén / Bajo Cero de 2.200 × 2.200 m desde Copernicus DEM
+  GLO-30 (30 m) y pistas/remontes de OpenStreetMap (ODbL), seleccionados y
+  trazados según el plano `3MAPA_compressed.pdf` (referencia local).
+- 12 pistas en 15 tramos, 7 remontes (Prado, Vaivén, Candonga, Bajo Cero,
+  Carrusel, Telecuerda, Baby) y 7 puntos de aparición sobre pista.
+- Relieve de nieve pisada +55 cm fuera de pista con transición de 9 m;
+  ~5,9 % del sector pisado. Detalle completo en `README.md` y
+  `output/base_info.json`; vista general en `output/preview.png`.
+- Proyecto Unity (`UnityProject/`, Unity 6000.3.12f1 + URP 17.3.0 +
+  `fun.jibbers.map-tools` 0.5.0 vendorizado) con la base importada en
+  `Assets/Scenes/valle-nevado-prado_base.unity` y los assets generados.
+- Respaldo previo a la corrección de Prado conservado localmente en
+  `backups/antes-correccion-prado-1.0.tar.gz` (no versionado).
+
+## 1.0 — versión inicial
+
+Primera base generada del sector. Su estado quedó respaldado localmente en
+`backups/antes-correccion-prado-1.0.tar.gz` antes de la corrección que dio
+paso a la 1.1 (los tarball de `backups/` no se versionan en git).

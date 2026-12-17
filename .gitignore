@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Unity: generado por el editor, no versionar (ver "Repositorio" en README.md)
+UnityProject/Library/
+UnityProject/Temp/
+UnityProject/Logs/
+UnityProject/UserSettings/
+UnityProject/.vscode/
+UnityProject/*.csproj
+UnityProject/*.sln
+UnityProject/mono_crash*
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Entradas locales y respaldos: descargables o regenerables, no van a git
+# (nombres y origen documentados en README.md, sección "Repositorio")
+backups/
+data/raw/
+3MAPA_compressed.pdf

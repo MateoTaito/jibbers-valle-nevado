@@ -1,0 +1,433 @@
+{
+ "sector": "Valle Nevado - Sector Prado / Vaivén / Bajo Cero",
+ "map_id": "valle-nevado-prado",
+ "mod_version": "1.1",
+ "bbox_lonlat_west_south_east_north": [
+  -70.26188661863114,
+  -33.36217596282193,
+  -70.23796364236118,
+  -33.34257497480998
+ ],
+ "utm_epsg": "EPSG:32719",
+ "utm_origin_easting_northing": [
+  383699.87450028997,
+  6308950.066709279
+ ],
+ "terrain": {
+  "x": [
+   -1100.0,
+   1100.0
+  ],
+  "z": [
+   -1100.0,
+   1100.0
+  ],
+  "base_y": 2387,
+  "size_y": 842,
+  "min_elevation": 2397.79248046875,
+  "max_elevation": 3219.402587890625,
+  "heightmap_resolution": 2049,
+  "mask_resolution": 2048,
+  "flow_resolution": 1024,
+  "off_piste_raise_m": 0.55,
+  "piste_transition_m": 9.0
+ },
+ "groomed_fraction": 0.059118032455444336,
+ "pistes": [
+  {
+   "id": 294739787,
+   "name": "Cuando",
+   "osm_name": "Camino Bajo",
+   "difficulty": "novice",
+   "type": "downhill",
+   "width_m": 22,
+   "length_m": 512.1,
+   "drop_m": 72.47,
+   "max_uphill_m": 0.0
+  },
+  {
+   "id": 294739788,
+   "name": "Cuando",
+   "osm_name": "Cuando",
+   "difficulty": "novice",
+   "type": "downhill",
+   "width_m": 24,
+   "length_m": 1113.8,
+   "drop_m": 140.59,
+   "max_uphill_m": 0.16
+  },
+  {
+   "id": 696788596,
+   "name": "Cuando",
+   "osm_name": "",
+   "difficulty": "novice",
+   "type": "downhill",
+   "width_m": 16,
+   "length_m": 110.3,
+   "drop_m": 10.78,
+   "max_uphill_m": 0.04
+  },
+  {
+   "id": 294739802,
+   "name": "Polka",
+   "osm_name": "Polka",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 32,
+   "length_m": 601.5,
+   "drop_m": 134.09,
+   "max_uphill_m": 0.0
+  },
+  {
+   "id": 294739779,
+   "name": "Cuncuna",
+   "osm_name": "",
+   "difficulty": "novice",
+   "type": "downhill",
+   "width_m": 24,
+   "length_m": 287.6,
+   "drop_m": 48.45,
+   "max_uphill_m": 0.0
+  },
+  {
+   "id": 294739796,
+   "name": "Tap I",
+   "osm_name": "Tap",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 28,
+   "length_m": 316.2,
+   "drop_m": 73.99,
+   "max_uphill_m": 0.08
+  },
+  {
+   "id": 696789835,
+   "name": "Tap II",
+   "osm_name": "",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 24,
+   "length_m": 357.3,
+   "drop_m": 90.78,
+   "max_uphill_m": 0.01
+  },
+  {
+   "id": 696788595,
+   "name": "Tap I",
+   "osm_name": "",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 15,
+   "length_m": 368.0,
+   "drop_m": 61.0,
+   "max_uphill_m": 0.0
+  },
+  {
+   "id": 793267281,
+   "name": "Sol I",
+   "osm_name": "Sol 1",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 28,
+   "length_m": 558.8,
+   "drop_m": 118.03,
+   "max_uphill_m": 0.0
+  },
+  {
+   "id": 696788577,
+   "name": "Sol II",
+   "osm_name": "Sol 2",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 28,
+   "length_m": 567.4,
+   "drop_m": 149.09,
+   "max_uphill_m": 0.0
+  },
+  {
+   "id": 793267282,
+   "name": "Sol",
+   "osm_name": "Sol",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 32,
+   "length_m": 649.5,
+   "drop_m": 85.11,
+   "max_uphill_m": 0.05
+  },
+  {
+   "id": 793267287,
+   "name": "Diablada",
+   "osm_name": "Diablada",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 28,
+   "length_m": 530.3,
+   "drop_m": 88.98,
+   "max_uphill_m": 0.0
+  },
+  {
+   "id": 294739793,
+   "name": "Cancán",
+   "osm_name": "Can Can",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 30,
+   "length_m": 305.8,
+   "drop_m": 83.4,
+   "max_uphill_m": 0.0
+  },
+  {
+   "id": 696789831,
+   "name": "Fox Trot",
+   "osm_name": "Fox Trot",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 30,
+   "length_m": 575.3,
+   "drop_m": 136.28,
+   "max_uphill_m": 0.0
+  },
+  {
+   "id": 294739780,
+   "name": "Retorno Bajo",
+   "osm_name": "Retorno Bajo",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 24,
+   "length_m": 811.5,
+   "drop_m": 127.01,
+   "max_uphill_m": 0.19
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Prado",
+   "osm_id": 258926381,
+   "aerialway": "chair_lift",
+   "object_id": "chairlift",
+   "base": [
+    -503.4704601909616,
+    2859.40462890625,
+    -383.07041560392827
+   ],
+   "top": [
+    -310.94083949766355,
+    2999.74447265625,
+    149.6820452483371
+   ],
+   "run_m": 566.4740422887052,
+   "masts": 13,
+   "speed": 4.0
+  },
+  {
+   "name": "Vaivén",
+   "osm_id": 258926377,
+   "aerialway": "chair_lift",
+   "object_id": "chairlift",
+   "base": [
+    -194.3695277478546,
+    2950.89583984375,
+    -109.47068185172975
+   ],
+   "top": [
+    80.84139358089305,
+    3022.88412109375,
+    -11.842167506925762
+   ],
+   "run_m": 292.0143463059642,
+   "masts": 6,
+   "speed": 4.0
+  },
+  {
+   "name": "Candonga",
+   "osm_id": 258926382,
+   "aerialway": "platter",
+   "object_id": "tbar",
+   "base": [
+    -330.3071329887607,
+    2981.53841796875,
+    245.54895217437297
+   ],
+   "top": [
+    -254.0471981955925,
+    3053.6551171875,
+    463.8493314338848
+   ],
+   "run_m": 231.23717985581249,
+   "masts": 7,
+   "speed": 3.0
+  },
+  {
+   "name": "Bajo Cero",
+   "osm_id": 258926380,
+   "aerialway": "gondola",
+   "object_id": "gondola",
+   "base": [
+    -223.65382229816169,
+    2913.482265625,
+    -393.86393113806844
+   ],
+   "top": [
+    -204.50257437111577,
+    3072.2459375,
+    588.2566053429618
+   ],
+   "run_m": 982.3072427505377,
+   "masts": 23,
+   "speed": 5.0
+  },
+  {
+   "name": "Carrusel",
+   "osm_id": 258926378,
+   "aerialway": "rope_tow",
+   "object_id": "ropetow",
+   "base": [
+    -195.54781553021166,
+    2938.0164453125,
+    -215.09930334892124
+   ],
+   "top": [
+    -171.42438180040335,
+    2951.363125,
+    -112.2001948999241
+   ],
+   "run_m": 105.68900876872168,
+   "masts": 0,
+   "speed": 3.0
+  },
+  {
+   "name": "Telecuerda",
+   "osm_id": 258926379,
+   "aerialway": "rope_tow",
+   "object_id": "ropetow",
+   "base": [
+    -190.79944208572851,
+    2936.767177734375,
+    -231.54311941936612
+   ],
+   "top": [
+    -158.20102038705954,
+    2954.652431640625,
+    -87.32330425735563
+   ],
+   "run_m": 147.85808122185517,
+   "masts": 0,
+   "speed": 3.0
+  },
+  {
+   "name": "Baby",
+   "osm_id": 258926376,
+   "aerialway": "rope_tow",
+   "object_id": "ropetow",
+   "base": [
+    193.3513494108338,
+    3023.515224609375,
+    -18.389683813787997
+   ],
+   "top": [
+    227.9675348456949,
+    3029.86654296875,
+    30.906335058622062
+   ],
+   "run_m": 60.23601722167311,
+   "masts": 0,
+   "speed": 3.0
+  }
+ ],
+ "spawnpoints": [
+  {
+   "name": "Prado top",
+   "position-x": -257.89668354508206,
+   "position-y": 2990.6912145992173,
+   "position-z": 114.97187542118445,
+   "rotation-x": 12.212637287339902,
+   "rotation-y": 195.22794583334016,
+   "rotation-z": 5.724437902167117,
+   "velocity-x": 0.0,
+   "velocity-y": 0.0,
+   "velocity-z": 0.0
+  },
+  {
+   "name": "Vaivén top",
+   "position-x": 38.15134096335992,
+   "position-y": 3011.886997943282,
+   "position-z": 0.1155989053428641,
+   "rotation-x": 7.051894849304395,
+   "rotation-y": 322.62629047903783,
+   "rotation-z": 3.8970954204591384,
+   "velocity-x": 0.0,
+   "velocity-y": 0.0,
+   "velocity-z": 0.0
+  },
+  {
+   "name": "Candonga top",
+   "position-x": -285.57894207742936,
+   "position-y": 3044.587793991842,
+   "position-z": 457.00454121712966,
+   "rotation-x": 20.59001895728611,
+   "rotation-y": 240.0412356722439,
+   "rotation-z": 3.533340426980297,
+   "velocity-x": 0.0,
+   "velocity-y": 0.0,
+   "velocity-z": 0.0
+  },
+  {
+   "name": "Bajo Cero top",
+   "position-x": -171.54598441050646,
+   "position-y": 3066.6373196958357,
+   "position-z": 570.2100756203326,
+   "rotation-x": 10.262400920722744,
+   "rotation-y": 155.16974849218553,
+   "rotation-z": 8.180604799419921,
+   "velocity-x": 0.0,
+   "velocity-y": 0.0,
+   "velocity-z": 0.0
+  },
+  {
+   "name": "Carrusel top",
+   "position-x": -152.26506505565484,
+   "position-y": 2947.695515195636,
+   "position-z": -164.9435820798163,
+   "rotation-x": 7.584531196989019,
+   "rotation-y": 192.0158416744602,
+   "rotation-z": -4.632074210975774,
+   "velocity-x": 0.0,
+   "velocity-y": 0.0,
+   "velocity-z": 0.0
+  },
+  {
+   "name": "Telecuerda top",
+   "position-x": -138.6912,
+   "position-y": 2954.504232076146,
+   "position-z": -116.79840000000002,
+   "rotation-x": 7.59129899561845,
+   "rotation-y": 196.26020470831193,
+   "rotation-z": -2.971233833513174,
+   "velocity-x": 0.0,
+   "velocity-y": 0.0,
+   "velocity-z": 0.0
+  },
+  {
+   "name": "Baby top",
+   "position-x": 172.7414626324302,
+   "position-y": 3029.233807188068,
+   "position-z": -7.684508359004543,
+   "rotation-x": 4.940466613516249,
+   "rotation-y": 233.5738567311049,
+   "rotation-z": 8.82793157653323,
+   "velocity-x": 0.0,
+   "velocity-y": 0.0,
+   "velocity-z": 0.0
+  }
+ ],
+ "crs": {
+  "utm": "EPSG:32719",
+  "origin": "local x=east, z=north relative to sector center"
+ },
+ "credits": {
+  "dem": "Copernicus DEM GLO-30 Public (ESA/Copernicus)",
+  "osm": "© OpenStreetMap contributors (ODbL)",
+  "piste_reference": "3MAPA_compressed.pdf"
+ }
+}

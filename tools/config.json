@@ -1,0 +1,90 @@
+{
+  "sector": {
+    "name": "Valle Nevado - Sector Prado / Vaivén / Bajo Cero",
+    "bbox_lonlat": [
+      -70.26188661863114,
+      -33.36217596282193,
+      -70.23796364236118,
+      -33.34257497480998
+    ],
+    "size_m": [
+      2200.0,
+      2200.0
+    ],
+    "heightmap_resolution": 2049,
+    "mask_resolution": 2048,
+    "flow_resolution": 1024,
+    "preview_resolution": 1600,
+    "off_piste_raise_m": 0.55,
+    "piste_transition_m": 9.0,
+    "pistes": [
+      {
+        "id": 294739787, "name": "Cuando", "width_m": 22, "start": 19,
+        "replace": {"22": [-178, 452], "23": [-179, 376], "24": [-184, 356], "25": [-184, 232], "28": [-282, 148]},
+        "spawns": {"Bajo Cero": [-172, 570]}
+      },
+      {
+        "id": 294739788, "name": "Cuando", "width_m": 24,
+        "replace": {"0": [-298, 152], "8": [-132, -65], "9": [-137, -111], "10": [-151, -159]},
+        "spawns": {"Telecuerda": [-138, -117], "Carrusel": [-152, -165]}
+      },
+      {
+        "id": 696788596, "name": "Cuando", "width_m": 16, "difficulty": "novice", "start": 7,
+        "replace": {"8": [-220, -317], "9": [-210, -352], "10": [-212, -383]}
+      },
+      {
+        "id": 294739802, "name": "Polka", "width_m": 32,
+        "spawns": {"Prado": [-258, 115]}
+      },
+      {
+        "id": 294739779, "name": "Cuncuna", "width_m": 24, "start": 2, "ease_crossfall": true,
+        "spawns": {"Vaivén": [38, 0]}
+      },
+      {
+        "id": 294739796, "name": "Tap I", "width_m": 28,
+        "replace": {"4": [-363, 329], "5": [-351, 306], "6": [-340, 289], "7": [-332, 269], "8": [-338, 235]},
+        "spawns": {"Candonga": [-285, 456]}
+      },
+      {
+        "id": 696789835, "name": "Tap II", "width_m": 24, "difficulty": "easy",
+        "replace": {"0": [-218, 578], "1": [-233, 514], "3": [-289, 295], "4": [-321, 239]}
+      },
+      {"id": 696788595, "name": "Tap I", "width_m": 15, "difficulty": "easy", "replace": {"0": [-338, 235]}},
+      {"id": 793267281, "name": "Sol I", "width_m": 28},
+      {"id": 696788577, "name": "Sol II", "width_m": 28, "start": 17},
+      {
+        "id": 793267282, "name": "Sol", "width_m": 32,
+        "replace": {"1": [-642, 156], "2": [-613, 141], "3": [-610, 120], "4": [-611, 84]}
+      },
+      {"id": 793267287, "name": "Diablada", "width_m": 28, "start": 7, "replace": {"16": [-136, 52]}},
+      {"id": 294739793, "name": "Cancán", "width_m": 30, "replace": {"0": [217, 648]}},
+      {"id": 696789831, "name": "Fox Trot", "width_m": 30},
+      {
+        "id": 294739780, "name": "Retorno Bajo", "width_m": 24,
+        "replace": {"0": [217, 648], "12": [187, 4]},
+        "spawns": {"Baby": [173, -8]}
+      }
+    ],
+    "mast_spacing_m": 42.0,
+    "include_lifts": [
+      "Prado",
+      "Vaivén",
+      "Candonga",
+      "Bajo Cero",
+      "Carrusel",
+      "Telecuerda",
+      "Baby"
+    ],
+    "station_clear_radius_m": 18.0,
+    "lift_ground_clearance_m": 0.16,
+    "mast_ground_clearance_m": 0.12,
+    "spawn_height_offset_m": 1.2
+  },
+  "map": {
+    "id": "valle-nevado-prado",
+    "name": "Valle Nevado - Sector Prado",
+    "version": "0.5",
+    "mod_version": "1.1",
+    "author": "mts"
+  }
+}

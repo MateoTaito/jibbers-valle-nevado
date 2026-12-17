@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Check the serialized Prado map, including terrain, lift anchors and ski run-outs."""
+from __future__ import annotations
+
+import base64
+import gzip
+import io
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy.ndimage import map_coordinates
+from shapely.geometry import LineString, Point
+
+
+def decode_blob(b64: str) -> bytes:
+    b = base64.b64decode(b64)
+    if b[:2] == b"\x1f\x8b":
+        return gzip.decompress(b)
+    return b
+
+
+def xyz(data, prefix="position"):
+    return np.array([data[f"{prefix}-{axis}"] for axis in "xyz"])
+
+
+def check_placements(ch, heights, alpha, spawns, revised=False):
+    origin = xyz(ch)
+    size = xyz(ch, "size")
+
+    def surface(x, z):
+        u, v = (x-origin[0])/size[0], (z-origin[2])/size[2]
+        assert 0 <= u <= 1 and 0 <= v <= 1, f"Out of bounds: {x}, {z}"
+        # R16 vertices include both borders. Snow texels are centred half a cell in.
+        h = map_coordinates(heights, [[v*(len(heights)-1)], [u*(len(heights)-1)]], order=1)[0]
+        a = map_coordinates(alpha, [[v*len(alpha)-0.5], [u*len(alpha)-0.5]], order=1, mode="nearest")[0]
+        return h + a, a
+
+    def anchor(p, label, station=None):
+        h, powder = surface(p[0], p[2])
+        assert powder < 0.01, f"{label} in powder"
+        gap = p[1]-h
+        if revised and station == "gondola":
+            assert 0.47 < gap < 0.53, f"{label} clearance {gap:.2f} m"
+        else:
+            assert 0.02 < gap < 0.35, f"{label} clearance {gap:.2f} m"
+
+    assert ch["objects-count"] == len(ch["objects"])
+    lines = []
+    for key, obj in ch["objects"].items():
+        lift = obj["lift"]
+        assert np.allclose(xyz(obj, "rotation"), 0) and np.allclose(xyz(obj, "scale"), 1)
+        base = xyz(obj)
+        top = base + xyz(lift, "end-position")
+        assert top[1] > base[1]
+        anchor(base, f"{key} base", obj["id"])
+        anchor(top, f"{key} top", obj["id"])
+        if revised and obj["id"] == "gondola":
+            direction = (top-base)[::2]
+            direction /= np.linalg.norm(direction)
+            side = np.array([-direction[1], direction[0]])
+            # Check the whole 28 x 40 m footprint, not only the station pivot.
+            for tag, station in (("base", base), ("top", top)):
+                gaps = []
+                for x in range(-14, 15):
+                    for z in range(-20, 21):
+                        p = station[::2] + x*side + z*direction
+                        h, powder = surface(*p)
+                        assert powder < 0.01, f"gondola {tag} in powder"
+                        gaps.append(station[1]-h)
+                assert min(gaps) > 0.46 and max(gaps) < 0.54, f"gondola {tag} not level"
+                print(f"  gondola {tag}: plataforma 28×40 m, despeje mínimo {min(gaps):.2f} m")
+        count = lift["masts-count"]
+        # A missing block makes Map Tools read an entire array of zero vectors.
+        assert "masts" in lift and len(lift["masts"]) == 3 * count, f"{key}: bad lift.masts block"
+        posts = [base + xyz(lift["masts"], f"value-{i}") for i in range(count)]
+        for i, p in enumerate(posts):
+            anchor(p, f"{key} mast {i}")
+        path = np.array([base, *posts, top])
+        spans = np.linalg.norm(np.diff(path[:, [0, 2]], axis=0), axis=1)
+        lines.append(LineString(path[:, [0, 2]]))
+        if obj["id"] == "ropetow":
+            assert count == 0
+            # No intermediate supports: check both strands with the SDK's sag equation.
+            dip = obj["parameters"]["slack"] * (np.linalg.norm(top-base)/50)**2
+            side = np.array([top[2]-base[2], base[0]-top[0]]) / spans[0]
+            gaps = []
+            for t in np.linspace(0, 1, math.ceil(2*spans[0])+1):
+                x, y, z = base + t*(top-base)
+                for sign in (-1, 1):
+                    h, powder = surface(*([x, z] + sign*0.69*side))
+                    gap = y + 1.007 - 4*dip*t*(1-t) - h
+                    if revised:
+                        assert powder < 0.01, f"{key} rope lane in powder"
+                    assert (1.10 if revised else 0.55) < gap < 1.6, f"{key} rope clearance {gap:.2f} m"
+                    gaps.append(gap)
+            print(f"  {key} cable-nieve: {min(gaps):.2f}–{max(gaps):.2f} m")
+        else:
+            assert np.all((spans >= 20) & (spans <= 55.1)), f"{key} invalid mast spacing: {spans}"
+        print(f"  {key} {obj['id']}: {count} torres, tramo máximo {spans.max():.1f} m")
+
+    assert len(lines) == len(spawns) > 0
+    positions = []
+    for sp in spawns.values():
+        name = sp["name"]
+        x, y, z = xyz(sp)
+        yaw = math.radians(sp["rotation-y"])
+        forward = np.array([math.sin(yaw), math.cos(yaw)])
+        side = np.array([forward[1], -forward[0]])
+        point = Point(x, z)
+        assert all(point.distance(other) > 15 for other in positions), f"{name} overlaps another spawn"
+        positions.append(point)
+        launch = LineString([(x, z), [x, z] + 25*forward])
+        clearance = min(line.distance(launch) for line in lines)
+        assert clearance >= 18, f"{name} run-out too close to lift: {clearance:.1f} m"
+        ground = surface(x, z)[0]
+        assert 1.08 <= y-ground <= 1.5, f"{name} height = {y-ground:.2f} m"
+        for metre in range(26):
+            p = [x, z] + metre*forward
+            for offset in (-2, 0, 2):
+                h, powder = surface(*(p + offset*side))
+                assert powder <= 0.01, f"{name} powder at {metre} m"
+                if offset == 0 and metre:
+                    assert h < ground, f"{name} faces uphill"
+        drop = ground - surface(*launch.coords[-1])[0]
+        assert drop > 1, f"{name} flat run-out"
+        print(f"  {name}: altura +{y-ground:.2f} m, separación {clearance:.1f} m, bajada {drop:.1f} m en 25 m")
+
+
+def main(path: Path):
+    d = json.loads(path.read_text())
+    required = ["id", "name", "version", "mod-version", "author", "chunks", "spawnpoints"]
+    for k in required:
+        assert k in d, f"missing {k}"
+    print("map:", d["id"], "|", d["name"], "| v", d["version"], "| author", d["author"])
+    n_chunks = d.get("chunks-count", len(d["chunks"]))
+    print("chunks:", n_chunks, "spawnpoints:", d.get("spawnpoints-count"))
+    assert n_chunks == len(d["chunks"]) == 1
+    assert d["spawnpoints-count"] == len(d["spawnpoints"])
+    for ck, ch in d["chunks"].items():
+        res = ch["heightmap-resolution"]
+        raw = decode_blob(ch["terrain-data"])
+        print(f"chunk {ck}: pos=({ch['position-x']:.1f},{ch['position-y']:.1f},{ch['position-z']:.1f}) "
+              f"size=({ch['size-x']:.0f},{ch['size-y']:.0f},{ch['size-z']:.0f}) res={res} terrain_raw={len(raw)}")
+        assert len(raw) == res * res * 2, f"heightmap bytes {len(raw)} != {res*res*2}"
+        arr = np.frombuffer(raw, dtype="<u2").reshape(res, res)
+        print(f"  height normalized min/max: {arr.min()/65535:.4f} .. {arr.max()/65535:.4f}, "
+              f"elevation {ch['position-y'] + arr.min()/65535*ch['size-y']:.1f} .. "
+              f"{ch['position-y'] + arr.max()/65535*ch['size-y']:.1f} m")
+        for mk in ("snow-mask", "snow-mask-2"):
+            tex = ch[mk]
+            png = decode_blob(tex["data"])
+            im = Image.open(io.BytesIO(png)).convert("RGBA")
+            a = np.asarray(im)
+            print(f"  {mk}: {im.size} fmt={tex['format']} enc={tex['encoding']} "
+                  f"R={a[...,0].min()}..{a[...,0].max()} A={a[...,3].min()}..{a[...,3].max()} "
+                  f"Amean={a[...,3].mean()/255:.3f} png={len(png)/1e6:.2f}MB")
+            assert im.size == (tex["width"], tex["height"])
+            if mk == "snow-mask":
+                alpha = a[..., 3].astype(float) / 255
+                assert alpha.min() == 0 and alpha.max() == 1 and np.unique(alpha).size > 100
+        print(f"  snow-mask-4channel={ch['snow-mask-4channel']} objects={ch['objects-count']} "
+              f"custom={ch['custom-objects-count']} trees={ch['tree-prototypes-count']} repeats={ch['repeats']}")
+        assert ch["snow-mask-4channel"]
+        heights = ch["position-y"] + arr.astype(float) * (ch["size-y"]/65535)
+        check_placements(ch, heights, alpha, d["spawnpoints"], d["id"] == "valle-nevado-prado-12")
+    print("OK")
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path("output/valle-nevado-prado.jbrmap"))
