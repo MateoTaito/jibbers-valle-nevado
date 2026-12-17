@@ -144,7 +144,7 @@ def ease_crossfall(terrain, line, width):
     h += gaussian_filter(correction, sigma=(1.7/terrain.dz, 1.7/terrain.dx))
 
 
-def grade_rope(terrain, lift, sector):
+def grade_rope(terrain, lift, sector, lifts):
     """Low ropes run about 1 m above a narrow, straight, cross-level tow lane."""
     a, b = lift.stations
     ha, hb = terrain.height(a.x, a.y), terrain.height(b.x, b.y)
@@ -158,9 +158,17 @@ def grade_rope(terrain, lift, sector):
     h = terrain.h[region]
     target = ha + t*(hb-ha)
     if "rope_flat_half_width_m" in sector:
-        # Keep the end wheels grounded while cutting a little more under
-        # both strands, including at the point of maximum cable sag.
-        target -= 0.26 * smoothstep(np.minimum(u, 1-u) * lift.line.length / 9)
+        # The wheel feet extend just 12 cm below the pivot. Cut the lane
+        # under both strands rather than suspending the stations in midair.
+        target -= 0.31 * smoothstep(np.minimum(u, 1-u) * lift.line.length / 9)
+        outside = np.abs(t-u) * lift.line.length
+        target -= 0.45 * (t-u)*(hb-ha) * (1 - smoothstep((outside-1)/4))
+        # Carrusel and Telecuerda are only 7.4 m apart. Feather the
+        # embankment between them without tilting either tow lane.
+        for other in lifts:
+            if other != lift and other.kind == "ropetow" and lift.line.distance(other.line) < half_width + blend:
+                separation = shapely.distance(other.line, shapely.points(x, z))
+                weight *= smoothstep((separation - 2.5)/4)
     h += weight * (target - h)
 
 
@@ -219,10 +227,15 @@ def shape_snow(terrain, sector, pistes, lifts):
         for i, station in enumerate(lift.stations):
             if lift.kind == "gondola" and "gondola_pad_m" in sector:
                 pad = gondola_pad(lift, station, sector["gondola_pad_m"])
-                region, x, z = terrain.patch(pad, 22)
+                # The lower terminal sits across a steep hillside. Spread the
+                # approach over the run-in, keeping the powder banks intact.
+                blend = sector["gondola_blend_m"][i]
+                region, x, z = terrain.patch(pad, blend+2)
                 dist = shapely.distance(pad, shapely.points(x, z))
                 h = terrain.h[region]
-                h += (1 - smoothstep((dist-2)/20)) * (terrain.height(station.x, station.y) - h)
+                level = terrain.height(station.x, station.y)
+                bank = (sector["off_piste_raise_m"] + cut) * powder[region]
+                h += (1 - smoothstep((dist-2)/blend)) * (level + bank - h)
                 continue
             radius = 6 if lift.kind == "tbar" and i == 1 else 11
             region, x, z = terrain.patch(station, radius * 2.5)
@@ -256,7 +269,7 @@ def shape_snow(terrain, sector, pistes, lifts):
             h += (1 - smoothstep((dist - 1.4) / 3.6)) * (terrain.height(mast.x, mast.y) - h)
     for lift in lifts:
         if lift.kind == "ropetow":
-            grade_rope(terrain, lift, sector)
+            grade_rope(terrain, lift, sector, lifts)
     return powder
 
 

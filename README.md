@@ -2,27 +2,33 @@
 
 Este proyecto genera una **base jugable y editable** del sector **Prado / Vaivén / Bajo Cero** de Valle Nevado (Chile) para Jibbers, a partir de:
 
-- **Relieve:** Copernicus DEM GLO-30 (30 m).
+- **Relieve:** Google GEM-15 (15 m) y referencias de altura para Prado 1.2; Copernicus DEM GLO-30 (30 m) para cubrir huecos y para la base 1.1.
 - **Pistas y remontes:** OpenStreetMap (© OpenStreetMap contributors, ODbL).
 - **Selección de pistas y enlaces:** plano de Valle Nevado `3MAPA_compressed.pdf`.
 - **Formato de mapa:** `.jbrmap` compatible con **Jibbers Map Tools 0.5.0** (`fun.jibbers.map-tools`, MIT).
 
 ## Estado actual
 
-- **Mapa generado:** `output/valle-nevado-prado.jbrmap` (versión del mapa 1.1, formato 0.5).
-- **Copia instalada para probar en Jibbers:**
-  `~/.config/Jibbers/Maps/valle-nevado-prado.jbrmap`
+- **Prado 1.2:** [mapa](output/prado-1.2/valle-nevado-prado-12.jbrmap) · [vista general](output/prado-1.2/preview.png) · [comparación con 1.1](output/prado-1.2/comparacion.png) · [datos de generación](output/prado-1.2/base_info.json).
+- **Base 1.1:** `output/valle-nevado-prado.jbrmap`. Las dos versiones usan formato 0.5 y se pueden instalar juntas en `~/.config/Jibbers/Maps/`.
 - **Proyecto Unity listo:** `UnityProject/` (URP + `fun.jibbers.map-tools` + script de importación).
 - **Editor Unity instalado:** `~/Unity/Hub/Editor/6000.3.12f1/Editor/Unity` (`6000.3.12f1`, la misma versión que reporta Jibbers).
 - **Unity Hub (Flatpak):** `com.unity.UnityHub`.
 - **Lanzador con librerías compatibles:** `./abrir-unity.sh` o `~/.local/bin/unity-editor`.
 - **Licencia Unity Personal:** activada desde Unity Hub (Flatpak). La licencia se copió de `~/.var/app/com.unity.UnityHub/config/unity3d/Unity/licenses/UnityEntitlementLicense.xml` a `~/.config/unity3d/Unity/licenses/` para que el editor nativo la reconozca. El editor ya abre el proyecto y la escena correctamente.
 - **Repositorio:** público en GitHub — <https://github.com/MateoTaito/jibbers-valle-nevado> (primera publicación: 2026-12-17). Se versiona el código, el proyecto Unity, la salida 1.1 y los datos procesados; las entradas locales grandes o descargables quedan fuera de git (qué incluye y cómo reobtenerlas: sección «Repositorio» más abajo). Historial de versiones en [`CHANGELOG.md`](CHANGELOG.md).
-- **En curso (experimental, aún sin mapa generado):** variante **1.2** en `tools/prado12.json` — DTM GEM-15 de 15 m, corrección de relieve desde imagen y ajustes de pistas/estaciones. A la fecha de publicación todavía no existe `output/valle-nevado-prado-12.jbrmap`; la salida versionada sigue siendo la **1.1**.
 
 La escena importada está en `UnityProject/Assets/Scenes/valle-nevado-prado_base.unity`. Los respaldos de la versión inicial y de la corrección a la 1.1, con herramientas, salidas y assets de Unity, están en `backups/antes-correccion-prado-1.0.tar.gz` y `backups/antes-correccion-prado-1.1.tar.gz` (locales, no versionados en git).
 
-### Probar el mapa base ya mismo en Jibbers
+### Probar Prado 1.2
+
+Busca **Valle Nevado - Prado 1.2** en la lista de mapas locales. La escena editable es `UnityProject/Assets/Scenes/valle-nevado-prado-12_base.unity`; usa terreno, material y máscaras propios. Para volver a importarla desde el mapa instalado: **Jibbers → Valle Nevado → Importar Prado 1.2**.
+
+- Las marcas de `resources/Correction_references_0.png` se aplicaron a Tap I y II, Cuando, Diablada y sus enlaces. A ambos lados de Candonga se recuperó nieve profunda. La pista baja 0,60 m y el terreno fuera de pista sube 0,75 m, con transición de 5 m. La nieve visual del shader se suma al relieve físico.
+- El desnivel de Bajo Cero pasa de 158,76 a 188,72 m. Las estaciones tienen plataformas despejadas de 28 × 40 m. En la escena reabierta, los pivotes quedaron a 0,487 y 0,493 m de la nieve; los mínimos de cable a nieve fueron 1,10 m en Telecuerda y 1,09 m en Carrusel.
+- Se validaron las siete salidas y los siete remontes en Unity, incluida la reexportación con Map Tools 0.5.0. Falta comprobar el comportamiento en Jibbers; Unity representa la góndola con el modelo de una silla.
+
+### Probar la base 1.1
 
 El `.jbrmap` ya está en `~/.config/Jibbers/Maps/`. Abre Jibbers y busca el mapa **“Valle Nevado - Sector Prado”** en la lista de mapas. Como es un mapa local, no necesita mod.io.
 
@@ -121,16 +127,16 @@ Los datos ya están descargados y el extracto OSM procesado:
 - `data/raw/Copernicus_DSM_COG_10_S34_00_W071_00_DEM.tif` — DEM (40 MB)
 - `data/raw/chile-latest.osm.pbf` — extracto Geofabrik Chile (338 MB)
 - `data/processed/osm_valle_nevado.json` — pistas/remontes ya filtrados al bbox amplio de Valle Nevado
-- `data/raw/gem15-prado.tif` — DTM GEM-15 (15 m) solo para la variante experimental 1.2; es una entrada **local** (no versionada), ver «Repositorio».
+- `data/raw/gem15-prado.tif` — DTM GEM-15 (15 m) solo para la variante 1.2; es una entrada **local** (no versionada), ver «Repositorio».
 
-Para reconstruir el `.jbrmap` y copiarlo a Jibbers:
+Para reconstruir el `.jbrmap` **1.1** y copiarlo a Jibbers:
 
 ```bash
 cd ~/Proyectos/Personal/jibbers-valle-nevado
 ./regenerar-base.sh
 ```
 
-### Entorno Python y variante experimental 1.2
+### Entorno Python y variante 1.2
 
 ```bash
 python3 -m venv .venv
@@ -139,11 +145,14 @@ python3 -m venv .venv
 
 Las versiones fijadas en `requirements.txt` son las probadas con Python 3.14 (`osmium` solo se usa en `tools/extract_osm.py`). La base 1.1 se regenera con `./regenerar-base.sh` (configuración por defecto `tools/config.json` + DEM Copernicus + OSM procesado).
 
-La variante **1.2** (`tools/prado12.json`, id `valle-nevado-prado-12`) está en desarrollo: usa el DTM GEM-15 de 15 m (`data/raw/gem15-prado.tif`, local y no versionado), corrige las pendientes amplias con la imagen de relieve de `resources/` (`tools/height_reference.py`), multiplica las pendientes por 1,20 ancladas a 2.950 m y añade áreas pisadas/powder y ajustes de estaciones. Al publicar el repositorio aún no se había generado su `.jbrmap`; para construirla y validarla:
+La variante **1.2** (`tools/prado12.json`) usa GEM-15 y cubre sus huecos con Copernicus. `tools/height_reference.py` alinea `Height_map_gondola.png` con ocho estaciones y lee la escala de `Height_color_reference_gondola.png`. Corrige las pendientes amplias con el 40 % de la diferencia suavizada y calibrada respecto al terreno, hasta ±4 m. Después se multiplica la pendiente por 1,20 respecto de la cota 2.950 m y se modelan pistas, carriles y plataformas. Las cotas finales son de juego.
+
+Para generar, validar e instalar la 1.2:
 
 ```bash
 .venv/bin/python tools/build_base.py --config tools/prado12.json
-.venv/bin/python tools/validate_jbrmap.py output/valle-nevado-prado-12.jbrmap
+.venv/bin/python tools/validate_jbrmap.py output/prado-1.2/valle-nevado-prado-12.jbrmap
+install -Dm644 output/prado-1.2/valle-nevado-prado-12.jbrmap ~/.config/Jibbers/Maps/valle-nevado-prado-12.jbrmap
 ```
 
 Como alternativa de DEM regional, `tools/fetch_tessadem.py` descarga un GeoTIFF TessaDEM de 128 × 128 para el mismo sector (`--dry-run` solo muestra la extensión calculada). Requiere clave de API en la variable `TESSADEM_API_KEY` o en `~/.config/tessadem/api_key` — nunca versionar esa clave — y deja el archivo en `data/raw/tessadem-prado.tif`, usable como `--dem` de `build_base.py`.
@@ -178,7 +187,7 @@ Para regenerar el extracto OSM se puede volver a correr `tools/extract_osm.py` c
   -logFile "$PWD/UnityProject/Logs/ValleNevado.log"
 ```
 
-El registro muestra las alturas de salida y la separación mínima entre cada cable y la nieve, muestreada cada 50 cm con `LiftGeometry`. Si defines `VN_CHECK_EXPORT_DIR` antes de ejecutar Unity, el editor también exporta una copia en esa carpeta. Puedes comprobarla con `.venv/bin/python tools/validate_jbrmap.py "$VN_CHECK_EXPORT_DIR/valle-nevado-prado.jbrmap"`.
+Para la 1.2 sustituye `ImportBaseBatch` por `ImportPrado12Batch`. El registro muestra las alturas de salida y la separación mínima entre cada cable y la nieve, muestreada cada 50 cm con `LiftGeometry`. Si defines `VN_CHECK_EXPORT_DIR` antes de ejecutar Unity, el editor también exporta una copia en esa carpeta. Puedes comprobarla con `.venv/bin/python tools/validate_jbrmap.py "$VN_CHECK_EXPORT_DIR/valle-nevado-prado-12.jbrmap"`.
 
 ## Repositorio: qué se versiona y qué queda local
 
@@ -200,7 +209,7 @@ Cómo reobtener las entradas locales de `data/raw/`:
 
 ## Limitaciones conocidas
 
-- El DEM es de 30 m (DSM): sirve para lomas/quebradas y desniveles generales; no captura microrelieve ni parques reales. Los bordes del sector incluyen laderas fuera del dominio esquiable.
+- Las fuentes de 15 y 30 m sirven para lomas, quebradas y desniveles generales; no capturan microrelieve ni parques reales. Los bordes del sector incluyen laderas fuera del dominio esquiable.
 - Los anchos y algunos enlaces se estiman a partir del plano y la pendiente. La góndola utiliza la geometría de silla como representación en el editor.
 - No hay árboles, rocas, decoración ni señales: es la base editable, no un mapa terminado.
 - Solo se incluyó el sector Prado / Vaivén / Bajo Cero; el resto de Valle Nevado requeriría sectores adicionales o ampliar el recorte.
@@ -210,5 +219,5 @@ Cómo reobtener las entradas locales de `data/raw/`:
 - **Copernicus DEM GLO-30 Public** — © ESA / Copernicus; uso gratuito con atribución.
 - **OpenStreetMap** — © OpenStreetMap contributors, datos bajo ODbL 1.0.
 - **Jibbers Map Tools** — MIT (https://github.com/jibbers-ski/Map-Tools). La copia vendorizada en `UnityProject/Packages/fun.jibbers.map-tools/` conserva su propia licencia (`LICENSE` en esa carpeta).
-- **GEM-15 v1.1.0** (solo la variante experimental 1.2, en curso) — © Google, CC BY 4.0. **TessaDEM** (solo si se usa `tools/fetch_tessadem.py`) — <https://tessadem.com/>, ODbL 1.0.
+- **GEM-15 v1.1.0** (Prado 1.2) — This dataset is produced by Google. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Recorte, interpolación y adaptación de pendientes para el juego. **TessaDEM** (fuente opcional, no usada en esta generación) — <https://tessadem.com/>, ODbL 1.0.
 - **Código y textos de este repositorio** — MIT (ver [`LICENSE`](LICENSE)), sin perjuicio de las licencias de terceros indicadas arriba, que aplican a sus respectivos datos y al plano de referencia local `3MAPA_compressed.pdf` (no incluido en git).

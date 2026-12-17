@@ -14,6 +14,7 @@ namespace ValleNevado.EditorTools
     public static class ValleNevadoTools
     {
         public const string DefaultMapId = "valle-nevado-prado";
+        const string Prado12Id = "valle-nevado-prado-12";
         const string GeneratedDir = "Assets/ValleNevado/Generated";
 
         [MenuItem("Jibbers/Valle Nevado/Importar base (valle-nevado-prado)")]
@@ -24,23 +25,37 @@ namespace ValleNevado.EditorTools
             ImportBase(DefaultMapId);
         }
 
+        [MenuItem("Jibbers/Valle Nevado/Importar Prado 1.2")]
+        public static void ImportPrado12Menu()
+        {
+            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                ImportBase(Prado12Id);
+        }
+
         // Entry point for batchmode:
         // Unity -batchmode -projectPath ... -executeMethod ValleNevado.EditorTools.ValleNevadoTools.ImportBaseBatch -quit
-        public static void ImportBaseBatch()
+        public static void ImportBaseBatch() => ImportAndCheck(DefaultMapId);
+        public static void ImportPrado12Batch() => ImportAndCheck(Prado12Id);
+
+        static void ImportAndCheck(string mapId)
         {
-            ImportBase(DefaultMapId);
+            ImportBase(mapId);
             // Reopen from disk: a valid in-memory preview is not enough if prefab
             // overrides or the texture references were lost on save.
-            EditorSceneManager.OpenScene($"Assets/Scenes/{DefaultMapId}_base.unity");
+            EditorSceneManager.OpenScene($"Assets/Scenes/{mapId}_base.unity");
             var exporter = Object.FindFirstObjectByType<MapExporter>();
-            CheckGeometry(exporter);
+            CheckGeometry(exporter, mapId == Prado12Id);
             string checkDir = System.Environment.GetEnvironmentVariable("VN_CHECK_EXPORT_DIR");
             if (!string.IsNullOrEmpty(checkDir))
+            {
+                exporter.enableLogs = true;
+                exporter.enableBreakdown = true;
                 exporter.Export(Path.GetFullPath(checkDir) + Path.DirectorySeparatorChar);
+            }
             EditorApplication.Exit(0);
         }
 
-        static void CheckGeometry(MapExporter exporter)
+        static void CheckGeometry(MapExporter exporter, bool prado12)
         {
             var chunk = exporter.chunks[0];
             var terrain = chunk.terrain;
@@ -48,8 +63,11 @@ namespace ValleNevado.EditorTools
             var origin = terrain.transform.position;
             var mask = chunk.snowMask;
             var material = terrain.materialTemplate;
-            if (!mask || !chunk.snowMask2 || material.GetTexture("_SnowMask") != mask)
+            if (!mask || !chunk.snowMask2 || material.GetTexture("_SnowMask") != mask ||
+                material.GetTexture("_SnowMask2") != chunk.snowMask2)
                 throw new InvalidDataException("Faltan las máscaras de nieve en la escena guardada.");
+            if (terrain.GetComponent<TerrainCollider>()?.terrainData != data)
+                throw new InvalidDataException("El collider no usa el relieve de la escena.");
             float powderMax = material.GetFloat("_PowderMaxHeight");
             float Clearance(Vector3 p)
             {
@@ -61,7 +79,7 @@ namespace ValleNevado.EditorTools
 
             var lifts = exporter.GetComponentsInChildren<LiftSetup>();
             var spawns = exporter.GetComponentsInChildren<MapSpawnPoint>();
-            if (lifts.Length == 0 || lifts.Length != spawns.Length)
+            if (lifts.Length != 7 || lifts.Length != spawns.Length)
                 throw new InvalidDataException("Faltan andariveles o puntos de salida.");
             foreach (var lift in lifts)
             {
@@ -76,9 +94,27 @@ namespace ValleNevado.EditorTools
                 float gap = float.PositiveInfinity;
                 for (float d = 0; d < loop.LoopLength; d += 0.5f)
                     gap = Mathf.Min(gap, Clearance(LiftGeometry.SamplePoint(loop, d)));
-                Debug.Log($"[ValleNevado] {obj.id}: {masts.Length} torres, mínimo cable-nieve {gap:F2} m.");
-                if (gap < 0.5f)
+                Debug.Log($"[ValleNevado] {obj.id} {lift.transform.position}: {masts.Length} torres, mínimo cable-nieve {gap:F2} m.");
+                if (gap < (prado12 && obj.id == "ropetow" ? 1.05f : 0.5f))
                     throw new InvalidDataException($"Cable demasiado bajo en {obj.id}.");
+                if (prado12 && obj.id == "gondola")
+                {
+                    // Check the entire 28 × 40 m pads in each terminal's local frame.
+                    foreach (var station in new[] {lift.baseStation.transform, lift.topStation.transform})
+                    {
+                        float min = float.PositiveInfinity, max = float.NegativeInfinity;
+                        for (int i = -28; i <= 28; i++)
+                            for (int j = -40; j <= 40; j++)
+                            {
+                                float space = Clearance(station.position + station.right*i*0.5f + station.forward*j*0.5f);
+                                min = Mathf.Min(min, space);
+                                max = Mathf.Max(max, space);
+                            }
+                        Debug.Log($"[ValleNevado] Plataforma Bajo Cero {station.position}: {min:F3} a {max:F3} m.");
+                        if (min < 0.46f || max > 0.54f)
+                            throw new InvalidDataException("Plataforma de la góndola desnivelada o cubierta de nieve.");
+                    }
+                }
             }
             foreach (var spawn in spawns)
             {

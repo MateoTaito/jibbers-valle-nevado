@@ -2,13 +2,14 @@
 
 Cambios del mapa y del proyecto. Las versiones del mapa siguen el campo
 `mod_version` alcanzado por la salida en `output/` (`tools/config.json` =
-1.1; `tools/prado12.json` = 1.2 experimental). La versión de formato
+1.1; `tools/prado12.json` = 1.2). La versión de formato
 (`version: 0.5` de Jibbers Map Tools) es independiente.
 
-## En curso — 1.2 experimental (`tools/prado12.json`)
+## 1.2 — 2026-12-17
 
-Todavía **sin** `.jbrmap` generado en `output/` a la primera publicación del
-repositorio (2026-12-17); es la línea de trabajo en curso.
+Generada en `output/prado-1.2/valle-nevado-prado-12.jbrmap`. Escena y assets
+independientes de la 1.1. Validada la importación, reapertura y reexportación
+con Unity 6000.3.12f1 y Map Tools 0.5.0. Pendiente la prueba en juego.
 
 - DTM GEM-15 v1.1.0 de Google, 15 m (`data/raw/gem15-prado.tif`, entrada
   local no versionada), mezclado con el DEM regional en los bordes.
@@ -18,9 +19,11 @@ repositorio (2026-12-17); es la línea de trabajo en curso.
   (`tools/height_reference.py`, peso 0.40, calibrada contra el DTM).
 - `grade_multiplier` ×1,20 anclado a 2.950 m, `piste_cut_m` 0,60 m,
   relieve fuera de pista 0,75 m y transición de 5 m.
-- Áreas pisadas/powder adicionales (`groomed_areas_xz`, `powder_areas_xz`),
-  plataformas de góndola (`gondola_pad_m`), carriles de telecuuerda y
-  arrastre aplanados, y holguras de cable por tipo de remonte.
+- Correcciones en Tap I, Tap II, Cuando y Diablada según la referencia
+  anotada; se recuperó nieve profunda junto a Candonga.
+- Plataformas de 28 × 40 m en ambos extremos de Bajo Cero, con entrada
+  suavizada a la estación inferior. Carriles independientes de Telecuerda
+  y Carrusel para mantener los cables por encima de la nieve.
 - `tools/fetch_tessadem.py`: descarga opcional de un DEM TessaDEM de
   128 × 128 para el mismo sector (requiere clave de API local, nunca
   versionada).

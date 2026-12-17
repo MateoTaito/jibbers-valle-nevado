@@ -230,7 +230,7 @@ def main():
     ap.add_argument("--config", type=Path, default=ROOT / "tools" / "config.json")
     ap.add_argument("--dem", type=Path, default=DEM_PATH)
     ap.add_argument("--osm", type=Path, default=OSM_PATH)
-    ap.add_argument("--out-dir", type=Path, default=ROOT / "output")
+    ap.add_argument("--out-dir", type=Path)
     args = ap.parse_args()
     cfg = load_config(args.config)
     sector = cfg["sector"]
@@ -294,17 +294,19 @@ def main():
     }
     if "dtm" in sector:
         info["terrain"].update({k: sector[k] for k in (
-            "dtm", "grade_multiplier", "grade_anchor_m", "piste_cut_m", "gondola_pad_m")})
+            "dtm", "grade_multiplier", "grade_anchor_m", "piste_cut_m", "gondola_pad_m",
+            "gondola_blend_m", "tbar_lane_half_width_m", "rope_flat_half_width_m")})
         with rasterio.open(ROOT / "data/raw" / sector["dtm"]) as dtm:
             info["credits"].update({
                 "dtm": "GEM-15 v1.1.0 DTM (15 m). This dataset is produced by Google. CC BY 4.0.",
-                "dtm_url": dtm.tags()["source_url"], "corrections": sector["reference"],
+                "dtm_url": dtm.tags().get("source_url", sector["dtm_url"]), "corrections": sector["reference"],
             })
         if args.dem.name == "tessadem-prado.tif":
             info["credits"]["dem"] = "TessaDEM (https://tessadem.com/, ODbL 1.0)"
     if "height_reference" in sector:
         info["terrain"]["height_reference"] = registration
-    out = args.out_dir
+    # Each variant owns its preview and manifest as well as its map.
+    out = args.out_dir or ROOT / "output" / cfg["map"].get("output_subdir", "")
     out.mkdir(parents=True, exist_ok=True)
     preview(out / "preview.png", terrain, snow, pistes, records, lifts, spawns, sector["preview_resolution"])
     (out / "base_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
