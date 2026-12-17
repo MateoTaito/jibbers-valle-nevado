@@ -1,0 +1,63 @@
+{
+  "base_config": "prado18.json",
+  "map": {
+    "id": "valle-nevado-20", "name": "Valle Nevado 2.0",
+    "output_subdir": "valle-2.0", "mod_version": "2.0"
+  },
+  "sector": {
+    "name": "Valle Nevado", "dtm": "gem15-valle.tif",
+    "origin_utm": [383699.87450028997,6308950.066709279],
+    "center_utm": [384100,6310700], "size_m": [5500,5500],
+    "heightmap_resolution": 4097, "mask_resolution": 4096, "flow_resolution": 2048,
+    "preview_resolution": 3200,
+    "summits": {
+      "Andes Express": [8, [-379,2230],[-348,2222],[-332,2206]],
+      "Mirador": [8, [73,1459],[44,1489],[22,1523]],
+      "Escondida": [8, [225,634],[193,650],[174,663]],
+      "Embalse": [8, [109,1635],[129,1608],[146,1564]],
+      "Ballicas": [8, [-351,2279],[-312,2283],[-263,2298]],
+      "Tres Puntas": [9, [1641,3530],[1617,3565],[1604,3585]],
+      "Valle del Inca": [8, [-520,3220],[-501,3177],[-499,3151]],
+      "Ancla": [9, [-881,3636],[-842,3660],[-823,3683]]
+    },
+    "aid_posts": {"Andes": [-370,2375], "Mirador": [53,1434], "Tres Puntas": [1667,3505]},
+    "trails": {
+      "novice": [
+        ["Camino Bajo",16,[294739787,0,18]],
+        ["Camino Puntilla",14,[696789839,1,6],793267288]
+      ],
+      "easy": [
+        ["Lazo",22,793271067,294739783],
+        ["Vals",22,294739792],
+        ["La Felicidad",17,294739786],
+        ["Camino Alto",14,[313429912,0,103],696788589],
+        ["Camino El Trote",15,[793271063,0,17]],
+        ["Camino del Inca",15,793271065],
+        ["Camino a Tres Puntas",15,696788594]
+      ],
+      "intermediate": [
+        ["Sol I",29,696788576],
+        ["Diablada",27,294739784],
+        ["Retorno Alto",23,294739789],
+        ["Retorno Medio",24,793267286],
+        ["Luna",26,793267283],
+        ["Samba",28,696788590],
+        ["Tango I",27,793271064],
+        ["Tango II",27,294739774],
+        ["Milonga",29,294739775],
+        ["El Beso",27,294739812],
+        ["Pirca",25,294739781],
+        ["A Todo Pulmón",25,294739797],
+        ["La Oficina",23,[696787052,0,7],696787057],
+        ["Twist",25,294739795]
+      ],
+      "advanced": [
+        ["Eclipse",28,294739776],
+        ["Momia",30,294739803,793267280],
+        ["Shake",32,294739799],
+        ["Adrenalina",29,793271066],
+        ["Cascada",28,294739808]
+      ]
+    }
+  }
+}

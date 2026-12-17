@@ -76,10 +76,12 @@ def select_routes(ways, project, sector, terrain):
             raise ValueError(f"Check sector/OSM data for {spec['name']}: {way['id']}")
         pistes.append((line, width))
         records.append({
-            "id": way["id"], "name": spec["name"], "osm_name": tags.get("name", ""),
+            "id": spec.get("segment_id", way["id"]), "name": spec["name"], "osm_name": tags.get("name", ""),
             "difficulty": spec.get("difficulty", tags.get("piste:difficulty")),
             "type": tags["piste:type"], "width_m": width, "length_m": round(line.length, 1),
         })
+        if "osm_ids" in spec:
+            records[-1]["osm_ids"] = spec["osm_ids"]
         for name, anchor in spec.get("spawns", {}).items():
             starts[name] = (line, line.project(Point(anchor)))
 
@@ -91,7 +93,7 @@ def select_routes(ways, project, sector, terrain):
         edit = sector.get("lift_edits", {}).get(name, {})
         w = aerialways[edit.get("source", name)]
         aerialway = w["tags"]["aerialway"]
-        kind = types[aerialway]
+        kind = "tbar" if aerialway == "t-bar" else types[aerialway]
         pts = points(w)
         if terrain.height(*pts[0]) > terrain.height(*pts[-1]):
             pts.reverse()
@@ -119,6 +121,11 @@ def select_routes(ways, project, sector, terrain):
         spacing = sector["mast_spacing_m"]
         if lift.kind == "tbar":
             spacing = min(spacing, 32)
+        if lift.name in sector.get("summits", {}):
+            if lift.kind == "tbar":
+                spacing = 22
+            elif lift.name == "Andes Express":
+                spacing = 30
         spans = math.ceil(lift.line.length / spacing)
         step = lift.line.length / spans
         crossings = [line for line, _ in pistes] + [other.line for other in lifts if other != lift]
@@ -127,7 +134,7 @@ def select_routes(ways, project, sector, terrain):
         for i in range(1, spans):
             # Shift towers near crossings off the ski line, keeping spans near uniform.
             d = i * step
-            if lift.kind == "tbar":
+            if lift.kind == "tbar" or lift.name == "Andes Express":
                 lift.masts.append(lift.line.interpolate(d))
                 continue
             previous = lift.line.project(lift.masts[-1]) if lift.masts else 0
@@ -293,6 +300,9 @@ def shape_snow(terrain, sector, pistes, lifts):
     if "prado_link_xz" in sector:
         exits.append((LineString(sector["prado_link_xz"]), 13))
     if "crossfall_reduction" in sector:
+        if "summits" in sector:
+            from valle import downhill
+            downhill(terrain, pistes)
         bench_pistes(terrain, pistes + exits, sector["crossfall_reduction"])
     else:
         for spec, (line, width) in zip(sector["pistes"], pistes):

@@ -40,6 +40,8 @@ def sign_image(name, grade):
         pen.rectangle((72, 75, 178, 181), color)
     elif grade["symbol"] == "triangle":
         pen.polygon([(125, 60), (57, 183), (193, 183)], color)
+    elif grade["symbol"] == "diamond":
+        pen.polygon([(125, 51), (60, 127), (125, 204), (190, 127)], color)
     else:
         raise ValueError(grade)
     label = name.upper()
@@ -146,7 +148,7 @@ def clear_zones(sector, lifts, spawns, buildings):
 
 def entrance(line, width, blocked, pistes, surface, start):
     """Prefer the first open shoulder, angled in to face the approach."""
-    for distance in range(start, 55, 2):
+    for distance in range(start, min(151, int(line.length)-3), 2):
         centre = np.array(line.interpolate(distance).coords[0])
         forward = np.array(line.interpolate(distance+5).coords[0]) - line.interpolate(distance-5).coords[0]
         forward /= np.linalg.norm(forward)
@@ -189,6 +191,21 @@ def contour_points(terrain, alpha, spacing, surface):
             xz = shapely.get_coordinates(ring.segmentize(2))
             y = np.array([surface(*p) for p in xz])
             xyz = np.column_stack((xz[:, 0], y, xz[:, 1]))
+            if terrain.dx > 1.25:
+                # At coarser sampling a raster staircase can add >10% to
+                # arc length. Measure straight 3D gaps along the actual bank.
+                previous = xyz[0]
+                yield previous
+                for a, b in zip(xyz, xyz[1:]):
+                    if np.linalg.norm(b-previous) < spacing:
+                        continue
+                    v, u = b-a, a-previous
+                    k = u @ v
+                    f = (np.sqrt(max(0, k*k+(spacing**2-u@u)*(v@v)))-k)/(v@v)
+                    previous = a+v*f
+                    previous[1] = surface(*previous[::2])
+                    yield previous
+                continue
             length = np.r_[0, np.cumsum(np.linalg.norm(np.diff(xyz, axis=0), axis=1))]
             distances = np.linspace(0, length[-1], round(length[-1]/spacing), endpoint=False)
             yield from np.column_stack([np.interp(distances, length, v) for v in xyz.T])
@@ -249,6 +266,8 @@ def make_markings(sector, terrain, snow, pistes, records, lifts, spawns, buildin
         dist = shapely.distance(lines, p) - radii
         for i in np.argsort(dist):
             line = lines[i]
+            if "summits" in sector and dist[i] < -.98:
+                continue
             along = line.project(p)
             if not 1 < along < line.length-1:
                 continue
@@ -307,6 +326,10 @@ def marking_preview(path, terrain, snow, markings, textures):
     """Map the individual stakes and show the actual in-map sign faces."""
     left, top, scale = -835, 750, 1.55
     width, height = 1890, 1890
+    full = len(markings["entries"]) > 15
+    if full:
+        left, top, scale = -1150, 4500, .74
+        width, height = 2280, 3760
     x = (left-terrain.xmin)/terrain.dx
     z = (top-terrain.zmin)/terrain.dz
     alpha = Image.fromarray(snow[..., 3]).crop((x, z-height/scale/terrain.dz,
@@ -330,12 +353,13 @@ def marking_preview(path, terrain, snow, markings, textures):
         cx, cy = px(*entry["position"][::2])
         pen.rounded_rectangle((cx-13, cy-9, cx+13, cy+9), 3, entry["color"], "white", 3)
     pen.rectangle((width, 0, img.width, height), ink)
-    pen.text((width+42, 42), "PRADO   /   PISTAS", "white", title)
+    pen.text((width+42, 42), "VALLE NEVADO   /   2.0" if full else "PRADO   /   PISTAS", "white", title)
     pen.text((width+42, 113), f"{len(markings['entries'])} accesos  ·  {markings['pole_count']} balizas",
              "#bcdaed", small)
     for i, tex in enumerate(t for k, t in textures.items() if "_Trail_" in k):
         face = Image.open(io.BytesIO(gzip.decompress(base64.b64decode(tex["data"]))))
-        img.paste(face.resize((520, 130), Image.Resampling.LANCZOS), (width+60, 177+140*i))
+        w, h = (324, 81) if full else (520, 130)
+        img.paste(face.resize((w, h), Image.Resampling.LANCZOS), (width+60, 177+(h+10)*i))
     pen.line((56, height-62, 56+100*scale, height-62), ink, 6)
     pen.text((56, height-107), "100 m", ink, small)
     img.save(path, optimize=True)

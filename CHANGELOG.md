@@ -2,8 +2,46 @@
 
 Cambios del mapa y del proyecto. Las versiones del mapa siguen el campo
 `mod_version` alcanzado por la salida en `output/` (`tools/config.json` =
-1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3; `tools/prado14.json` = 1.4; `tools/prado15.json` = 1.5; `tools/prado16.json` = 1.6; `tools/prado17.json` = 1.7; `tools/prado18.json` = 1.8). La versión de formato
+1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3; `tools/prado14.json` = 1.4; `tools/prado15.json` = 1.5; `tools/prado16.json` = 1.6; `tools/prado17.json` = 1.7; `tools/prado18.json` = 1.8; `tools/valle20.json` = 2.0). La versión de formato
 (`version: 0.5` de Jibbers Map Tools) es independiente.
+
+## 2.0 — 2026-12-17
+
+- Primera cobertura amplia de **Valle Nevado** en un único terreno continuo de
+  5.500 × 5.500 m con heightmap 4097² (≈1,34 m por muestra) a partir de una
+  ventana GEM-15 de 400 × 400 muestras (`tools/fetch_valle.py`).
+- **38 pistas en 43 tramos** (38,7 km): 4 verdes, 12 azules, 17 rojas y 5
+  negras. La selección y dificultad provienen de `3MAPA_compressed.pdf` y las
+  vías OSM validadas; se añadieron nivelación transversal, perfil monótono,
+  rampas de salida y ajuste de las suelas a la cuantización del collider. En
+  38.591 cortes la inclinación lateral mediana es 0,63° (p90 2,22°) y la
+  máxima subida residual es 0,43 m.
+- **14 andariveles y 15 salidas**: se añaden Andes Express, Mirador y Embalse
+  (sillas), Escondida, Ballicas, Tres Puntas y Valle del Inca (arrastres T) y
+  Ancla (arrastre T); 353 torres, 1 góndola y 1 telecuerda. Todas las salidas
+  parten con velocidad y dirección reales; el snowpark conserva su salida.
+- **9 edificios** (121 partes, 14 colliders, 4 mallas, 20 texturas, 24
+  materiales): los seis de Prado 1.8 más tres casetas de socorro aproximadas en
+  Andes, Mirador y Tres Puntas.
+- **Señalización completa**: 43 carteles de doble cara (38 pistas, cuatro
+  dificultades incluido el rombo negro) y 7.430 balizas de bambú en 342 lotes,
+  con separación mediana de 10,00 m sobre los contornos reales de la nieve.
+- **Horizonte y rocas**: cordillera de baja resolución desde Copernicus DEM
+  hasta 14,6 km por lado (167.872 triángulos en 9 lotes, sin montañas de fondo
+  predeterminadas) y 68 afloramientos rocosos en laderas de más de 39° y a más
+  de 58 m de lo pisado (103.394 triángulos en 13 lotes). Son mallas visuales
+  sin colisión.
+- Validación: importación, guardado, reapertura y reexportación en copia
+  aislada de Unity 6000.3.12f1 superadas; el mapa generado y el reexportado
+  pasan `tools/validate_jbrmap.py` y la auditoría (`416` objetos propios, `528`
+  partes, `14` colliders, `369` mallas, `64` texturas). Prado 1.8 se regenera
+  byte a byte igual.
+- Documentación reorganizada: el [README](README.md) presenta el proyecto,
+  las pistas y el proceso de construcción; las pruebas y notas por versión se
+  trasladaron a [`docs/REVISION-INTERNA.md`](docs/REVISION-INTERNA.md).
+- Pendiente de revisión en terreno: pistas sin eje fiable (Rock & Roll, Camino
+  Ostra, Charlestón, El Plomo, El Dedo, Cerro Amarillo, La Ola y Boarder
+  Cross) y prueba de rendimiento y comportamiento dentro de Jibbers.
 
 ## 1.8 — 2026-12-17
 

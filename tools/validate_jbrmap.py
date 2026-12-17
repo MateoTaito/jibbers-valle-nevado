@@ -80,7 +80,7 @@ def check_park(rails, spawns, surface):
         print(f"  Salto {i}: recepción despejada, riel más próximo a {clearance:.1f} m")
 
 
-def check_placements(ch, heights, alpha, spawns, revised=False, station_exits=False, park=False):
+def check_placements(ch, heights, alpha, spawns, revised=False, station_exits=False, park=False, full=False):
     origin = xyz(ch)
     size = xyz(ch, "size")
 
@@ -166,7 +166,12 @@ def check_placements(ch, heights, alpha, spawns, revised=False, station_exits=Fa
             assert np.all((spans >= 20) & (spans <= 55.1)), f"{key} invalid mast spacing: {spans}"
         print(f"  {key} {obj['id']}: {count} torres, tramo máximo {spans.max():.1f} m")
 
-    if park:
+    if full:
+        assert len(lines) == 14 and len(spawns) == 15
+        kinds = [o["id"] for _, _, o in terminals.values()]
+        assert sorted(kinds) == sorted(["chairlift"]*5 + ["gondola", "ropetow"] + ["tbar"]*7)
+        check_park(rails, spawns, surface)
+    elif park:
         assert len(lines) == 6 and len(spawns) == 7
         assert {s["name"] for s in spawns.values()} == {
             "Prado top", "Vaivén top", "Candonga top", "Bajo Cero top", "Carrusel top", "Baby top", "Snowpark"}
@@ -216,7 +221,11 @@ def check_placements(ch, heights, alpha, spawns, revised=False, station_exits=Fa
                     h, a = surface(*([x, z] + along*forward + dx*side))
                     assert a < 0.01
                     gaps.append(y - 0.95*math.cos(pitch) - dz*math.sin(pitch) - h)
-            assert -0.02 < min(gaps) < 0.02 and max(gaps) < 0.04, f"{name}: ski clearance {min(gaps)}..{max(gaps)}"
+            # Map Tools ExportHeightmapR16 truncates normalized heights, so a
+            # Unity round trip can shift a vertex by one R16 quantum (2.7 cm
+            # on 2.0). Unity itself checks the reopened collider to ±1.5 cm.
+            tol = max(0.02, ch["size-y"]/65535 + 0.002)
+            assert -tol < min(gaps) < tol and max(gaps) < 0.04, f"{name}: ski clearance {min(gaps)}..{max(gaps)}"
             print(f"  {name}: esquís {min(gaps)*100:.1f}–{max(gaps)*100:.1f} cm")
         else:
             assert clearance >= 18, f"{name} run-out too close to lift: {clearance:.1f} m"
@@ -228,7 +237,9 @@ def check_placements(ch, heights, alpha, spawns, revised=False, station_exits=Fa
                 assert powder <= 0.01, f"{name} powder at {metre} m"
                 if offset == 0 and metre:
                     gliding = station_exits and np.linalg.norm(xyz(sp, "velocity")) > 0
-                    assert h < ground + (0.02 if gliding else 0), f"{name} faces uphill"
+                    # The platform may sit one R16 quantum (about 2.7 cm on 2.0)
+                    # above the spawn vertex without forming an uphill run-out.
+                    assert h < ground + (0.03 if gliding else 0), f"{name} faces uphill"
         drop = ground - surface(*launch.coords[-1])[0]
         assert drop > 1, f"{name} flat run-out"
         print(f"  {name}: altura +{y-ground:.2f} m, separación {clearance:.1f} m, bajada {drop:.1f} m en 25 m")
@@ -578,7 +589,8 @@ def check_detailed_buildings(objects, mesh_library, texture_library, sector_cfg,
         assert col_union.difference(wall_poly.buffer(6.0)).area < 0.5, "Colisión demasiado grande"
         col_top = max(col_tops)
         # Foundation and free-wall checks over the collider footprint.
-        boundary = LineString(col_union.exterior.coords).segmentize(0.8)
+        parts = col_union.geoms if col_union.geom_type == "MultiPolygon" else [col_union]
+        boundary = shapely.union_all([LineString(p.exterior.coords) for p in parts]).segmentize(0.8)
         bx, bz = shapely.get_coordinates(boundary).T
         xmin, zmin, xmax, zmax = col_union.bounds
         xs, zs = np.meshgrid(np.linspace(xmin, xmax, 9), np.linspace(zmin, zmax, 7))
@@ -619,7 +631,7 @@ def check_detailed_buildings(objects, mesh_library, texture_library, sector_cfg,
           f"{len(texture_library)} texturas, {len(used_mats)} materiales.")
 
 
-def check_markings(objects, meshes, textures, sector, terrain, surface):
+def check_markings(objects, meshes, textures, sector, terrain, surface, quantum=0.02):
     """Read the actual map geometry, including after a Unity re-export."""
     from scipy.spatial import cKDTree
     from build_base import route_inputs
@@ -668,7 +680,7 @@ def check_markings(objects, meshes, textures, sector, terrain, surface):
         if key == prefix+"PisteSign":
             pos = Point(origin[::2])
             candidates = [(rid, line) for rid, (line, width, r) in routes.items()
-                          if tex == prefix+sign_name(r["name"]) and line.project(pos) < 55
+                          if tex == prefix+sign_name(r["name"]) and line.project(pos) < 151
                           and abs(line.distance(pos) - width/2) < 2]
             assert len(candidates) == 1, f"Cartel fuera del acceso: {tex}"
             rid, line = candidates[0]
@@ -688,7 +700,9 @@ def check_markings(objects, meshes, textures, sector, terrain, surface):
                 # The centre of the octagonal cap is the last vertex.
                 x, y, z = stalk[-1]
                 snow, depth = surface(x, z)
-                assert abs(y-snow-cfg["pole_height_m"]) < 0.02 and stalk[:, 1].min() < snow-0.35
+                # Re-exporting can shift the R16 surface by one quantum.
+                assert abs(y-snow-cfg["pole_height_m"]) < max(0.02, quantum + 0.002) \
+                    and stalk[:, 1].min() < snow-0.35
                 assert abs(np.ptp(stalk[:, 0])-cfg["pole_diameter_m"]) < 0.001
                 assert depth < 0.35, f"{r['name']}: baliza fuera del borde"
                 point = Point(x, z)
@@ -700,7 +714,7 @@ def check_markings(objects, meshes, textures, sector, terrain, surface):
                 poles.append(stalk[-1])
     assert used == set(meshes) and signs == set(routes) and len(sides) == 2*len(routes)
     gaps = cKDTree(poles).query(poles, 2)[0][:, 1]
-    assert len(poles) == 1475 and gaps.min() > 5.9
+    assert (len(poles) > 7000 if "summits" in sector else len(poles) == 1475) and gaps.min() > 5.9
     assert abs(np.median(gaps)-cfg["spacing_m"]) < 0.25
     assert np.mean(abs(gaps-cfg["spacing_m"]) < 1) > 0.90
     print(f"  {len(signs)} carteles, {len(sides)} bordes, {len(poles)} balizas; "
@@ -744,13 +758,14 @@ def main(path: Path):
         assert ch["snow-mask-4channel"]
         heights = ch["position-y"] + arr.astype(float) * (ch["size-y"]/65535)
         variant = d["id"].removeprefix("valle-nevado-prado-")
-        park = variant in ("14", "15", "16", "17", "18")
+        full = d["id"] == "valle-nevado-20"
+        park = full or variant in ("14", "15", "16", "17", "18")
         station_exits = park or d["id"] == "valle-nevado-prado-13"
         check_placements(ch, heights, alpha, d["spawnpoints"],
-                         station_exits or d["id"] == "valle-nevado-prado-12", station_exits, park)
-        if variant in ("15", "16", "17", "18"):
+                         station_exits or d["id"] == "valle-nevado-prado-12", station_exits, park, full)
+        if full or variant in ("15", "16", "17", "18"):
             from build_base import load_config
-            sector_cfg = load_config(Path(__file__).with_name(f"prado{variant}.json"))["sector"]
+            sector_cfg = load_config(Path(__file__).with_name("valle20.json" if full else f"prado{variant}.json"))["sector"]
             origin = xyz(ch)
             size = xyz(ch, "size")
             def surface(x, z):
@@ -773,6 +788,28 @@ def main(path: Path):
                 objects = list(ch["custom-objects"].values())
                 assert ch["custom-objects-count"] == len(objects)
                 meshes, textures = d["mesh-library"].copy(), d["texture-library"].copy()
+                if full:
+                    assert not d["allow-background-mountains"]
+                    prefix = sector_cfg["building_style"]["texture_prefix"]
+                    for role in ("Cordillera", "Roca"):
+                        keys = {k for k in meshes if k.startswith(prefix+role)}
+                        assert keys and textures.pop(prefix+role)["data"]
+                        for obj in objects[:]:
+                            part = obj["parts"]["value-0"]
+                            key = part["mesh"]
+                            if key not in keys:
+                                continue
+                            assert obj["disable-distance-culling"] == (role == "Cordillera")
+                            assert obj["colliders-count"] == 0 and obj["parts-count"] == 1
+                            assert part["materials"]["value-0"]["base-tex"] == prefix+role
+                            mesh = meshes.pop(key)
+                            n = mesh["vertex-count"]
+                            vertices = np.frombuffer(decode_blob(mesh["vertices"]), "<f4").reshape(-1,3)
+                            tri = np.frombuffer(decode_blob(mesh["triangles-0"]), "<i4").reshape(-1,3)
+                            assert 0 < n == len(vertices) < 65536 and np.isfinite(vertices).all()
+                            assert tri.min() >= 0 and tri.max() < n
+                            objects.remove(obj)
+                        assert not keys.intersection(meshes)
                 if "piste_markings" in sector_cfg:
                     from sector import Terrain
                     terrain = Terrain(heights, (origin[0], origin[0]+size[0], origin[2], origin[2]+size[2]))
@@ -782,7 +819,8 @@ def main(path: Path):
                                       if "_Bamboo_" in k or k.endswith("_PisteSign")}
                     paints = {k: textures.pop(k) for k in list(textures)
                               if "_Paint_" in k or "_Trail_" in k}
-                    check_markings(markings, marking_meshes, paints, sector_cfg, terrain, surface)
+                    check_markings(markings, marking_meshes, paints, sector_cfg, terrain, surface,
+                                   ch["size-y"]/65535)
                 print("  Edificios detallados:")
                 check_detailed_buildings(objects, meshes, textures, sector_cfg,
                                          surface, d["spawnpoints"], native_lines)
@@ -793,7 +831,7 @@ def main(path: Path):
                                 surface, d["spawnpoints"], native_lines)
         elif d["id"] not in ("valle-nevado-prado-12", "valle-nevado-prado-13"):
             assert ch["custom-objects-count"] == 0 and not d["mesh-library"] and not d["texture-library"]
-        if variant in ("16", "17", "18"):
+        if full or variant in ("16", "17", "18"):
             print("  Velocidades de salida:")
             check_spawn_velocities(d["spawnpoints"], sector_cfg)
     print("OK")

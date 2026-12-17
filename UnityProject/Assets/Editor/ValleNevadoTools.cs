@@ -22,6 +22,7 @@ namespace ValleNevado.EditorTools
         const string Prado16Id = "valle-nevado-prado-16";
         const string Prado17Id = "valle-nevado-prado-17";
         const string Prado18Id = "valle-nevado-prado-18";
+        const string Valle20Id = "valle-nevado-20";
         const string GeneratedDir = "Assets/ValleNevado/Generated";
 
         [MenuItem("Jibbers/Valle Nevado/Importar base (valle-nevado-prado)")]
@@ -91,6 +92,14 @@ namespace ValleNevado.EditorTools
         public static void ImportPrado16Batch() => ImportAndCheck(Prado16Id);
         public static void ImportPrado17Batch() => ImportAndCheck(Prado17Id);
         public static void ImportPrado18Batch() => ImportAndCheck(Prado18Id);
+        public static void ImportValle20Batch() => ImportAndCheck(Valle20Id);
+
+        [MenuItem("Jibbers/Valle Nevado/Importar Valle Nevado 2.0")]
+        public static void ImportValle20Menu()
+        {
+            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                ImportBase(Valle20Id);
+        }
 
         static void ImportAndCheck(string mapId)
         {
@@ -112,7 +121,8 @@ namespace ValleNevado.EditorTools
 
         static void CheckGeometry(MapExporter exporter, string mapId)
         {
-            bool prado18 = mapId == Prado18Id;
+            bool full = mapId == Valle20Id;
+            bool prado18 = mapId == Prado18Id || full;
             bool prado17 = mapId == Prado17Id || prado18;
             bool prado16 = mapId == Prado16Id || prado17;
             bool prado15 = mapId == Prado15Id || prado16;
@@ -142,7 +152,7 @@ namespace ValleNevado.EditorTools
 
             var lifts = exporter.GetComponentsInChildren<LiftSetup>();
             var spawns = exporter.GetComponentsInChildren<MapSpawnPoint>();
-            if (lifts.Length != (park ? 6 : 7) || spawns.Length != 7)
+            if (lifts.Length != (full ? 14 : park ? 6 : 7) || spawns.Length != (full ? 15 : 7))
                 throw new InvalidDataException("Faltan andariveles o puntos de salida.");
             if (park)
             {
@@ -171,7 +181,7 @@ namespace ValleNevado.EditorTools
                     throw new InvalidDataException("Snowpark incompleto.");
             }
             if (prado17)
-                CheckDetailedBuildings(exporter, data, origin, mask, powderMax, prado18);
+                CheckDetailedBuildings(exporter, data, origin, mask, powderMax, prado18, full);
             else if (prado15)
                 CheckBuildings(exporter, terrain, data, origin, mask, powderMax);
             foreach (var lift in lifts)
@@ -250,8 +260,6 @@ namespace ValleNevado.EditorTools
 
         static void CheckSpawnVelocities(MapSpawnPoint[] spawns)
         {
-            if (spawns.Length != 7)
-                throw new InvalidDataException("Se esperaban siete salidas con velocidad.");
             foreach (var sp in spawns)
             {
                 if (!sp.forwardVelocity || sp.speedKmh < 3f)
@@ -353,7 +361,7 @@ namespace ValleNevado.EditorTools
         }
 
         static void CheckDetailedBuildings(MapExporter exporter, TerrainData data,
-            Vector3 origin, Texture2D mask, float powderMax, bool marked)
+            Vector3 origin, Texture2D mask, float powderMax, bool marked, bool full)
         {
             var custom = exporter.GetComponentsInChildren<CustomMapObject>();
             int signs = 0, poles = 0;
@@ -365,9 +373,10 @@ namespace ValleNevado.EditorTools
             var textures = new HashSet<Texture2D>();
             bool wallMesh = false, roofMesh = false, gableMesh = false, wedgeMesh = false;
             int index = 0;
+            int skyline = 0, rocks = 0;
             foreach (var obj in custom)
             {
-                if (obj.surfaceType != SurfaceType.Generic || obj.timedVisibility || obj.disableDistanceCulling)
+                if (obj.surfaceType != SurfaceType.Generic || obj.timedVisibility || (!full && obj.disableDistanceCulling))
                     throw new InvalidDataException("Edificio detallado con superficie o visibilidad inesperada.");
                 var filters = obj.GetComponentsInChildren<MeshFilter>(true);
                 if (marked && filters.Length == 1)
@@ -378,7 +387,11 @@ namespace ValleNevado.EditorTools
                     if (!mesh || !mesh.isReadable || !tex || !AssetDatabase.Contains(tex) ||
                         mat.shader.name != "Custom/CustomObjectLit" || obj.GetComponentInChildren<Collider>())
                         throw new InvalidDataException("Señalización sin textura, malla o libre paso.");
-                    if (mesh.name.EndsWith("_PisteSign") && tex.name.Contains("_Trail_"))
+                    if (full && mesh.name.Contains("_Cordillera") && obj.disableDistanceCulling)
+                        skyline++;
+                    else if (full && mesh.name.Contains("_Roca") && !obj.disableDistanceCulling)
+                        rocks++;
+                    else if (mesh.name.Contains("_PisteSign") && tex.name.Contains("_Trail_"))
                     {
                         signs++;
                         plates.Add(tex);
@@ -481,13 +494,15 @@ namespace ValleNevado.EditorTools
             }
             if (marked)
             {
-                if (signs != 15 || plates.Count != 12 || paints.Count != 3 || poles != 1475)
+                if (full ? (signs != 43 || plates.Count != 38 || paints.Count != 4 || poles < 7000 ||
+                            skyline == 0 || rocks == 0) :
+                           (signs != 15 || plates.Count != 12 || paints.Count != 3 || poles != 1475))
                     throw new InvalidDataException($"Señalización incompleta: {signs} carteles y {poles} balizas.");
                 Debug.Log($"[ValleNevado] {signs} carteles de {plates.Count} pistas y {poles} balizas.");
             }
-            int expectedTextures = marked ? 19 : 23;
-            if (index != (marked ? 6 : 9) || parts != (marked ? 97 : 133) ||
-                colliders != (marked ? 11 : 13) || meshes.Count != 4 || materials.Count != expectedTextures + 4 ||
+            int expectedTextures = full ? 20 : marked ? 19 : 23;
+            if (index != (full ? 9 : marked ? 6 : 9) || parts != (full ? 121 : marked ? 97 : 133) ||
+                colliders != (full ? 14 : marked ? 11 : 13) || meshes.Count != 4 || materials.Count != expectedTextures + 4 ||
                 textures.Count != expectedTextures || texturedMats != expectedTextures ||
                 plainMats != 4 || emissionMats != (marked ? 0 : 1) ||
                 !wallMesh || !roofMesh || !gableMesh || !wedgeMesh)
@@ -548,7 +563,7 @@ namespace ValleNevado.EditorTools
                 throw new InvalidDataException("La importación no creó objetos. Revisa la consola.");
             }
 
-            if (mapId == Prado16Id || mapId == Prado17Id || mapId == Prado18Id)
+            if (mapId == Prado16Id || mapId == Prado17Id || mapId == Prado18Id || mapId == Valle20Id)
             {
                 // Jibbers derives speed and direction from each spawn vector.
                 // Keep every terminal editable as forward velocity + km/h in Unity.
@@ -675,7 +690,7 @@ namespace ValleNevado.EditorTools
 
         static void PersistCustomObjectAssets(GameObject root, string mapId)
         {
-            bool detailed = mapId == Prado17Id || mapId == Prado18Id;
+            bool detailed = mapId == Prado17Id || mapId == Prado18Id || mapId == Valle20Id;
             var meshes = new HashSet<Mesh>();
             var materials = new HashSet<Material>();
             foreach (var obj in root.GetComponentsInChildren<CustomMapObject>(true))
@@ -712,8 +727,9 @@ namespace ValleNevado.EditorTools
                         if (materials.Add(mat) && !AssetDatabase.Contains(mat))
                         {
                             var texture = mat.GetTexture("_BaseMap");
-                            if (mapId == Prado18Id && texture &&
-                                (texture.name.Contains("_Trail_") || texture.name.Contains("_Paint_")))
+                            if ((mapId == Prado18Id || mapId == Valle20Id) && texture &&
+                                (texture.name.Contains("_Trail_") || texture.name.Contains("_Paint_") ||
+                                 texture.name.Contains("_Cordillera") || texture.name.Contains("_Roca")))
                                 mat.name = texture.name;
                             else if (detailed)
                                 mat.name = mapId + "_BuildingMat_" + materials.Count.ToString("D2");
@@ -776,6 +792,23 @@ namespace ValleNevado.EditorTools
             if (tex == null) return null;
             if (AssetDatabase.Contains(tex)) return tex;
             tex.name = baseName;
+            // A 4096 RGBA mask serialized as YAML exceeds GitHub's file limit.
+            if (baseName.StartsWith(Valle20Id + "_"))
+            {
+                string png = AssetDatabase.GenerateUniqueAssetPath(GeneratedDir + "/" + baseName + ".png");
+                File.WriteAllBytes(png, tex.EncodeToPNG());
+                AssetDatabase.ImportAsset(png, ImportAssetOptions.ForceSynchronousImport);
+                var importer = (TextureImporter)AssetImporter.GetAtPath(png);
+                importer.maxTextureSize = 4096;
+                importer.sRGBTexture = false;
+                importer.isReadable = true;
+                importer.mipmapEnabled = tex.mipmapCount > 1;
+                importer.wrapMode = tex.wrapMode;
+                importer.filterMode = tex.filterMode;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.SaveAndReimport();
+                return AssetDatabase.LoadAssetAtPath<Texture2D>(png);
+            }
             string path = AssetDatabase.GenerateUniqueAssetPath(GeneratedDir + "/" + baseName + ".asset");
             AssetDatabase.CreateAsset(tex, path);
             return tex;

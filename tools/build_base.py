@@ -44,10 +44,10 @@ def texture_data(arr: np.ndarray) -> dict:
     }
 
 
-def load_config(path):
+def load_config(path, osm=OSM_PATH):
     cfg = json.loads(path.read_text())
     if "base_config" in cfg:
-        base = load_config(path.parent / cfg["base_config"])
+        base = load_config(path.parent / cfg["base_config"], osm)
         for areas in ("groomed_areas_xz", "powder_areas_xz"):
             if areas in cfg["sector"]:
                 cfg["sector"][areas] = {**base["sector"].get(areas, {}), **cfg["sector"][areas]}
@@ -65,6 +65,10 @@ def load_config(path):
         route.update(edits.pop(str(route["id"]), {}))
     if edits:
         raise ValueError(f"Unknown piste IDs: {list(edits)}")
+    if "summits" in sector:
+        from valle import expand
+        _, ways, project = route_inputs(sector, osm)
+        expand(sector, ways, project)
     return cfg
 
 
@@ -209,7 +213,8 @@ def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_e
             return ImageFont.load_default(size=n)
 
     ink = "#152f46"
-    colors = {"novice": "#007e59", "easy": "#125ba2", "intermediate": "#b72b3f"}
+    full = len(lifts) > 7
+    colors = {"novice": "#007e59", "easy": "#125ba2", "intermediate": "#b72b3f", "advanced": "#151922"}
     for (line, _), record in zip(pistes, records):
         draw.line([px(*p) for p in line.coords], colors[record["difficulty"]], width=2)
     if park:
@@ -237,6 +242,10 @@ def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_e
         "Cuando": 0.62, "Polka": 0.5, "Cuncuna": 0.42, "Cancán": 0.45,
         "Diablada": 0.37, "Fox Trot": 0.52, "Retorno Bajo": 0.31,
     }
+    if full:
+        labels = {r["name"]: .5 for r in records}
+        labels.update({"Lazo": .41, "Camino Alto": .29, "La Felicidad": .35, "Tango II": .69,
+                       "El Beso": .73, "Momia": .28, "Diablada": .63, "Camino Bajo": .14})
     for (line, _), record in zip(pistes, records):
         name = record["name"]
         if name not in labels:
@@ -264,7 +273,7 @@ def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_e
         yaw = math.radians(sp["rotation-y"])
         if station_exits:
             # Mark the exact spawn separately so its number does not hide the terminal.
-            dx, dy = offsets[names[i-1]]
+            dx, dy = offsets.get(names[i-1], (22, -24))
             draw.line((x, y, x+dx, y+dy), ink, 1)
             draw.line((x, y, x + 12*math.sin(yaw), y - 12*math.cos(yaw)), ink, 2)
             draw.circle((x, y), radius=3, fill="#ffda62", outline=ink)
@@ -274,12 +283,12 @@ def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_e
         draw.circle((x, y), radius=10, fill="#ffda62", outline=ink, width=2)
         draw.text((x, y), str(i), ink, font(12), anchor="mm")
     draw.text((42, 38), "Valle Nevado", ink, font(37))
-    draw.text((44, 88), "PRADO  /  VAIVÉN  /  BAJO CERO", ink, font(16))
+    draw.text((44, 88), "2.0  /  PLANO DE REVISIÓN" if full else "PRADO  /  VAIVÉN  /  BAJO CERO", ink, font(16))
     draw.text((size-60, 48), "N", ink, font(20), anchor="mm")
     draw.polygon([(size-60, 65), (size-49, 95), (size-60, 88), (size-71, 95)], ink)
     draw.line((46, size-49, 46+200*sx, size-49), ink, width=4)
     draw.text((46, size-79), "200 m", ink, font(16))
-    x, y = size-263, size-360
+    x, y = size-263, size-360-35*max(0,len(names)-7)
     draw.rounded_rectangle((x, y, size-35, size-35), 12, "#f8fbff")
     draw.text((x+22, y+18), "PUNTOS DE SALIDA", ink, font(16))
     for i, name in enumerate(names, 1):
@@ -312,7 +321,7 @@ def main():
     ap.add_argument("--osm", type=Path, default=OSM_PATH)
     ap.add_argument("--out-dir", type=Path)
     args = ap.parse_args()
-    cfg = load_config(args.config)
+    cfg = load_config(args.config, args.osm)
     sector = cfg["sector"]
     (e0, n0), ways, project = route_inputs(sector, args.osm)
     terrain = load_terrain(args.dem, (e0, n0), sector)
@@ -325,8 +334,19 @@ def main():
     base_y = math.floor(terrain.h.min()) - 10
     size_y = math.ceil(float(terrain.h.max()) - base_y) + 10
     powder = shape_snow(terrain, sector, pistes, lifts)
+    if "summits" in sector:
+        from valle import downhill, launch_lanes, tow_approaches
+        downhill(terrain, [pair for pair, r in zip(pistes, records)
+                           if r["name"] in ("Lazo", "Camino Puntilla", "Camino Alto")])
+        tow_approaches(terrain, lifts)
+        launch_lanes(terrain, sector, starts)
+        downhill(terrain, [pair for pair, r in zip(pistes, records)
+                           if r["name"] in ("Retorno Medio", "Momia")])
     if "snowpark" in sector:
         sculpt_park(terrain, sector)
+    if "summits" in sector:
+        from valle import fit_soles
+        fit_soles(terrain, sector, starts, base_y, size_y)
     normalized = (terrain.h - base_y) / size_y
     if normalized.min() < 0 or normalized.max() > 1:
         raise ValueError("Terrain exceeds the vertical range of the chunk")
@@ -369,6 +389,10 @@ def main():
         custom_objects.extend(signs)
         mesh_library.update(meshes)
         texture_library.update(textures)
+    if "summits" in sector:
+        from range_mesh import scenery
+        landscape = scenery(terrain, powder, sector, args.dem, custom_objects, mesh_library, texture_library)
+        print(landscape)
     data = make_map(cfg, terrain, base_y, size_y, r16.tobytes(), snow, flow, objects, spawns,
                     custom_objects=custom_objects, mesh_library=mesh_library,
                     texture_library=texture_library)
@@ -392,6 +416,12 @@ def main():
             "osm": "© OpenStreetMap contributors (ODbL)", "piste_reference": "3MAPA_compressed.pdf",
         },
     }
+    if "summits" in sector:
+        data["allow-background-mountains"] = False
+        info["landscape"] = landscape
+        to_geo = Transformer.from_crs(UTM_EPSG, 4326, always_xy=True)
+        info["bbox_lonlat_west_south_east_north"] = to_geo.transform_bounds(
+            e0+xmin, n0+zmin, e0+xmax, n0+zmax)
     if "dtm" in sector:
         info["terrain"].update({k: sector[k] for k in (
             "dtm", "grade_multiplier", "grade_anchor_m", "piste_cut_m", "gondola_pad_m",
