@@ -9,13 +9,14 @@ Este proyecto genera una **base jugable y editable** del sector **Prado / Vaivé
 
 ## Estado actual
 
+- **Prado 1.8:** [mapa](output/prado-1.8/valle-nevado-prado-18.jbrmap) · [vista general](output/prado-1.8/preview.png) · [edificios y carteles](output/prado-1.8/edificios.png) · [plano de balizas](output/prado-1.8/pistas.png) · [datos de generación](output/prado-1.8/base_info.json).
 - **Prado 1.7:** [mapa](output/prado-1.7/valle-nevado-prado-17.jbrmap) · [vista general](output/prado-1.7/preview.png) · [vistas de los edificios](output/prado-1.7/edificios.png) · [datos de generación](output/prado-1.7/base_info.json).
 - **Prado 1.6:** [mapa](output/prado-1.6/valle-nevado-prado-16.jbrmap) · [vista general](output/prado-1.6/preview.png) · [datos de generación](output/prado-1.6/base_info.json).
 - **Prado 1.5:** [mapa](output/prado-1.5/valle-nevado-prado-15.jbrmap) · [vista general](output/prado-1.5/preview.png) · [vistas de los edificios](output/prado-1.5/edificios.png) · [datos de generación](output/prado-1.5/base_info.json).
 - **Prado 1.4:** [mapa](output/prado-1.4/valle-nevado-prado-14.jbrmap) · [vista general](output/prado-1.4/preview.png) · [Prado top antes y después](output/prado-1.4/prado-top.png) · [plano del snowpark](output/prado-1.4/snowpark.png) · [datos de generación](output/prado-1.4/base_info.json).
 - **Prado 1.3:** [mapa](output/prado-1.3/valle-nevado-prado-13.jbrmap) · [vista general](output/prado-1.3/preview.png) · [cortes transversales](output/prado-1.3/cortes.png) · [datos de generación](output/prado-1.3/base_info.json).
 - **Prado 1.2:** [mapa](output/prado-1.2/valle-nevado-prado-12.jbrmap) · [vista general](output/prado-1.2/preview.png) · [comparación con 1.1](output/prado-1.2/comparacion.png) · [datos de generación](output/prado-1.2/base_info.json).
-- **Base 1.1:** `output/valle-nevado-prado.jbrmap`. Las siete versiones usan formato 0.5 y se pueden instalar juntas en `~/.config/Jibbers/Maps/`.
+- **Base 1.1:** `output/valle-nevado-prado.jbrmap`. Las ocho versiones usan formato 0.5 y se pueden instalar juntas en `~/.config/Jibbers/Maps/`.
 - **Proyecto Unity listo:** `UnityProject/` (URP + `fun.jibbers.map-tools` + script de importación).
 - **Editor Unity instalado:** `~/Unity/Hub/Editor/6000.3.12f1/Editor/Unity` (`6000.3.12f1`, la misma versión que reporta Jibbers).
 - **Unity Hub (Flatpak):** `com.unity.UnityHub`.
@@ -24,6 +25,30 @@ Este proyecto genera una **base jugable y editable** del sector **Prado / Vaivé
 - **Repositorio:** público en GitHub — <https://github.com/MateoTaito/jibbers-valle-nevado> (primera publicación: 2026-12-17). Se versiona el código, el proyecto Unity, la salida 1.1 y los datos procesados; las entradas locales grandes o descargables quedan fuera de git (qué incluye y cómo reobtenerlas: sección «Repositorio» más abajo). Historial de versiones en [`CHANGELOG.md`](CHANGELOG.md).
 
 La escena importada está en `UnityProject/Assets/Scenes/valle-nevado-prado_base.unity`. Los respaldos de la versión inicial y de la corrección a la 1.1, con herramientas, salidas y assets de Unity, están en `backups/antes-correccion-prado-1.0.tar.gz` y `backups/antes-correccion-prado-1.1.tar.gz` (locales, no versionados en git).
+
+### Probar Prado 1.8
+
+Abre **Valle Nevado - Prado 1.8** en Jibbers. Desde **Prado top** se ven los carteles de Cuando y Polka. Los **15 accesos** de los 12 recorridos locales tienen carteles de doble cara con el nombre y el símbolo de dificultad de `resources/3MAPA_compressed.pdf`. Cuando tiene tres tramos señalizados y Tap I tiene dos, incluido el enlace hacia Sol.
+
+| Símbolo y color del plano | Pistas | Balizas |
+|---|---|---:|
+| Círculo verde | Cuando, Cuncuna | 378 |
+| Cuadrado azul | Polka, Tap I, Tap II, Fox Trot, Retorno Bajo | 579 |
+| Triángulo rojo | Sol I, Sol II, Sol, Diablada, Cancán | 518 |
+
+Los **1.475 palos de bambú** sobresalen 1,60 m de la nieve, miden 5,5 cm de diámetro en la base y tienen una banda blanca cerca de la punta. `tools/piste_markings.py` sigue ambos contornos de la nieve pisada y mide la separación sobre la pendiente (objetivo 10 m; mediana al vecino más próximo: 9,98 m). Deja aberturas en cruces, estaciones, salidas y módulos del parque. Entre Tap I y II usa también el ancho de cada pista para marcar los bordes interiores sobre la explanada compartida. Agrupa los palos en 69 mallas por tramo. Los carteles y las balizas son visuales, sin colisión.
+
+Quedan **seis edificios**. Bajo Cero es un solo refugio con techo oscuro y terraza. El hotel tiene una torre de 30,5 m, un ala de 34 m de largo y un chalet con el balcón por encima de la ladera. En la plaza se acercaron el pabellón y la nave de servicio a la estación y se retiraron la pantalla, su marco y la textura del mapa. Se conservan el relieve, las máscaras, el snowpark, los remontes y las siete salidas de 1.7.
+
+Para regenerar la señalización se necesita la fuente `DejaVuSans-Bold.ttf`. Los nombres, colores y símbolos del plano están en `tools/prado18.json`. Las posiciones por tramo y lado se guardan en `base_info.json`, en `piste_markings.entries`.
+
+```bash
+.venv/bin/python tools/build_base.py --config tools/prado18.json
+.venv/bin/python tools/validate_jbrmap.py output/prado-1.8/valle-nevado-prado-18.jbrmap
+install -Dm644 output/prado-1.8/valle-nevado-prado-18.jbrmap ~/.config/Jibbers/Maps/valle-nevado-prado-18.jbrmap
+```
+
+Escena editable: `UnityProject/Assets/Scenes/valle-nevado-prado-18_base.unity`. Reimportación: **Jibbers → Valle Nevado → Importar Prado 1.8** o `ImportPrado18Batch`. Se comprobaron la importación, el guardado, la reapertura y la reexportación en Unity con Map Tools 0.5.0. El mapa generado y el reexportado pasan el validador y la auditoría. Las vistas son renders de Blender; falta la prueba en Jibbers.
 
 ### Probar Prado 1.7
 
@@ -300,7 +325,7 @@ Repositorio público: <https://github.com/MateoTaito/jibbers-valle-nevado>. Prim
 
 | Versionado en git | Local, no versionado (`.gitignore`) |
 |---|---|
-| `tools/` — `build_base.py`, `sector.py`, `validate_jbrmap.py`, `extract_osm.py`, `fetch_tessadem.py`, `height_reference.py`, `snowpark.py`, `buildings.py`, `buildings_v2.py`, `config.json`, `prado12.json`, `prado13.json`, `prado14.json`, `prado15.json`, `prado16.json`, `prado17.json` | `.venv/` — recrear con `requirements.txt` |
+| `tools/` — `build_base.py`, `sector.py`, `validate_jbrmap.py`, `extract_osm.py`, `fetch_tessadem.py`, `height_reference.py`, `snowpark.py`, `buildings.py`, `buildings_v2.py`, `piste_markings.py`, `config.json`, `prado12.json` a `prado18.json` | `.venv/` — recrear con `requirements.txt` |
 | `UnityProject/Assets/`, `UnityProject/Packages/` (`fun.jibbers.map-tools` 0.5.0 vendorizado en 9b8d9f0, con su propia licencia), `UnityProject/ProjectSettings/` | `UnityProject/Library/`, `Temp/`, `Logs/`, `UserSettings/`, `*.csproj`/`*.sln` (los regenera Unity) |
 | `output/valle-nevado-prado.jbrmap` (1.1), `output/preview.png`, `output/base_info.json` | `backups/*.tar.gz` |
 | `data/processed/osm_valle_nevado.json`, `resources/*.png` (imágenes de referencia/corrección) | `data/raw/` — DEM, PBF y DTM descargables (ver abajo) |
@@ -316,7 +341,7 @@ Cómo reobtener las entradas locales de `data/raw/`:
 
 - Las fuentes de 15 y 30 m sirven para lomas, quebradas y desniveles generales; no capturan microrelieve ni parques reales. Los bordes del sector incluyen laderas fuera del dominio esquiable.
 - Los anchos y algunos enlaces se estiman a partir del plano y la pendiente. La góndola utiliza la geometría de silla como representación en el editor.
-- No hay árboles, rocas, señales, vehículos ni decoración fuera de los nueve edificios detallados: es la base editable, no un mapa terminado.
+- No hay árboles, rocas ni vehículos. Los edificios y la señalización representan de forma aproximada el sector local.
 - Solo se incluyó el sector Prado / Vaivén / Bajo Cero; el resto de Valle Nevado requeriría sectores adicionales o ampliar el recorte.
 
 ## Créditos y licencias

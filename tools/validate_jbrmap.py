@@ -446,18 +446,16 @@ def _same_material(a, b, tol=1e-6):
     return True
 
 
-def check_detailed_buildings(d, ch, mesh_library, texture_library, sector_cfg,
+def check_detailed_buildings(objects, mesh_library, texture_library, sector_cfg,
                              surface, spawns, native_lines):
     """Validate the textured landmark buildings and their colliders/foundations."""
-    from buildings_v2 import _material_dict, WEDGE_LOW
+    from buildings_v2 import _material_dict
 
     zones = sector_cfg["building_zones"]
     style = sector_cfg["building_style"]
     expected = [b for z in zones for b in z["buildings"]]
     assert style.get("generator") == 2
-    assert len(expected) == 9, "Se esperaban nueve edificios detallados"
-    objects = list(ch["custom-objects"].values())
-    assert ch["custom-objects-count"] == len(ch["custom-objects"]) == len(expected)
+    assert len(objects) == len(expected)
 
     prefix = style["texture_prefix"]
     mesh_roles = {
@@ -509,7 +507,7 @@ def check_detailed_buildings(d, ch, mesh_library, texture_library, sector_cfg,
         yaw = float(spec.get("yaw", 0.0))
         width, depth = map(float, spec["size_m"])
         wall, roof_h = float(spec["wall_m"]), float(spec["roof_m"])
-        cand = [(o, k) for k, o in zip(ch["custom-objects"].keys(), objects)
+        cand = [(o, k) for k, o in enumerate(objects)
                 if abs(o["position-x"] - x) < 0.01 and abs(o["position-z"] - z) < 0.01]
         assert len(cand) == 1, f"{spec['name']}: objeto ausente o duplicado"
         obj, obj_key = cand[0]
@@ -522,6 +520,8 @@ def check_detailed_buildings(d, ch, mesh_library, texture_library, sector_cfg,
         base_y = obj["position-y"]
         assert obj["parts-count"] == len(obj["parts"]) >= 6
         assert obj["colliders-count"] == len(obj["colliders"]) >= 1
+        if spec.get("terrace_contact"):
+            assert len(obj["colliders"]) == 4
         parts = list(obj["parts"].values())
         meshes_here = set()
         top_y = -math.inf
@@ -619,6 +619,94 @@ def check_detailed_buildings(d, ch, mesh_library, texture_library, sector_cfg,
           f"{len(texture_library)} texturas, {len(used_mats)} materiales.")
 
 
+def check_markings(objects, meshes, textures, sector, terrain, surface):
+    """Read the actual map geometry, including after a Unity re-export."""
+    from scipy.spatial import cKDTree
+    from build_base import route_inputs
+    from buildings_v2 import _material_dict
+    from piste_markings import bamboo_image, sign_image, sign_name
+    from sector import select_routes
+
+    cfg = sector["piste_markings"]
+    prefix = sector["building_style"]["texture_prefix"]
+    _, ways, project = route_inputs(sector)
+    runs, records, _, _ = select_routes(ways, project, sector, terrain)
+    routes = {str(r["id"]): (line, width, r) for (line, width), r in zip(runs, records)}
+    images = {}
+    for grade, spec in cfg["grades"].items():
+        images[prefix+"Paint_"+grade] = bamboo_image(spec["color"])
+        for name in spec["runs"]:
+            images[prefix+sign_name(name)] = sign_image(name, spec)
+    assert set(images) == set(textures)
+    for key, image in images.items():
+        tex = textures[key]
+        assert tex["encoding"] == "png" and not tex["linear"] and tex["mipmaps"]
+        actual = Image.open(io.BytesIO(decode_blob(tex["data"]))).convert("RGB")
+        assert actual.size == image.size and np.array_equal(actual, image), f"{key}: pintura o texto alterado"
+
+    decoded = {k: _decode_building_mesh(k, mesh)[0] for k, mesh in meshes.items()}
+    used = set()
+    signs = set()
+    sides = set()
+    poles = []
+    for obj in objects:
+        assert obj["parts-count"] == len(obj["parts"]) == 1
+        assert obj["colliders-count"] == len(obj["colliders"]) == 0
+        assert not obj["timed-visibility"] and not obj["disable-distance-culling"]
+        part = obj["parts"]["value-0"]
+        assert part["materials-count"] == len(part["materials"]) == 1
+        mat = part["materials"]["value-0"]
+        tex = mat["base-tex"]
+        assert tex in images and _same_material(mat, _material_dict({"texture": tex, "smoothness": 0.18}, ""))
+        key = part["mesh"]
+        used.add(key)
+        assert np.allclose(xyz(part, "local-scale"), 1)
+        origin = xyz(part, "local-position")
+        assert np.allclose(origin, xyz(obj), atol=0.003, rtol=0)
+        rotation = _euler_matrix(xyz(part, "local-rotation"))
+        world = decoded[key] @ rotation.T + origin
+        if key == prefix+"PisteSign":
+            pos = Point(origin[::2])
+            candidates = [(rid, line) for rid, (line, width, r) in routes.items()
+                          if tex == prefix+sign_name(r["name"]) and line.project(pos) < 55
+                          and abs(line.distance(pos) - width/2) < 2]
+            assert len(candidates) == 1, f"Cartel fuera del acceso: {tex}"
+            rid, line = candidates[0]
+            assert rid not in signs
+            signs.add(rid)
+            upstream = np.array(line.coords[0])-origin[::2]
+            assert -rotation[::2, 2] @ upstream > 0.6*np.linalg.norm(upstream), tex
+            clearance = [y-surface(x, z)[0] for x, y, z in world]
+            assert min(clearance[:24]) > 1 and min(clearance[24:]) < -0.2, tex
+        else:
+            assert key.startswith(prefix+"Bamboo_") and np.allclose(rotation, np.eye(3), atol=1e-5)
+            rid = key.split("_")[-2]
+            line, width, r = routes[rid]
+            assert tex == prefix+"Paint_"+r["difficulty"]
+            assert r["name"] in cfg["grades"][r["difficulty"]]["runs"]
+            for stalk in world.reshape(-1, 41, 3):
+                # The centre of the octagonal cap is the last vertex.
+                x, y, z = stalk[-1]
+                snow, depth = surface(x, z)
+                assert abs(y-snow-cfg["pole_height_m"]) < 0.02 and stalk[:, 1].min() < snow-0.35
+                assert abs(np.ptp(stalk[:, 0])-cfg["pole_diameter_m"]) < 0.001
+                assert depth < 0.35, f"{r['name']}: baliza fuera del borde"
+                point = Point(x, z)
+                assert line.distance(point) >= width/2-1
+                s = line.project(point)
+                centre = np.array(line.interpolate(s).coords[0])
+                tangent = np.array(line.interpolate(s+1).coords[0]) - line.interpolate(max(0, s-1)).coords[0]
+                sides.add((rid, tangent[0]*(z-centre[1]) > tangent[1]*(x-centre[0])))
+                poles.append(stalk[-1])
+    assert used == set(meshes) and signs == set(routes) and len(sides) == 2*len(routes)
+    gaps = cKDTree(poles).query(poles, 2)[0][:, 1]
+    assert len(poles) == 1475 and gaps.min() > 5.9
+    assert abs(np.median(gaps)-cfg["spacing_m"]) < 0.25
+    assert np.mean(abs(gaps-cfg["spacing_m"]) < 1) > 0.90
+    print(f"  {len(signs)} carteles, {len(sides)} bordes, {len(poles)} balizas; "
+          f"distancia mediana a la más cercana: {np.median(gaps):.2f} m.")
+
+
 def main(path: Path):
     d = json.loads(path.read_text())
     required = ["id", "name", "version", "mod-version", "author", "chunks", "spawnpoints"]
@@ -655,20 +743,14 @@ def main(path: Path):
               f"custom={ch['custom-objects-count']} trees={ch['tree-prototypes-count']} repeats={ch['repeats']}")
         assert ch["snow-mask-4channel"]
         heights = ch["position-y"] + arr.astype(float) * (ch["size-y"]/65535)
-        decorated = d["id"] in ("valle-nevado-prado-14", "valle-nevado-prado-15",
-                                "valle-nevado-prado-16", "valle-nevado-prado-17")
-        park = decorated
+        variant = d["id"].removeprefix("valle-nevado-prado-")
+        park = variant in ("14", "15", "16", "17", "18")
         station_exits = park or d["id"] == "valle-nevado-prado-13"
         check_placements(ch, heights, alpha, d["spawnpoints"],
                          station_exits or d["id"] == "valle-nevado-prado-12", station_exits, park)
-        has_buildings = d["id"] in ("valle-nevado-prado-15", "valle-nevado-prado-16",
-                                    "valle-nevado-prado-17")
-        if has_buildings:
-            sector_cfg = json.loads(Path(__file__).with_name("prado15.json").read_text())["sector"]
-            if d["id"] in ("valle-nevado-prado-16", "valle-nevado-prado-17"):
-                sector_cfg.update(json.loads(Path(__file__).with_name("prado16.json").read_text())["sector"])
-            if d["id"] == "valle-nevado-prado-17":
-                sector_cfg.update(json.loads(Path(__file__).with_name("prado17.json").read_text())["sector"])
+        if variant in ("15", "16", "17", "18"):
+            from build_base import load_config
+            sector_cfg = load_config(Path(__file__).with_name(f"prado{variant}.json"))["sector"]
             origin = xyz(ch)
             size = xyz(ch, "size")
             def surface(x, z):
@@ -686,11 +768,24 @@ def main(path: Path):
                 lift = obj["lift"]
                 posts = [base + xyz(lift["masts"], f"value-{i}") for i in range(lift["masts-count"])]
                 native_lines.append(LineString([q[[0, 2]] for q in [base, *posts, base + xyz(lift, "end-position")]]))
-            if d["id"] == "valle-nevado-prado-17":
+            if sector_cfg["building_style"].get("generator") == 2:
                 assert d["mesh-library"] and d["texture-library"]
+                objects = list(ch["custom-objects"].values())
+                assert ch["custom-objects-count"] == len(objects)
+                meshes, textures = d["mesh-library"].copy(), d["texture-library"].copy()
+                if "piste_markings" in sector_cfg:
+                    from sector import Terrain
+                    terrain = Terrain(heights, (origin[0], origin[0]+size[0], origin[2], origin[2]+size[2]))
+                    markings = [o for o in objects if o["colliders-count"] == 0]
+                    objects = [o for o in objects if o["colliders-count"]]
+                    marking_meshes = {k: meshes.pop(k) for k in list(meshes)
+                                      if "_Bamboo_" in k or k.endswith("_PisteSign")}
+                    paints = {k: textures.pop(k) for k in list(textures)
+                              if "_Paint_" in k or "_Trail_" in k}
+                    check_markings(markings, marking_meshes, paints, sector_cfg, terrain, surface)
                 print("  Edificios detallados:")
-                check_detailed_buildings(d, ch, d["mesh-library"], d["texture-library"],
-                                         sector_cfg, surface, d["spawnpoints"], native_lines)
+                check_detailed_buildings(objects, meshes, textures, sector_cfg,
+                                         surface, d["spawnpoints"], native_lines)
             else:
                 assert d["mesh-library"] and not d["texture-library"]
                 print("  Edificios de óxido:")
@@ -698,7 +793,7 @@ def main(path: Path):
                                 surface, d["spawnpoints"], native_lines)
         elif d["id"] not in ("valle-nevado-prado-12", "valle-nevado-prado-13"):
             assert ch["custom-objects-count"] == 0 and not d["mesh-library"] and not d["texture-library"]
-        if d["id"] in ("valle-nevado-prado-16", "valle-nevado-prado-17"):
+        if variant in ("16", "17", "18"):
             print("  Velocidades de salida:")
             check_spawn_velocities(d["spawnpoints"], sector_cfg)
     print("OK")

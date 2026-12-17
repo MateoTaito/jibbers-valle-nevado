@@ -66,7 +66,7 @@ def unit_roof_arrays():
     return _mesh_from_faces(faces)
 
 
-def unit_wedge_arrays():
+def unit_wedge_arrays(level_windows=False):
     """Sloped-top tower: vertical walls, full-height +X end, high=1 at +X."""
     lo = WEDGE_LOW
     corners = [
@@ -74,10 +74,12 @@ def unit_wedge_arrays():
         (-.5, lo, -.5), (.5, 1, -.5), (.5, 1, .5), (-.5, lo, .5),
     ]
     faces = []
-    faces.append(_face(corners, [3, 2, 6, 7], (0, 0, 1)))
-    faces.append(_face(corners, [1, 0, 4, 5], (0, 0, -1)))
+    # Clip the top storeys at the sloping roof instead of shearing every floor.
+    v = lo if level_windows else 1
+    faces.append(_face(corners, [3, 2, 6, 7], (0, 0, 1), [(0, 0), (1, 0), (1, 1), (0, v)]))
+    faces.append(_face(corners, [1, 0, 4, 5], (0, 0, -1), [(0, 0), (1, 0), (1, v), (0, 1)]))
     faces.append(_face(corners, [2, 1, 5, 6], (1, 0, 0)))
-    faces.append(_face(corners, [0, 3, 7, 4], (-1, 0, 0)))
+    faces.append(_face(corners, [0, 3, 7, 4], (-1, 0, 0), [(0, 0), (1, 0), (1, v), (0, v)]))
     faces.append(_face(corners, [7, 6, 5, 4], (-(1 - lo), 1, 0)))
     faces.append(_face(corners, [0, 1, 2, 3], (0, -1, 0)))
     return _mesh_from_faces(faces)
@@ -893,7 +895,7 @@ class _Draft:
         size = (span + 2 * overhang, ridge_h, ridge_len + 2 * overhang)
         pos = self._world(lx, eave_y, lz)
         self._add_part("roof", pos, (0.0, rot_y, 0.0), size, material_roof)
-        if snow:
+        if snow and self.spec.get("roof_snow", True):
             s = snow_inset
             snow_size = (size[0] * s, ridge_h * s, size[2] * s)
             snow_y = eave_y + ridge_h * (1.0 - s) + 0.065
@@ -1091,6 +1093,8 @@ def _build_bajocero_lodge(d):
     d.collider(main_cx, 0.0, main_w, D, wall)
     d.collider(wing_cx, wing_cz, wing_w, wing_d, wing_h)
     d.collider(bay_cx, bay_cz, bay_w, bay_d, bay_h)
+    if d.spec.get("terrace_contact"):
+        d.collider(deck_cx, outer_z - fz * deck_d / 2, deck_w, deck_d, top)
 
 
 def _build_bajocero_annex(d):
@@ -1145,8 +1149,8 @@ def _build_hotel_wing(d):
 def _build_hotel_tower(d):
     W, D, wall, roof_h = d.W, d.D, d.wall, d.roof_h
     total = wall + roof_h
-    podium_h = 4.5
-    tower_w, tower_d = 23.5, 12.2
+    podium_h = d.spec.get("podium_m", 4.5)
+    tower_w, tower_d = W - 2.5, D - 1.8
     tower_cx, tower_cz = 0.6, 0.30
 
     # Podium / lobby base with snow-covered terrace roof.
@@ -1197,7 +1201,7 @@ def _build_hotel_chalet(d):
     d.box("window_glass", 0.0, wy, gz + fz * 0.10, 4.0, 1.95, 0.10)
     # Front balcony and rail.
     bz = fz * (D / 2 + 0.80)
-    bal_y = 3.95
+    bal_y = d.spec.get("balcony_m", 3.95)
     d.box("trim_dark", 0.0, bal_y, bz, 15.4, 0.24, 1.6)
     d.box("roof_snow", 0.0, bal_y + 0.15, bz, 15.2, 0.08, 1.45)
     rail_y = bal_y + 0.62
@@ -1215,14 +1219,14 @@ def _build_hotel_chalet(d):
 
 def _build_plaza_main(d):
     W, D, wall, roof_h = d.W, d.D, d.wall, d.roof_h
-    base_h = 3.3
+    base_h = d.spec.get("shop_floor_m", 3.3)
     # Viewed from the front (+Z), +X is the viewer's left: tall block with LED
     # on the left, central gable bay, lower gallery wing on the right.
     tall_w = 20.5
     low_w = W - tall_w
     tall_cx = W / 2 - tall_w / 2
     low_cx = -W / 2 + low_w / 2
-    low_eave = 7.3
+    low_eave = wall - 0.7
 
     # White ground floor with shopfronts.
     d.box("facade_plaza_base", 0.0, base_h / 2, 0.0, W, base_h, D)
@@ -1255,12 +1259,12 @@ def _build_plaza_main(d):
     d.gable_wall("facade_gable_wood", bay_cx, wall - 0.02, bay_cz,
                  span=bay_w, ridge_len=bay_d, ridge_h=bay_roof_h, ridge_axis="z")
 
-    # Large LED screen on the left upper wall.
-    sx, sy = 10.2, 5.65
-    d.box("trim_dark", sx, sy, D / 2 + 0.10, 8.4, 3.65, 0.18)
-    d.box("screen_led", sx, sy, D / 2 + 0.22, 7.9, 3.25, 0.10)
+    if "screen_led" in d.materials:
+        sx, sy = 10.2, 5.65
+        d.box("trim_dark", sx, sy, D / 2 + 0.10, 8.4, 3.65, 0.18)
+        d.box("screen_led", sx, sy, D / 2 + 0.22, 7.9, 3.25, 0.10)
     # Blue sign over the right-hand gallery shopfronts.
-    d.box("sign_blue", -9.8, 2.86, D / 2 + 0.08, 5.2, 0.50, 0.12)
+    d.box("sign_blue", -9.8, base_h - 0.44, D / 2 + 0.08, 5.2, 0.50, 0.12)
 
     d.collider(0.0, 0.0, W, D, wall)
     d.collider(bay_cx, bay_cz, bay_w, bay_d, wall)
@@ -1277,12 +1281,13 @@ def _build_plaza_gallery(d):
                  span=W, ridge_len=D, ridge_h=roof_h, ridge_axis="z")
     # Big dark snowcat/service portal on the front gable end.
     fz_wall = fz * (D / 2)
-    ox, oy = -0.4, 2.15
+    raise_m = d.spec.get("portal_raise_m", 0)
+    ox, oy = -0.4, 2.15 + raise_m
     d.box("trim_dark", ox, oy + 0.15, fz_wall + fz * 0.10, 9.2, 5.25, 0.28)
     d.box("opening_dark", ox, oy, fz_wall + fz * 0.26, 8.1, 4.25, 0.14)
     # Orange container/panel beside the portal and small blue sign.
-    d.box("orange_panel", 5.75, 2.25, fz_wall + fz * 0.15, 2.35, 4.35, 0.18)
-    d.box("sign_blue", 5.75, 4.78, fz_wall + fz * 0.18, 3.25, 0.52, 0.12)
+    d.box("orange_panel", 5.75, 2.25 + raise_m/2, fz_wall + fz * 0.15, 2.35, 4.35 + raise_m, 0.18)
+    d.box("sign_blue", 5.75, 4.78 + raise_m, fz_wall + fz * 0.18, 3.25, 0.52, 0.12)
     # Roof vents.
     eave = wall - 0.02
     for vz in (-6.5, 6.0):
@@ -1389,6 +1394,13 @@ def make_detailed_buildings(terrain, powder, sector, pistes, lifts, starts=None)
                   "gable": style["mesh_gable"], "wedge": style["mesh_wedge"]}
     mesh_arrays = {mesh_names[kind]: MESH_BUILDERS[kind]()
                    for kind in MESH_BUILDERS}
+    if style.get("level_windows"):
+        mesh_arrays[mesh_names["wedge"]] = unit_wedge_arrays(level_windows=True)
+        # The two end faces of the shared box are wound in reverse. Map V
+        # by vertex height so the shop doors stay below the upper windows.
+        verts, normals, uv, _ = mesh_arrays[mesh_names["box"]]
+        walls = normals[:, 1] == 0
+        uv[walls, 1] = verts[walls, 1] + 0.5
     objects, records, footprints = [], [], []
     used_materials = set()
     used_textures = set()
@@ -1409,9 +1421,9 @@ def make_detailed_buildings(terrain, powder, sector, pistes, lifts, starts=None)
             used_materials.update(mkeys)
             used_meshes.update(lib)
 
-    expected_meshes = {mesh_names[kind] for kind in used_meshes}
-    packed_meshes = {key: _pack_mesh(key, mesh_arrays[key])
-                     for key in expected_meshes}
+    # Preserve the published library order across Python hash seeds.
+    packed_meshes = {mesh_names[k]: _pack_mesh(mesh_names[k], mesh_arrays[mesh_names[k]])
+                     for k in ("box", "gable", "roof", "wedge") if k in used_meshes}
     assert used_materials == set(mats), f"Unused materials: {set(mats) - used_materials}"
     expected_textures = set()
     for spec in style["materials"].values():

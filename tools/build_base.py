@@ -51,6 +51,11 @@ def load_config(path):
         for areas in ("groomed_areas_xz", "powder_areas_xz"):
             if areas in cfg["sector"]:
                 cfg["sector"][areas] = {**base["sector"].get(areas, {}), **cfg["sector"][areas]}
+        style = cfg["sector"].get("building_style", {})
+        if "inherit_materials_except" in style:
+            style["materials"] = base["sector"]["building_style"]["materials"].copy()
+            for name in style.pop("inherit_materials_except"):
+                del style["materials"][name]
         for key in ("sector", "map"):
             base[key].update(cfg[key])
         cfg = base
@@ -285,15 +290,8 @@ def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_e
     img.save(path)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--config", type=Path, default=ROOT / "tools" / "config.json")
-    ap.add_argument("--dem", type=Path, default=DEM_PATH)
-    ap.add_argument("--osm", type=Path, default=OSM_PATH)
-    ap.add_argument("--out-dir", type=Path)
-    args = ap.parse_args()
-    cfg = load_config(args.config)
-    sector = cfg["sector"]
+def route_inputs(sector, osm=OSM_PATH):
+    """Shared geographic registration for generation and checking piste edges."""
     west, south, east, north = sector["bbox_lonlat"]
     to_utm = Transformer.from_crs("EPSG:4326", UTM_EPSG, always_xy=True)
     centre = to_utm.transform((west+east)/2, (south+north)/2)
@@ -303,8 +301,21 @@ def main():
         e, n = to_utm.transform(lon, lat)
         return e - e0, n - n0
 
+    ways = {w["id"]: w for w in json.loads(osm.read_text())["elements"] if w["type"] == "way"}
+    return (e0, n0), ways, project
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", type=Path, default=ROOT / "tools" / "config.json")
+    ap.add_argument("--dem", type=Path, default=DEM_PATH)
+    ap.add_argument("--osm", type=Path, default=OSM_PATH)
+    ap.add_argument("--out-dir", type=Path)
+    args = ap.parse_args()
+    cfg = load_config(args.config)
+    sector = cfg["sector"]
+    (e0, n0), ways, project = route_inputs(sector, args.osm)
     terrain = load_terrain(args.dem, (e0, n0), sector)
-    ways = {w["id"]: w for w in json.loads(args.osm.read_text())["elements"] if w["type"] == "way"}
     pistes, records, lifts, starts = select_routes(ways, project, sector, terrain)
     if "height_reference" in sector:
         registration = apply_reference(terrain, lifts, sector["height_reference"], ROOT / "resources")
@@ -350,6 +361,14 @@ def main():
         rails, park_spawn = make_park(terrain, sector)
         objects = [*objects, *rails]
         spawns.append(park_spawn)
+    markings = None
+    if "piste_markings" in sector:
+        from piste_markings import make_markings
+        signs, meshes, textures, markings = make_markings(
+            sector, terrain, snow, pistes, records, lifts, spawns, building_records)
+        custom_objects.extend(signs)
+        mesh_library.update(meshes)
+        texture_library.update(textures)
     data = make_map(cfg, terrain, base_y, size_y, r16.tobytes(), snow, flow, objects, spawns,
                     custom_objects=custom_objects, mesh_library=mesh_library,
                     texture_library=texture_library)
@@ -391,6 +410,9 @@ def main():
     if building_records:
         info["buildings"] = building_records
         info["building_style"] = building_style
+    if markings:
+        info["piste_markings"] = markings
+        print(f"{len(markings['entries'])} carteles, {markings['pole_count']} balizas de bambú.")
     if crossfalls:
         values = np.concatenate(crossfalls)
         info["terrain"]["crossfall"] = {
@@ -410,6 +432,9 @@ def main():
     preview(out / "preview.png", terrain, snow, pistes, records, lifts, spawns,
             sector["preview_resolution"], "station_exits" in sector, sector.get("snowpark"),
             building_records)
+    if markings:
+        from piste_markings import marking_preview
+        marking_preview(out / "pistas.png", terrain, snow, markings, texture_library)
     (out / "base_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     path = out / f"{data['id']}.jbrmap"
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

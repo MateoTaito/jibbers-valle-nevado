@@ -1,0 +1,7920 @@
+{
+ "sector": "Valle Nevado - Sector Prado / Vaivén / Bajo Cero",
+ "map_id": "valle-nevado-prado-18",
+ "mod_version": "1.8",
+ "bbox_lonlat_west_south_east_north": [
+  -70.26188661863114,
+  -33.36217596282193,
+  -70.23796364236118,
+  -33.34257497480998
+ ],
+ "utm_epsg": "EPSG:32719",
+ "utm_origin_easting_northing": [
+  383699.87450028997,
+  6308950.066709279
+ ],
+ "terrain": {
+  "x": [
+   -1100.0,
+   1100.0
+  ],
+  "z": [
+   -1100.0,
+   1100.0
+  ],
+  "base_y": 2286,
+  "size_y": 997,
+  "min_elevation": 2297.607666015625,
+  "max_elevation": 3273.735107421875,
+  "heightmap_resolution": 2049,
+  "mask_resolution": 2048,
+  "flow_resolution": 1024,
+  "off_piste_raise_m": 0.75,
+  "piste_transition_m": 5.0,
+  "dtm": "gem15-prado.tif",
+  "grade_multiplier": 1.2,
+  "grade_anchor_m": 2950,
+  "piste_cut_m": 0.6,
+  "gondola_pad_m": [
+   28,
+   40
+  ],
+  "gondola_blend_m": [
+   60,
+   22
+  ],
+  "tbar_lane_half_width_m": 3.5,
+  "rope_flat_half_width_m": 3.5,
+  "height_reference": {
+   "image": "Height_map_gondola.png",
+   "legend": "Height_color_reference_gondola.png",
+   "control_points": 8,
+   "max_error_px": 0.442,
+   "valid_fraction": 0.843,
+   "weight": 0.4,
+   "correction_before_grade_m": [
+    -4.0,
+    3.98
+   ]
+  },
+  "crossfall": {
+   "width_fraction": 0.64,
+   "sample_interval_m": 1,
+   "samples": 7684,
+   "median_deg": 0.61,
+   "p90_deg": 3.06
+  }
+ },
+ "groomed_fraction": 0.06275010108947754,
+ "pistes": [
+  {
+   "id": 294739787,
+   "name": "Cuando",
+   "osm_name": "Camino Bajo",
+   "difficulty": "novice",
+   "type": "downhill",
+   "width_m": 22,
+   "length_m": 496.6,
+   "drop_m": 91.39,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 1.84
+  },
+  {
+   "id": 294739788,
+   "name": "Cuando",
+   "osm_name": "Cuando",
+   "difficulty": "novice",
+   "type": "downhill",
+   "width_m": 24,
+   "length_m": 1113.8,
+   "drop_m": 172.77,
+   "max_uphill_m": 0.09,
+   "crossfall_p90_deg": 3.57
+  },
+  {
+   "id": 696788596,
+   "name": "Cuando",
+   "osm_name": "",
+   "difficulty": "novice",
+   "type": "downhill",
+   "width_m": 16,
+   "length_m": 110.3,
+   "drop_m": 13.38,
+   "max_uphill_m": 0.04,
+   "crossfall_p90_deg": 6.58
+  },
+  {
+   "id": 294739802,
+   "name": "Polka",
+   "osm_name": "Polka",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 32,
+   "length_m": 601.5,
+   "drop_m": 162.2,
+   "max_uphill_m": 0.07,
+   "crossfall_p90_deg": 2.57
+  },
+  {
+   "id": 294739779,
+   "name": "Cuncuna",
+   "osm_name": "",
+   "difficulty": "novice",
+   "type": "downhill",
+   "width_m": 24,
+   "length_m": 287.6,
+   "drop_m": 57.29,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 4.1
+  },
+  {
+   "id": 294739796,
+   "name": "Tap I",
+   "osm_name": "Tap",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 28,
+   "length_m": 314.3,
+   "drop_m": 85.62,
+   "max_uphill_m": 0.02,
+   "crossfall_p90_deg": 7.6
+  },
+  {
+   "id": 696789835,
+   "name": "Tap II",
+   "osm_name": "",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 24,
+   "length_m": 443.1,
+   "drop_m": 105.68,
+   "max_uphill_m": 0.02,
+   "crossfall_p90_deg": 7.75
+  },
+  {
+   "id": 696788595,
+   "name": "Tap I",
+   "osm_name": "",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 15,
+   "length_m": 368.0,
+   "drop_m": 74.22,
+   "max_uphill_m": 0.09,
+   "crossfall_p90_deg": 1.25
+  },
+  {
+   "id": 793267281,
+   "name": "Sol I",
+   "osm_name": "Sol 1",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 28,
+   "length_m": 558.8,
+   "drop_m": 139.43,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 1.64
+  },
+  {
+   "id": 696788577,
+   "name": "Sol II",
+   "osm_name": "Sol 2",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 28,
+   "length_m": 567.4,
+   "drop_m": 181.02,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 1.51
+  },
+  {
+   "id": 793267282,
+   "name": "Sol",
+   "osm_name": "Sol",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 32,
+   "length_m": 654.6,
+   "drop_m": 108.53,
+   "max_uphill_m": 0.01,
+   "crossfall_p90_deg": 2.14
+  },
+  {
+   "id": 793267287,
+   "name": "Diablada",
+   "osm_name": "Diablada",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 28,
+   "length_m": 530.3,
+   "drop_m": 106.36,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 0.61
+  },
+  {
+   "id": 294739793,
+   "name": "Cancán",
+   "osm_name": "Can Can",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 30,
+   "length_m": 317.5,
+   "drop_m": 101.06,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 1.25
+  },
+  {
+   "id": 696789831,
+   "name": "Fox Trot",
+   "osm_name": "Fox Trot",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 30,
+   "length_m": 575.3,
+   "drop_m": 163.0,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 1.21
+  },
+  {
+   "id": 294739780,
+   "name": "Retorno Bajo",
+   "osm_name": "Retorno Bajo",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 24,
+   "length_m": 797.2,
+   "drop_m": 153.41,
+   "max_uphill_m": 0.02,
+   "crossfall_p90_deg": 1.3
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Prado",
+   "osm_id": 258926381,
+   "aerialway": "chair_lift",
+   "object_id": "chairlift",
+   "base": [
+    -503.4704601909616,
+    2836.3621484375,
+    -383.07041560392827
+   ],
+   "top": [
+    -310.94083949766355,
+    3009.06283203125,
+    149.6820452483371
+   ],
+   "run_m": 566.4740422887052,
+   "masts": 13,
+   "speed": 4.0,
+   "clearance_m": 0.16,
+   "exit_distance_m": 12.55
+  },
+  {
+   "name": "Vaivén",
+   "osm_id": 258926377,
+   "aerialway": "chair_lift",
+   "object_id": "chairlift",
+   "base": [
+    -131.0,
+    2958.0984765625,
+    -109.5
+   ],
+   "top": [
+    80.84139358089305,
+    3035.549404296875,
+    -11.842167506925762
+   ],
+   "run_m": 233.2677180441824,
+   "masts": 5,
+   "speed": 4.0,
+   "clearance_m": 0.16,
+   "exit_distance_m": 12.79
+  },
+  {
+   "name": "Candonga",
+   "osm_id": 258926382,
+   "aerialway": "platter",
+   "object_id": "tbar",
+   "base": [
+    -330.3071329887607,
+    2988.99642578125,
+    245.54895217437297
+   ],
+   "top": [
+    -230.0,
+    3093.414150390625,
+    566.0
+   ],
+   "run_m": 335.7832559568259,
+   "masts": 10,
+   "speed": 3.0,
+   "clearance_m": 0.16,
+   "exit_distance_m": 8.54
+  },
+  {
+   "name": "Bajo Cero",
+   "osm_id": 258926380,
+   "aerialway": "gondola",
+   "object_id": "gondola",
+   "base": [
+    -223.65382229816169,
+    2906.97216796875,
+    -393.86393113806844
+   ],
+   "top": [
+    -204.50257437111577,
+    3095.0380859375,
+    588.2566053429618
+   ],
+   "run_m": 982.3072427505377,
+   "masts": 23,
+   "speed": 5.0,
+   "clearance_m": 0.5,
+   "exit_distance_m": 10.41
+  },
+  {
+   "name": "Carrusel",
+   "osm_id": 258926379,
+   "aerialway": "rope_tow",
+   "object_id": "tbar",
+   "base": [
+    -190.79944208572851,
+    2935.16390625,
+    -231.54311941936612
+   ],
+   "top": [
+    -158.20102038705954,
+    2956.451015625,
+    -87.32330425735563
+   ],
+   "run_m": 147.85808122185517,
+   "masts": 4,
+   "speed": 2.5,
+   "clearance_m": 0.16,
+   "exit_distance_m": 7.42
+  },
+  {
+   "name": "Baby",
+   "osm_id": 258926376,
+   "aerialway": "rope_tow",
+   "object_id": "ropetow",
+   "base": [
+    193.3513494108338,
+    3041.649267578125,
+    -18.389683813787997
+   ],
+   "top": [
+    227.9675348456949,
+    3047.17099609375,
+    30.906335058622062
+   ],
+   "run_m": 60.23601722167311,
+   "masts": 0,
+   "speed": 3.0,
+   "clearance_m": 0.15,
+   "exit_distance_m": 7.28
+  }
+ ],
+ "spawnpoints": [
+  {
+   "name": "Prado top",
+   "position-x": -298.5,
+   "position-y": 3009.852965146232,
+   "position-z": 148.0,
+   "rotation-x": 3.8461209285608287,
+   "rotation-y": 100.53918372862822,
+   "rotation-z": 0.0,
+   "velocity-x": 9.809158410887887,
+   "velocity-y": -0.6707707116456993,
+   "velocity-z": -1.824959704351232
+  },
+  {
+   "name": "Vaivén top",
+   "position-x": 79.0,
+   "position-y": 3036.286892700136,
+   "position-z": -24.5,
+   "rotation-x": 9.505046030284914,
+   "rotation-y": 257.9052429229879,
+   "rotation-z": 0.0,
+   "velocity-x": -9.643782253540017,
+   "velocity-y": -1.65134467238199,
+   "velocity-z": -2.066524768615719
+  },
+  {
+   "name": "Candonga top",
+   "position-x": -238.0,
+   "position-y": 3092.4283823447527,
+   "position-z": 563.0,
+   "rotation-x": 15.825736533457677,
+   "rotation-y": 247.0678995624103,
+   "rotation-z": 0.0,
+   "velocity-x": -8.860585323032865,
+   "velocity-y": -2.727124356085764,
+   "velocity-z": -3.7487091751292727
+  },
+  {
+   "name": "Bajo Cero top",
+   "position-x": -195.0,
+   "position-y": 3095.4884102398787,
+   "position-z": 584.0,
+   "rotation-x": -0.005741504307276473,
+   "rotation-y": 124.82448915695687,
+   "rotation-z": 0.0,
+   "velocity-x": 2.873168191823493,
+   "velocity-y": 0.00035072853904095377,
+   "velocity-z": -1.9987256986598265
+  },
+  {
+   "name": "Carrusel top",
+   "position-x": -165.5,
+   "position-y": 2956.9381493286214,
+   "position-z": -86.0,
+   "rotation-x": 15.255119315022128,
+   "rotation-y": 234.5829447235326,
+   "rotation-z": 0.0,
+   "velocity-x": -7.862394107787174,
+   "velocity-y": -2.6311741609655126,
+   "velocity-z": -5.591035809981988
+  },
+  {
+   "name": "Baby top",
+   "position-x": 221.0,
+   "position-y": 3047.9636703954475,
+   "position-z": 33.0,
+   "rotation-x": 5.075663919590834,
+   "rotation-y": 223.53119928561418,
+   "rotation-z": 0.0,
+   "velocity-x": -5.714785598877245,
+   "velocity-y": -0.7369653098058698,
+   "velocity-z": -6.015563788291833
+  },
+  {
+   "name": "Snowpark",
+   "position-x": -250.0,
+   "position-y": 3090.457434946075,
+   "position-z": 576.0,
+   "rotation-x": 10.667009028263479,
+   "rotation-y": 256.6075022462488,
+   "rotation-z": 0.0,
+   "velocity-x": -6.691969735293116,
+   "velocity-y": -1.2957055658998236,
+   "velocity-z": -1.5933261274507478
+  }
+ ],
+ "crs": {
+  "utm": "EPSG:32719",
+  "origin": "local x=east, z=north relative to sector center"
+ },
+ "credits": {
+  "dem": "Copernicus DEM GLO-30 Public (ESA/Copernicus)",
+  "osm": "© OpenStreetMap contributors (ODbL)",
+  "piste_reference": "3MAPA_compressed.pdf",
+  "dtm": "GEM-15 v1.1.0 DTM (15 m). This dataset is produced by Google. CC BY 4.0.",
+  "dtm_url": "https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/m40_m80/wm71sm34/dtm/zall/mosaic.tif",
+  "corrections": [
+   "resources/Correction_references_0.png",
+   "resources/Correction_Prado_top.png",
+   "resources/Correction_snowpark.png"
+  ]
+ },
+ "snowpark": {
+  "spawn_xz": [
+   -250,
+   576
+  ],
+  "aim_xz": [
+   -271,
+   571
+  ],
+  "grade_area_xz": [
+   [
+    -250,
+    582
+   ],
+   [
+    -311,
+    565
+   ],
+   [
+    -350,
+    541
+   ],
+   [
+    -372,
+    512
+   ],
+   [
+    -396,
+    449
+   ],
+   [
+    -397,
+    400
+   ],
+   [
+    -386,
+    344
+   ],
+   [
+    -356,
+    335
+   ],
+   [
+    -337,
+    359
+   ],
+   [
+    -327,
+    404
+   ],
+   [
+    -309,
+    455
+   ],
+   [
+    -286,
+    503
+   ],
+   [
+    -276,
+    533
+   ],
+   [
+    -246,
+    565
+   ]
+  ],
+  "jumps": [
+   {
+    "lip_xz": [
+     -358.3,
+     517.4
+    ],
+    "yaw": 191
+   },
+   {
+    "lip_xz": [
+     -318.5,
+     494.9
+    ],
+    "yaw": 207
+   },
+   {
+    "lip_xz": [
+     -377.5,
+     455.2
+    ],
+    "yaw": 189
+   },
+   {
+    "lip_xz": [
+     -339.6,
+     442
+    ],
+    "yaw": 221
+   },
+   {
+    "lip_xz": [
+     -352,
+     400
+    ],
+    "yaw": 163
+   }
+  ],
+  "rails": [
+   {
+    "id": "rail_short",
+    "xz": [
+     -297.5,
+     564.6
+    ],
+    "yaw": 256.5,
+    "scale": 0.9
+   },
+   {
+    "id": "shotgun_short",
+    "xz": [
+     -327.4,
+     540.1
+    ],
+    "yaw": 198,
+    "scale": 0.8
+   },
+   {
+    "id": "s_rail",
+    "xz": [
+     -286.4,
+     526.4
+    ],
+    "yaw": 193,
+    "scale": 0.85
+   },
+   {
+    "id": "rail_long2",
+    "xz": [
+     -322,
+     525.6
+    ],
+    "yaw": 190,
+    "scale": 0.82
+   },
+   {
+    "id": "street_rail_short",
+    "xz": [
+     -344.4,
+     503
+    ],
+    "yaw": 191,
+    "scale": 0.85
+   },
+   {
+    "id": "wave_rail_3",
+    "xz": [
+     -339,
+     485.9
+    ],
+    "yaw": 188,
+    "scale": 0.78
+   },
+   {
+    "id": "up_down_rail",
+    "xz": [
+     -354.8,
+     474.3
+    ],
+    "yaw": 196,
+    "scale": 1.0
+   },
+   {
+    "id": "nipple_rail",
+    "xz": [
+     -349,
+     457.1
+    ],
+    "yaw": 188,
+    "scale": 0.7
+   },
+   {
+    "id": "flat_down_flat_rail",
+    "xz": [
+     -328,
+     455.4
+    ],
+    "yaw": 221,
+    "scale": 1.1
+   },
+   {
+    "id": "tube",
+    "xz": [
+     -365.7,
+     443.9
+    ],
+    "yaw": 190,
+    "scale": 0.72
+   },
+   {
+    "id": "whaletail_rail",
+    "xz": [
+     -340.4,
+     425.6
+    ],
+    "yaw": 184,
+    "scale": 0.95
+   },
+   {
+    "id": "street_rainbow_rail",
+    "xz": [
+     -363,
+     429
+    ],
+    "yaw": 189,
+    "scale": 0.78
+   },
+   {
+    "id": "bike_rack_rail",
+    "xz": [
+     -372.4,
+     417
+    ],
+    "yaw": 192,
+    "scale": 0.53
+   },
+   {
+    "id": "c_rail_wide",
+    "xz": [
+     -362.5,
+     360.8
+    ],
+    "yaw": 214,
+    "scale": 1.94
+   }
+  ]
+ },
+ "buildings": [
+  {
+   "zone": "Bajo Cero",
+   "name": "Refugio Bajo Cero",
+   "kind": "bajocero_lodge",
+   "center_xz": [
+    -205.0,
+    627.0
+   ],
+   "base_y": 3094.720361328125,
+   "top_y": 3102.970361328125,
+   "yaw_deg": -8.0,
+   "size_m": [
+    27.0,
+    12.5
+   ],
+   "wall_height_m": 5.7,
+   "roof_height_m": 2.55,
+   "footprint_xz": [
+    [
+     -191.223,
+     618.787
+    ],
+    [
+     -214.989,
+     615.447
+    ],
+    [
+     -215.518,
+     619.21
+    ],
+    [
+     -217.499,
+     618.932
+    ],
+    [
+     -219.238,
+     631.31
+    ],
+    [
+     -192.501,
+     635.068
+    ],
+    [
+     -190.762,
+     622.69
+    ],
+    [
+     -191.752,
+     622.55
+    ],
+    [
+     -191.223,
+     618.787
+    ]
+   ],
+   "snow_surface_y": [
+    3095.120361328125,
+    3096.8271484375
+   ],
+   "parts": 30,
+   "colliders": 4,
+   "materials_used": [
+    "banner_blue",
+    "deck_wood",
+    "facade_bajo_annex",
+    "facade_bajo_bay",
+    "facade_bajo_lodge",
+    "facade_gable_wood",
+    "orange_panel",
+    "roof_dark",
+    "roof_snow",
+    "trim_dark"
+   ],
+   "textures_used": [
+    "ValleNevado/Generated/valle-nevado-prado-18_BannerBlue",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadeBajoAnnex",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadeBajoBay",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadeBajoLodge",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadeGableWood",
+    "ValleNevado/Generated/valle-nevado-prado-18_RoofDark",
+    "ValleNevado/Generated/valle-nevado-prado-18_RoofSnow"
+   ]
+  },
+  {
+   "zone": "Hotel Vaivén",
+   "name": "Chalet del hotel",
+   "kind": "hotel_chalet",
+   "center_xz": [
+    81.0,
+    -70.0
+   ],
+   "base_y": 3034.07021484375,
+   "top_y": 3050.87021484375,
+   "yaw_deg": 0.0,
+   "size_m": [
+    18.0,
+    13.0
+   ],
+   "wall_height_m": 12.5,
+   "roof_height_m": 4.3,
+   "footprint_xz": [
+    [
+     90.0,
+     -63.5
+    ],
+    [
+     90.0,
+     -76.5
+    ],
+    [
+     72.0,
+     -76.5
+    ],
+    [
+     72.0,
+     -63.5
+    ],
+    [
+     73.3,
+     -63.5
+    ],
+    [
+     73.3,
+     -62.0
+    ],
+    [
+     88.7,
+     -62.0
+    ],
+    [
+     88.7,
+     -63.5
+    ],
+    [
+     90.0,
+     -63.5
+    ]
+   ],
+   "snow_surface_y": [
+    3034.47021484375,
+    3044.43798828125
+   ],
+   "parts": 18,
+   "colliders": 1,
+   "materials_used": [
+    "facade_chalet",
+    "facade_gable_wood",
+    "roof_dark",
+    "roof_snow",
+    "trim_dark",
+    "window_glass"
+   ],
+   "textures_used": [
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadeChalet",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadeGableWood",
+    "ValleNevado/Generated/valle-nevado-prado-18_RoofDark",
+    "ValleNevado/Generated/valle-nevado-prado-18_RoofSnow",
+    "ValleNevado/Generated/valle-nevado-prado-18_WindowGlass"
+   ]
+  },
+  {
+   "zone": "Hotel Vaivén",
+   "name": "Torre del hotel",
+   "kind": "hotel_tower",
+   "center_xz": [
+    109.0,
+    -72.0
+   ],
+   "base_y": 3041.90908203125,
+   "top_y": 3072.40908203125,
+   "yaw_deg": 180.0,
+   "size_m": [
+    33.0,
+    16.0
+   ],
+   "wall_height_m": 22.5,
+   "roof_height_m": 8.0,
+   "footprint_xz": [
+    [
+     92.5,
+     -64.0
+    ],
+    [
+     92.5,
+     -80.0
+    ],
+    [
+     125.5,
+     -80.0
+    ],
+    [
+     125.5,
+     -64.0
+    ],
+    [
+     92.5,
+     -64.0
+    ]
+   ],
+   "snow_surface_y": [
+    3042.30908203125,
+    3050.248291015625
+   ],
+   "parts": 15,
+   "colliders": 2,
+   "materials_used": [
+    "facade_hotel_podium",
+    "facade_hotel_stair",
+    "facade_hotel_tower",
+    "roof_dark",
+    "roof_snow",
+    "trim_dark"
+   ],
+   "textures_used": [
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadeHotelPodium",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadeHotelStair",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadeHotelTower",
+    "ValleNevado/Generated/valle-nevado-prado-18_RoofDark",
+    "ValleNevado/Generated/valle-nevado-prado-18_RoofSnow"
+   ]
+  },
+  {
+   "zone": "Hotel Vaivén",
+   "name": "Ala larga del hotel",
+   "kind": "hotel_wing",
+   "center_xz": [
+    145.0,
+    -68.0
+   ],
+   "base_y": 3036.398583984375,
+   "top_y": 3053.798583984375,
+   "yaw_deg": 0.0,
+   "size_m": [
+    34.0,
+    13.0
+   ],
+   "wall_height_m": 14.5,
+   "roof_height_m": 2.9,
+   "footprint_xz": [
+    [
+     162.0,
+     -74.5
+    ],
+    [
+     162.0,
+     -61.5
+    ],
+    [
+     128.0,
+     -61.5
+    ],
+    [
+     128.0,
+     -74.5
+    ],
+    [
+     162.0,
+     -74.5
+    ]
+   ],
+   "snow_surface_y": [
+    3036.798583984375,
+    3046.625244140625
+   ],
+   "parts": 7,
+   "colliders": 1,
+   "materials_used": [
+    "facade_gable_wood",
+    "facade_hotel_wing",
+    "roof_dark",
+    "roof_snow",
+    "trim_dark"
+   ],
+   "textures_used": [
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadeGableWood",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadeHotelWing",
+    "ValleNevado/Generated/valle-nevado-prado-18_RoofDark",
+    "ValleNevado/Generated/valle-nevado-prado-18_RoofSnow"
+   ]
+  },
+  {
+   "zone": "Plaza de la Góndola",
+   "name": "Pabellón de la plaza",
+   "kind": "plaza_main",
+   "center_xz": [
+    -223.0,
+    -426.0
+   ],
+   "base_y": 2906.079736328125,
+   "top_y": 2919.129736328125,
+   "yaw_deg": 0.0,
+   "size_m": [
+    36.0,
+    12.0
+   ],
+   "wall_height_m": 10.2,
+   "roof_height_m": 2.85,
+   "footprint_xz": [
+    [
+     -205.0,
+     -420.0
+    ],
+    [
+     -205.0,
+     -432.0
+    ],
+    [
+     -241.0,
+     -432.0
+    ],
+    [
+     -241.0,
+     -420.0
+    ],
+    [
+     -227.35,
+     -420.0
+    ],
+    [
+     -227.35,
+     -417.4
+    ],
+    [
+     -219.85,
+     -417.4
+    ],
+    [
+     -219.85,
+     -420.0
+    ],
+    [
+     -205.0,
+     -420.0
+    ]
+   ],
+   "snow_surface_y": [
+    2906.479736328125,
+    2908.81494140625
+   ],
+   "parts": 15,
+   "colliders": 2,
+   "materials_used": [
+    "facade_gable_wood",
+    "facade_plaza_base",
+    "facade_plaza_bay",
+    "facade_plaza_bay_base",
+    "facade_plaza_gallery",
+    "facade_plaza_main",
+    "roof_dark",
+    "roof_snow",
+    "sign_blue"
+   ],
+   "textures_used": [
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadeGableWood",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaBase",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaBay",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaBayBase",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaGallery",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaMain",
+    "ValleNevado/Generated/valle-nevado-prado-18_RoofDark",
+    "ValleNevado/Generated/valle-nevado-prado-18_RoofSnow",
+    "ValleNevado/Generated/valle-nevado-prado-18_SignBlue"
+   ]
+  },
+  {
+   "zone": "Plaza de la Góndola",
+   "name": "Nave de servicio",
+   "kind": "plaza_gallery",
+   "center_xz": [
+    -249.0,
+    -399.0
+   ],
+   "base_y": 2906.06630859375,
+   "top_y": 2915.86630859375,
+   "yaw_deg": 0.0,
+   "size_m": [
+    14.0,
+    21.0
+   ],
+   "wall_height_m": 7.0,
+   "roof_height_m": 2.8,
+   "footprint_xz": [
+    [
+     -242.0,
+     -409.5
+    ],
+    [
+     -242.0,
+     -388.5
+    ],
+    [
+     -256.0,
+     -388.5
+    ],
+    [
+     -256.0,
+     -409.5
+    ],
+    [
+     -242.0,
+     -409.5
+    ]
+   ],
+   "snow_surface_y": [
+    2906.46630859375,
+    2908.3388671875
+   ],
+   "parts": 12,
+   "colliders": 1,
+   "materials_used": [
+    "facade_gable_wood",
+    "facade_plaza_gallery",
+    "opening_dark",
+    "orange_panel",
+    "roof_dark",
+    "roof_snow",
+    "sign_blue",
+    "trim_dark"
+   ],
+   "textures_used": [
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadeGableWood",
+    "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaGallery",
+    "ValleNevado/Generated/valle-nevado-prado-18_RoofDark",
+    "ValleNevado/Generated/valle-nevado-prado-18_RoofSnow",
+    "ValleNevado/Generated/valle-nevado-prado-18_SignBlue"
+   ]
+  }
+ ],
+ "building_style": {
+  "generator": 2,
+  "mesh_box": "ValleNevado/Generated/valle-nevado-prado-18_BuildingWall",
+  "mesh_roof": "ValleNevado/Generated/valle-nevado-prado-18_GableRoof",
+  "mesh_gable": "ValleNevado/Generated/valle-nevado-prado-18_GableWall",
+  "mesh_wedge": "ValleNevado/Generated/valle-nevado-prado-18_SlopedTower",
+  "materials": {
+   "banner_blue": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_BannerBlue",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.0,
+    "smoothness": 0.22,
+    "lit": true
+   },
+   "deck_wood": {
+    "base-tex": "",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 0.295,
+    "base-color-g": 0.175,
+    "base-color-b": 0.105,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.06,
+    "smoothness": 0.2,
+    "lit": true
+   },
+   "facade_bajo_annex": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadeBajoAnnex",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.08,
+    "smoothness": 0.22,
+    "lit": true
+   },
+   "facade_bajo_bay": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadeBajoBay",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.08,
+    "smoothness": 0.24,
+    "lit": true
+   },
+   "facade_bajo_lodge": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadeBajoLodge",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.08,
+    "smoothness": 0.22,
+    "lit": true
+   },
+   "facade_chalet": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadeChalet",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.1,
+    "smoothness": 0.22,
+    "lit": true
+   },
+   "facade_gable_wood": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadeGableWood",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.08,
+    "smoothness": 0.2,
+    "lit": true
+   },
+   "facade_hotel_podium": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadeHotelPodium",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.12,
+    "smoothness": 0.26,
+    "lit": true
+   },
+   "facade_hotel_stair": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadeHotelStair",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.18,
+    "smoothness": 0.26,
+    "lit": true
+   },
+   "facade_hotel_tower": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadeHotelTower",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.15,
+    "smoothness": 0.25,
+    "lit": true
+   },
+   "facade_hotel_wing": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadeHotelWing",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.12,
+    "smoothness": 0.24,
+    "lit": true
+   },
+   "facade_plaza_base": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaBase",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.05,
+    "smoothness": 0.2,
+    "lit": true
+   },
+   "facade_plaza_bay": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaBay",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.1,
+    "smoothness": 0.24,
+    "lit": true
+   },
+   "facade_plaza_bay_base": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaBayBase",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.05,
+    "smoothness": 0.22,
+    "lit": true
+   },
+   "facade_plaza_gallery": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaGallery",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.08,
+    "smoothness": 0.22,
+    "lit": true
+   },
+   "facade_plaza_main": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaMain",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.1,
+    "smoothness": 0.23,
+    "lit": true
+   },
+   "opening_dark": {
+    "base-tex": "",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 0.035,
+    "base-color-g": 0.038,
+    "base-color-b": 0.048,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.1,
+    "smoothness": 0.45,
+    "lit": true
+   },
+   "orange_panel": {
+    "base-tex": "",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 0.62,
+    "base-color-g": 0.205,
+    "base-color-b": 0.075,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.18,
+    "smoothness": 0.26,
+    "lit": true
+   },
+   "roof_dark": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_RoofDark",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.25,
+    "smoothness": 0.26,
+    "lit": true
+   },
+   "roof_snow": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_RoofSnow",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.0,
+    "smoothness": 0.12,
+    "lit": true
+   },
+   "sign_blue": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_SignBlue",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.1,
+    "smoothness": 0.3,
+    "lit": true
+   },
+   "trim_dark": {
+    "base-tex": "",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 0.115,
+    "base-color-g": 0.085,
+    "base-color-b": 0.065,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.2,
+    "smoothness": 0.26,
+    "lit": true
+   },
+   "window_glass": {
+    "base-tex": "ValleNevado/Generated/valle-nevado-prado-18_WindowGlass",
+    "metallic-tex": "",
+    "roughness-tex": "",
+    "normal-tex": "",
+    "emission-tex": "",
+    "render-mode": 0,
+    "alpha-cutoff": 0.5,
+    "tiling-x": 1.0,
+    "tiling-y": 1.0,
+    "offset-x": 0.0,
+    "offset-y": 0.0,
+    "cull-mode": 2,
+    "base-color-r": 1.0,
+    "base-color-g": 1.0,
+    "base-color-b": 1.0,
+    "base-color-a": 1.0,
+    "emission-color-r": 0.0,
+    "emission-color-g": 0.0,
+    "emission-color-b": 0.0,
+    "metallic": 0.15,
+    "smoothness": 0.55,
+    "lit": true
+   }
+  },
+  "texture_keys": [
+   "ValleNevado/Generated/valle-nevado-prado-18_BannerBlue",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadeBajoAnnex",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadeBajoBay",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadeBajoLodge",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadeChalet",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadeGableWood",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadeHotelPodium",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadeHotelStair",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadeHotelTower",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadeHotelWing",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaBase",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaBay",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaBayBase",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaGallery",
+   "ValleNevado/Generated/valle-nevado-prado-18_FacadePlazaMain",
+   "ValleNevado/Generated/valle-nevado-prado-18_RoofDark",
+   "ValleNevado/Generated/valle-nevado-prado-18_RoofSnow",
+   "ValleNevado/Generated/valle-nevado-prado-18_SignBlue",
+   "ValleNevado/Generated/valle-nevado-prado-18_WindowGlass"
+  ],
+  "overhang_m": 0.9,
+  "foundation_m": 0.4,
+  "note": "Composiciones aproximadas a partir de las fotografías de referencia"
+ },
+ "piste_markings": {
+  "reference": "resources/3MAPA_compressed.pdf",
+  "spacing_m": 10,
+  "pole_height_m": 1.6,
+  "pole_diameter_m": 0.055,
+  "entry_offset_m": {
+   "294739787": 35,
+   "294739788": 18,
+   "294739779": 27,
+   "696789835": 25
+  },
+  "shared_park_edges": {
+   "294739796": "right",
+   "696789835": "left"
+  },
+  "grades": {
+   "novice": {
+    "color": "#009851",
+    "symbol": "circle",
+    "runs": [
+     "Cuando",
+     "Cuncuna"
+    ]
+   },
+   "easy": {
+    "color": "#1466C6",
+    "symbol": "square",
+    "runs": [
+     "Polka",
+     "Tap I",
+     "Tap II",
+     "Fox Trot",
+     "Retorno Bajo"
+    ]
+   },
+   "intermediate": {
+    "color": "#E21C34",
+    "symbol": "triangle",
+    "runs": [
+     "Sol I",
+     "Sol II",
+     "Sol",
+     "Diablada",
+     "Cancán"
+    ]
+   }
+  },
+  "entries": [
+   {
+    "id": 294739787,
+    "name": "Cuando",
+    "grade": "novice",
+    "color": "#009851",
+    "position": [
+     -158.35775132648652,
+     3086.6238796954403,
+     570.2837577557777
+    ],
+    "yaw": 131.1697484921856,
+    "left": [
+     [
+      -145.168,
+      607.757
+     ],
+     [
+      -135.805,
+      604.461
+     ],
+     [
+      -126.45,
+      601.167
+     ],
+     [
+      -117.067,
+      597.863
+     ],
+     [
+      -107.649,
+      594.547
+     ],
+     [
+      -98.223,
+      591.228
+     ],
+     [
+      -88.841,
+      587.924
+     ],
+     [
+      -151.465,
+      558.202
+     ],
+     [
+      -149.316,
+      549.177
+     ],
+     [
+      -149.324,
+      539.208
+     ],
+     [
+      -150.733,
+      529.344
+     ],
+     [
+      -152.138,
+      519.507
+     ],
+     [
+      -153.543,
+      509.672
+     ],
+     [
+      -155.116,
+      499.869
+     ],
+     [
+      -157.421,
+      490.228
+     ],
+     [
+      -159.728,
+      480.582
+     ],
+     [
+      -162.033,
+      470.943
+     ],
+     [
+      -164.336,
+      461.314
+     ],
+     [
+      -166.512,
+      451.655
+     ],
+     [
+      -166.644,
+      441.713
+     ],
+     [
+      -166.776,
+      431.805
+     ],
+     [
+      -166.907,
+      422.041
+     ],
+     [
+      -167.036,
+      412.314
+     ],
+     [
+      -167.167,
+      402.487
+     ],
+     [
+      -167.299,
+      392.621
+     ],
+     [
+      -167.431,
+      382.724
+     ],
+     [
+      -167.563,
+      372.805
+     ],
+     [
+      -170.14,
+      363.483
+     ],
+     [
+      -172.947,
+      354.231
+     ],
+     [
+      -172.846,
+      344.301
+     ],
+     [
+      -172.746,
+      334.353
+     ],
+     [
+      -172.646,
+      324.438
+     ],
+     [
+      -172.546,
+      314.613
+     ],
+     [
+      -172.449,
+      304.947
+     ],
+     [
+      -172.353,
+      295.455
+     ],
+     [
+      -172.259,
+      286.125
+     ],
+     [
+      -172.164,
+      276.76
+     ],
+     [
+      -172.069,
+      267.303
+     ],
+     [
+      -171.972,
+      257.717
+     ],
+     [
+      -171.875,
+      248.145
+     ],
+     [
+      -162.668,
+      218.236
+     ],
+     [
+      -153.281,
+      221.694
+     ],
+     [
+      -172.096,
+      214.866
+     ],
+     [
+      -182.03,
+      215.859
+     ],
+     [
+      -188.588,
+      208.753
+     ],
+     [
+      -194.911,
+      201.165
+     ],
+     [
+      -200.109,
+      193.306
+     ],
+     [
+      -207.75,
+      187.054
+     ],
+     [
+      -218.041,
+      177.109
+     ],
+     [
+      -225.653,
+      171.385
+     ],
+     [
+      -232.959,
+      164.809
+     ],
+     [
+      -240.24,
+      158.257
+     ],
+     [
+      -248.532,
+      153.166
+     ]
+    ],
+    "right": [
+     [
+      -205.328,
+      562.891
+     ],
+     [
+      -195.274,
+      562.891
+     ],
+     [
+      -180.696,
+      562.752
+     ],
+     [
+      -177.443,
+      553.967
+     ],
+     [
+      -172.949,
+      545.454
+     ],
+     [
+      -173.374,
+      535.53
+     ],
+     [
+      -174.96,
+      525.617
+     ],
+     [
+      -176.54,
+      515.74
+     ],
+     [
+      -182.617,
+      510.254
+     ],
+     [
+      -258.058,
+      489.766
+     ],
+     [
+      -198.314,
+      468.577
+     ],
+     [
+      -212.931,
+      471.515
+     ],
+     [
+      -222.646,
+      473.674
+     ],
+     [
+      -232.378,
+      475.837
+     ],
+     [
+      -189.048,
+      465.843
+     ],
+     [
+      -188.414,
+      456.564
+     ],
+     [
+      -190.137,
+      446.808
+     ],
+     [
+      -190.137,
+      436.911
+     ],
+     [
+      -190.137,
+      427.12
+     ],
+     [
+      -190.137,
+      417.443
+     ],
+     [
+      -190.137,
+      407.736
+     ],
+     [
+      -190.137,
+      397.934
+     ],
+     [
+      -190.137,
+      388.056
+     ],
+     [
+      -190.137,
+      378.215
+     ],
+     [
+      -192.687,
+      368.888
+     ],
+     [
+      -195.508,
+      359.502
+     ],
+     [
+      -195.508,
+      349.586
+     ],
+     [
+      -195.508,
+      339.648
+     ],
+     [
+      -195.508,
+      329.709
+     ],
+     [
+      -195.508,
+      319.836
+     ],
+     [
+      -195.508,
+      310.091
+     ],
+     [
+      -195.508,
+      300.538
+     ],
+     [
+      -195.508,
+      291.133
+     ],
+     [
+      -195.508,
+      281.788
+     ],
+     [
+      -195.508,
+      272.376
+     ],
+     [
+      -195.508,
+      262.851
+     ],
+     [
+      -195.508,
+      253.222
+     ],
+     [
+      -195.508,
+      243.535
+     ],
+     [
+      -197.388,
+      235.388
+     ],
+     [
+      -206.466,
+      234.036
+     ],
+     [
+      -214.657,
+      228.575
+     ],
+     [
+      -220.56,
+      221.718
+     ],
+     [
+      -226.466,
+      214.061
+     ],
+     [
+      -233.342,
+      207.347
+     ],
+     [
+      -241.382,
+      201.671
+     ],
+     [
+      -248.791,
+      195.361
+     ],
+     [
+      -255.52,
+      189.255
+     ],
+     [
+      -263.097,
+      184.766
+     ],
+     [
+      -269.972,
+      178.794
+     ],
+     [
+      -276.389,
+      171.211
+     ]
+    ]
+   },
+   {
+    "id": 294739788,
+    "name": "Cuando",
+    "grade": "novice",
+    "color": "#009851",
+    "position": [
+     -276.9093304308914,
+     3004.649037326443,
+     158.94144488753415
+    ],
+    "yaw": 83.62003844707931,
+    "left": [
+     [
+      -275.0,
+      221.04
+     ],
+     [
+      -277.464,
+      211.413
+     ],
+     [
+      -280.151,
+      201.82
+     ],
+     [
+      -282.837,
+      192.227
+     ],
+     [
+      -285.527,
+      182.618
+     ],
+     [
+      -288.218,
+      173.008
+     ],
+     [
+      -290.039,
+      163.281
+     ],
+     [
+      -281.475,
+      163.251
+     ],
+     [
+      -239.639,
+      142.934
+     ],
+     [
+      -235.271,
+      134.312
+     ],
+     [
+      -226.538,
+      129.797
+     ],
+     [
+      -218.931,
+      124.296
+     ],
+     [
+      -211.565,
+      118.13
+     ],
+     [
+      -203.001,
+      112.992
+     ],
+     [
+      -195.433,
+      107.177
+     ],
+     [
+      -187.658,
+      101.704
+     ],
+     [
+      -180.015,
+      95.916
+     ],
+     [
+      -171.531,
+      90.683
+     ],
+     [
+      -163.656,
+      84.558
+     ],
+     [
+      -155.762,
+      78.418
+     ],
+     [
+      -118.695,
+      55.049
+     ],
+     [
+      -110.645,
+      49.414
+     ],
+     [
+      -92.144,
+      20.397
+     ],
+     [
+      -91.777,
+      10.506
+     ],
+     [
+      -91.409,
+      0.56
+     ],
+     [
+      -94.168,
+      -8.715
+     ],
+     [
+      -98.106,
+      -17.758
+     ],
+     [
+      -102.031,
+      -26.77
+     ],
+     [
+      -105.952,
+      -35.775
+     ],
+     [
+      -109.87,
+      -44.771
+     ],
+     [
+      -113.796,
+      -53.787
+     ],
+     [
+      -117.728,
+      -62.815
+     ],
+     [
+      -120.661,
+      -72.12
+     ],
+     [
+      -121.684,
+      -82.007
+     ],
+     [
+      -122.685,
+      -91.682
+     ],
+     [
+      -122.724,
+      -101.254
+     ],
+     [
+      -120.312,
+      -110.578
+     ],
+     [
+      -124.726,
+      -118.911
+     ],
+     [
+      -128.957,
+      -127.522
+     ],
+     [
+      -131.026,
+      -136.836
+     ],
+     [
+      -133.84,
+      -146.246
+     ],
+     [
+      -137.366,
+      -155.412
+     ],
+     [
+      -139.521,
+      -165.035
+     ],
+     [
+      -141.621,
+      -174.671
+     ],
+     [
+      -143.723,
+      -184.313
+     ],
+     [
+      -145.819,
+      -193.931
+     ],
+     [
+      -147.916,
+      -203.553
+     ],
+     [
+      -150.014,
+      -213.179
+     ],
+     [
+      -152.12,
+      -222.842
+     ],
+     [
+      -154.229,
+      -232.52
+     ],
+     [
+      -156.112,
+      -242.236
+     ],
+     [
+      -157.396,
+      -252.079
+     ],
+     [
+      -158.684,
+      -261.956
+     ],
+     [
+      -164.078,
+      -269.757
+     ],
+     [
+      -172.38,
+      -275.094
+     ],
+     [
+      -180.667,
+      -280.422
+     ],
+     [
+      -188.967,
+      -285.758
+     ],
+     [
+      -198.176,
+      -288.57
+     ],
+     [
+      -208.015,
+      -289.706
+     ],
+     [
+      -217.82,
+      -290.837
+     ],
+     [
+      -252.914,
+      -295.475
+     ],
+     [
+      -262.728,
+      -296.813
+     ],
+     [
+      -272.597,
+      -298.159
+     ],
+     [
+      -281.9,
+      -295.814
+     ],
+     [
+      -290.832,
+      -291.492
+     ],
+     [
+      -299.65,
+      -287.225
+     ],
+     [
+      -308.444,
+      -282.97
+     ],
+     [
+      -316.559,
+      -278.558
+     ],
+     [
+      -323.599,
+      -271.518
+     ],
+     [
+      -330.62,
+      -264.497
+     ],
+     [
+      -336.134,
+      -256.835
+     ],
+     [
+      -342.938,
+      -250.293
+     ],
+     [
+      -341.993,
+      -265.484
+     ],
+     [
+      -338.993,
+      -274.912
+     ],
+     [
+      -335.989,
+      -284.354
+     ],
+     [
+      -332.986,
+      -293.792
+     ],
+     [
+      -329.98,
+      -303.238
+     ],
+     [
+      -327.813,
+      -312.837
+     ],
+     [
+      -326.258,
+      -322.556
+     ],
+     [
+      -324.697,
+      -332.312
+     ],
+     [
+      -323.13,
+      -342.109
+     ],
+     [
+      -321.566,
+      -351.885
+     ],
+     [
+      -319.739,
+      -361.484
+     ],
+     [
+      -314.123,
+      -369.596
+     ],
+     [
+      -307.7,
+      -376.964
+     ],
+     [
+      -301.703,
+      -383.8
+     ],
+     [
+      -297.648,
+      -392.719
+     ],
+     [
+      -299.046,
+      -402.504
+     ],
+     [
+      -300.454,
+      -412.358
+     ],
+     [
+      -312.375,
+      -425.491
+     ],
+     [
+      -304.19,
+      -421.465
+     ],
+     [
+      -322.203,
+      -425.818
+     ],
+     [
+      -331.95,
+      -426.143
+     ],
+     [
+      -341.602,
+      -426.465
+     ],
+     [
+      -350.605,
+      -422.297
+     ],
+     [
+      -359.549,
+      -418.156
+     ],
+     [
+      -368.449,
+      -414.035
+     ],
+     [
+      -377.339,
+      -409.92
+     ],
+     [
+      -386.236,
+      -405.801
+     ],
+     [
+      -395.109,
+      -401.693
+     ],
+     [
+      -404.09,
+      -398.064
+     ],
+     [
+      -413.221,
+      -394.916
+     ],
+     [
+      -422.327,
+      -391.776
+     ],
+     [
+      -431.454,
+      -388.944
+     ],
+     [
+      -440.726,
+      -390.04
+     ],
+     [
+      -450.066,
+      -393.154
+     ],
+     [
+      -459.488,
+      -396.294
+     ],
+     [
+      -468.949,
+      -399.448
+     ],
+     [
+      -478.428,
+      -402.608
+     ]
+    ],
+    "right": [
+     [
+      -297.113,
+      137.5
+     ],
+     [
+      -287.792,
+      136.035
+     ],
+     [
+      -278.675,
+      132.996
+     ],
+     [
+      -235.088,
+      104.298
+     ],
+     [
+      -227.015,
+      98.647
+     ],
+     [
+      -218.9,
+      92.966
+     ],
+     [
+      -216.089,
+      84.046
+     ],
+     [
+      -206.565,
+      84.242
+     ],
+     [
+      -198.836,
+      77.919
+     ],
+     [
+      -196.065,
+      69.619
+     ],
+     [
+      -197.054,
+      59.738
+     ],
+     [
+      -198.047,
+      49.808
+     ],
+     [
+      -199.032,
+      39.949
+     ],
+     [
+      -200.006,
+      30.214
+     ],
+     [
+      -200.974,
+      20.536
+     ],
+     [
+      -201.94,
+      10.876
+     ],
+     [
+      -202.907,
+      1.205
+     ],
+     [
+      -203.874,
+      -8.47
+     ],
+     [
+      -204.839,
+      -18.116
+     ],
+     [
+      -205.802,
+      -27.749
+     ],
+     [
+      -207.324,
+      -56.779
+     ],
+     [
+      -207.324,
+      -47.01
+     ],
+     [
+      -206.765,
+      -37.374
+     ],
+     [
+      -211.078,
+      -64.453
+     ],
+     [
+      -220.056,
+      -65.25
+     ],
+     [
+      -213.976,
+      -69.824
+     ],
+     [
+      -214.568,
+      -79.41
+     ],
+     [
+      -215.93,
+      -89.233
+     ],
+     [
+      -217.566,
+      -99.048
+     ],
+     [
+      -220.422,
+      -117.298
+     ],
+     [
+      -221.99,
+      -127.021
+     ],
+     [
+      -223.561,
+      -136.759
+     ],
+     [
+      -225.142,
+      -146.561
+     ],
+     [
+      -227.024,
+      -156.318
+     ],
+     [
+      -229.02,
+      -166.036
+     ],
+     [
+      -231.011,
+      -175.736
+     ],
+     [
+      -233.001,
+      -185.424
+     ],
+     [
+      -234.991,
+      -195.116
+     ],
+     [
+      -236.983,
+      -204.813
+     ],
+     [
+      -238.974,
+      -214.509
+     ],
+     [
+      -240.962,
+      -224.19
+     ],
+     [
+      -242.939,
+      -233.817
+     ],
+     [
+      -244.907,
+      -243.401
+     ],
+     [
+      -246.864,
+      -252.929
+     ],
+     [
+      -248.736,
+      -262.046
+     ],
+     [
+      -251.959,
+      -269.879
+     ],
+     [
+      -261.736,
+      -271.345
+     ],
+     [
+      -271.434,
+      -272.8
+     ],
+     [
+      -280.467,
+      -268.841
+     ],
+     [
+      -289.383,
+      -264.726
+     ],
+     [
+      -298.185,
+      -260.663
+     ],
+     [
+      -305.308,
+      -254.03
+     ],
+     [
+      -312.132,
+      -246.806
+     ],
+     [
+      -317.969,
+      -239.203
+     ],
+     [
+      -324.798,
+      -232.33
+     ],
+     [
+      -330.685,
+      -225.25
+     ],
+     [
+      -339.327,
+      -221.289
+     ],
+     [
+      -349.073,
+      -222.62
+     ],
+     [
+      -358.724,
+      -225.032
+     ],
+     [
+      -366.314,
+      -230.963
+     ],
+     [
+      -369.041,
+      -239.822
+     ],
+     [
+      -369.889,
+      -249.57
+     ],
+     [
+      -370.158,
+      -259.286
+     ],
+     [
+      -367.31,
+      -268.668
+     ],
+     [
+      -364.45,
+      -278.088
+     ],
+     [
+      -361.584,
+      -287.531
+     ],
+     [
+      -358.712,
+      -296.992
+     ],
+     [
+      -355.839,
+      -306.455
+     ],
+     [
+      -352.971,
+      -315.901
+     ],
+     [
+      -351.124,
+      -325.594
+     ],
+     [
+      -349.557,
+      -335.384
+     ],
+     [
+      -347.986,
+      -345.207
+     ],
+     [
+      -346.414,
+      -355.029
+     ],
+     [
+      -344.845,
+      -364.833
+     ],
+     [
+      -342.061,
+      -374.137
+     ],
+     [
+      -336.403,
+      -382.367
+     ],
+     [
+      -330.489,
+      -390.311
+     ],
+     [
+      -324.661,
+      -397.376
+     ],
+     [
+      -330.004,
+      -400.684
+     ],
+     [
+      -339.453,
+      -400.684
+     ],
+     [
+      -348.221,
+      -396.393
+     ],
+     [
+      -357.045,
+      -392.075
+     ],
+     [
+      -365.855,
+      -387.764
+     ],
+     [
+      -374.682,
+      -383.444
+     ],
+     [
+      -383.525,
+      -379.117
+     ],
+     [
+      -392.458,
+      -375.278
+     ],
+     [
+      -401.728,
+      -372.702
+     ],
+     [
+      -410.959,
+      -369.765
+     ]
+    ]
+   },
+   {
+    "id": 696788596,
+    "name": "Cuando",
+    "grade": "novice",
+    "color": "#009851",
+    "position": [
+     -247.08485183289255,
+     2919.110828369533,
+     -294.8734843926014
+    ],
+    "yaw": 168.15851400370784,
+    "left": [
+     [
+      -223.85,
+      -295.246
+     ],
+     [
+      -218.703,
+      -300.621
+     ],
+     [
+      -214.841,
+      -309.378
+     ],
+     [
+      -210.346,
+      -318.063
+     ],
+     [
+      -207.624,
+      -327.441
+     ],
+     [
+      -204.936,
+      -336.698
+     ],
+     [
+      -202.239,
+      -345.987
+     ],
+     [
+      -202.344,
+      -355.574
+     ],
+     [
+      -202.793,
+      -365.446
+     ],
+     [
+      -203.246,
+      -375.426
+     ]
+    ],
+    "right": [
+     [
+      -243.89,
+      -298.001
+     ],
+     [
+      -238.285,
+      -306.244
+     ],
+     [
+      -232.67,
+      -314.502
+     ],
+     [
+      -227.1,
+      -322.693
+     ],
+     [
+      -224.214,
+      -331.902
+     ],
+     [
+      -221.57,
+      -341.155
+     ],
+     [
+      -221.765,
+      -349.431
+     ],
+     [
+      -224.984,
+      -355.667
+     ],
+     [
+      -219.489,
+      -360.472
+     ],
+     [
+      -222.139,
+      -368.457
+     ],
+     [
+      -232.133,
+      -368.457
+     ],
+     [
+      -241.68,
+      -369.512
+     ],
+     [
+      -242.974,
+      -379.043
+     ]
+    ]
+   },
+   {
+    "id": 294739802,
+    "name": "Polka",
+    "grade": "easy",
+    "color": "#1466C6",
+    "position": [
+     -271.95550835627455,
+     2999.6778660251334,
+     128.0488717503221
+    ],
+    "yaw": -140.77205416666,
+    "left": [
+     [
+      -243.484,
+      105.455
+     ],
+     [
+      -246.272,
+      96.323
+     ],
+     [
+      -248.808,
+      86.958
+     ],
+     [
+      -251.336,
+      77.623
+     ],
+     [
+      -253.857,
+      68.317
+     ],
+     [
+      -256.374,
+      59.023
+     ],
+     [
+      -258.907,
+      49.669
+     ],
+     [
+      -261.465,
+      40.225
+     ],
+     [
+      -264.038,
+      30.723
+     ],
+     [
+      -266.609,
+      21.233
+     ],
+     [
+      -269.173,
+      11.766
+     ],
+     [
+      -271.731,
+      2.319
+     ],
+     [
+      -274.286,
+      -7.113
+     ],
+     [
+      -276.829,
+      -16.503
+     ],
+     [
+      -279.364,
+      -25.864
+     ],
+     [
+      -281.882,
+      -35.16
+     ],
+     [
+      -284.397,
+      -44.446
+     ],
+     [
+      -287.875,
+      -53.23
+     ],
+     [
+      -292.409,
+      -61.34
+     ],
+     [
+      -296.861,
+      -69.304
+     ],
+     [
+      -301.377,
+      -77.384
+     ],
+     [
+      -306.038,
+      -85.721
+     ],
+     [
+      -310.809,
+      -94.255
+     ],
+     [
+      -315.599,
+      -102.825
+     ],
+     [
+      -320.386,
+      -111.388
+     ],
+     [
+      -325.166,
+      -119.938
+     ],
+     [
+      -329.94,
+      -128.478
+     ],
+     [
+      -334.709,
+      -137.01
+     ],
+     [
+      -339.474,
+      -145.535
+     ],
+     [
+      -344.254,
+      -154.086
+     ],
+     [
+      -349.072,
+      -162.705
+     ],
+     [
+      -353.922,
+      -171.381
+     ],
+     [
+      -358.793,
+      -180.094
+     ],
+     [
+      -363.669,
+      -188.817
+     ],
+     [
+      -368.544,
+      -197.538
+     ],
+     [
+      -373.414,
+      -206.249
+     ],
+     [
+      -378.266,
+      -214.928
+     ],
+     [
+      -382.361,
+      -223.376
+     ],
+     [
+      -381.826,
+      -232.341
+     ],
+     [
+      -381.28,
+      -241.495
+     ],
+     [
+      -380.748,
+      -250.399
+     ],
+     [
+      -380.214,
+      -259.339
+     ],
+     [
+      -379.687,
+      -268.173
+     ],
+     [
+      -379.146,
+      -277.231
+     ],
+     [
+      -378.593,
+      -286.495
+     ],
+     [
+      -378.881,
+      -295.909
+     ],
+     [
+      -383.029,
+      -304.536
+     ],
+     [
+      -387.12,
+      -313.045
+     ],
+     [
+      -391.231,
+      -321.595
+     ],
+     [
+      -395.3,
+      -330.059
+     ],
+     [
+      -399.32,
+      -338.421
+     ],
+     [
+      -403.271,
+      -346.639
+     ],
+     [
+      -406.16,
+      -355.188
+     ],
+     [
+      -411.327,
+      -362.938
+     ]
+    ],
+    "right": [
+     [
+      -273.347,
+      119.407
+     ],
+     [
+      -275.878,
+      110.111
+     ],
+     [
+      -278.473,
+      100.833
+     ],
+     [
+      -281.064,
+      91.571
+     ],
+     [
+      -283.644,
+      82.348
+     ],
+     [
+      -286.212,
+      73.165
+     ],
+     [
+      -288.793,
+      63.94
+     ],
+     [
+      -291.399,
+      54.623
+     ],
+     [
+      -294.031,
+      45.212
+     ],
+     [
+      -296.672,
+      35.772
+     ],
+     [
+      -299.308,
+      26.348
+     ],
+     [
+      -301.937,
+      16.95
+     ],
+     [
+      -304.56,
+      7.572
+     ],
+     [
+      -307.174,
+      -1.771
+     ],
+     [
+      -309.772,
+      -11.062
+     ],
+     [
+      -312.362,
+      -20.318
+     ],
+     [
+      -314.929,
+      -29.497
+     ],
+     [
+      -317.848,
+      -38.222
+     ],
+     [
+      -322.216,
+      -45.996
+     ],
+     [
+      -326.659,
+      -53.906
+     ],
+     [
+      -331.212,
+      -62.011
+     ],
+     [
+      -335.904,
+      -70.364
+     ],
+     [
+      -340.689,
+      -78.882
+     ],
+     [
+      -345.48,
+      -87.413
+     ],
+     [
+      -350.279,
+      -95.955
+     ],
+     [
+      -355.07,
+      -104.484
+     ],
+     [
+      -359.848,
+      -112.99
+     ],
+     [
+      -364.612,
+      -121.471
+     ],
+     [
+      -369.392,
+      -129.98
+     ],
+     [
+      -374.206,
+      -138.551
+     ],
+     [
+      -379.052,
+      -147.177
+     ],
+     [
+      -383.916,
+      -155.836
+     ],
+     [
+      -388.792,
+      -164.517
+     ],
+     [
+      -393.671,
+      -173.202
+     ],
+     [
+      -398.549,
+      -181.886
+     ],
+     [
+      -403.42,
+      -190.557
+     ],
+     [
+      -408.279,
+      -199.209
+     ],
+     [
+      -413.132,
+      -207.848
+     ],
+     [
+      -415.059,
+      -217.119
+     ],
+     [
+      -415.665,
+      -226.818
+     ],
+     [
+      -415.024,
+      -236.121
+     ],
+     [
+      -414.273,
+      -245.132
+     ],
+     [
+      -413.54,
+      -253.928
+     ],
+     [
+      -412.81,
+      -262.69
+     ],
+     [
+      -412.083,
+      -271.406
+     ],
+     [
+      -411.516,
+      -280.202
+     ],
+     [
+      -412.331,
+      -288.353
+     ],
+     [
+      -416.32,
+      -296.405
+     ],
+     [
+      -419.434,
+      -304.819
+     ],
+     [
+      -424.334,
+      -312.984
+     ],
+     [
+      -428.158,
+      -321.388
+     ],
+     [
+      -431.608,
+      -329.668
+     ],
+     [
+      -434.921,
+      -337.619
+     ],
+     [
+      -440.067,
+      -343.15
+     ],
+     [
+      -447.579,
+      -348.158
+     ],
+     [
+      -455.412,
+      -353.38
+     ],
+     [
+      -463.406,
+      -358.709
+     ],
+     [
+      -472.359,
+      -362.572
+     ],
+     [
+      -481.635,
+      -366.05
+     ],
+     [
+      -490.918,
+      -369.531
+     ]
+    ]
+   },
+   {
+    "id": 294739779,
+    "name": "Cuncuna",
+    "grade": "novice",
+    "color": "#009851",
+    "position": [
+     60.81972825519973,
+     3032.947774995941,
+     -37.78182282625617
+    ],
+    "yaw": -78.83375534335052,
+    "left": [
+     [
+      86.567,
+      -48.781
+     ],
+     [
+      77.265,
+      -45.432
+     ],
+     [
+      67.93,
+      -42.072
+     ],
+     [
+      45.981,
+      -27.907
+     ],
+     [
+      40.726,
+      -31.848
+     ],
+     [
+      38.238,
+      -18.886
+     ],
+     [
+      30.819,
+      -12.373
+     ],
+     [
+      25.469,
+      -4.049
+     ],
+     [
+      19.816,
+      3.983
+     ],
+     [
+      13.195,
+      11.267
+     ],
+     [
+      8.331,
+      19.78
+     ],
+     [
+      4.511,
+      28.992
+     ],
+     [
+      0.69,
+      38.208
+     ],
+     [
+      -3.133,
+      47.429
+     ],
+     [
+      -6.946,
+      56.624
+     ],
+     [
+      -14.143,
+      62.804
+     ],
+     [
+      -21.974,
+      68.475
+     ],
+     [
+      -29.823,
+      74.159
+     ],
+     [
+      -37.448,
+      79.68
+     ],
+     [
+      -45.469,
+      77.654
+     ],
+     [
+      -53.842,
+      73.96
+     ],
+     [
+      -59.764,
+      66.722
+     ],
+     [
+      -65.831,
+      59.307
+     ],
+     [
+      -71.972,
+      51.803
+     ],
+     [
+      -78.112,
+      44.298
+     ],
+     [
+      -84.25,
+      36.796
+     ],
+     [
+      -90.332,
+      29.362
+     ]
+    ],
+    "right": [
+     [
+      98.828,
+      -12.596
+     ],
+     [
+      97.304,
+      -3.412
+     ],
+     [
+      91.28,
+      4.311
+     ],
+     [
+      82.021,
+      6.445
+     ],
+     [
+      72.51,
+      5.103
+     ],
+     [
+      66.32,
+      -0.18
+     ],
+     [
+      59.743,
+      -3.925
+     ],
+     [
+      52.537,
+      2.56
+     ],
+     [
+      46.88,
+      10.439
+     ],
+     [
+      40.679,
+      18.177
+     ],
+     [
+      34.21,
+      25.641
+     ],
+     [
+      29.577,
+      34.259
+     ],
+     [
+      25.735,
+      43.437
+     ],
+     [
+      21.887,
+      52.629
+     ],
+     [
+      18.038,
+      61.825
+     ],
+     [
+      14.187,
+      71.023
+     ],
+     [
+      7.635,
+      77.875
+     ],
+     [
+      -0.328,
+      83.563
+     ],
+     [
+      -8.18,
+      89.172
+     ],
+     [
+      -16.022,
+      94.773
+     ],
+     [
+      -23.948,
+      100.435
+     ],
+     [
+      -66.417,
+      96.417
+     ],
+     [
+      -73.314,
+      90.571
+     ],
+     [
+      -78.757,
+      82.928
+     ],
+     [
+      -84.885,
+      75.544
+     ],
+     [
+      -91.336,
+      68.252
+     ],
+     [
+      -97.811,
+      60.933
+     ],
+     [
+      -104.199,
+      53.673
+     ]
+    ]
+   },
+   {
+    "id": 294739796,
+    "name": "Tap I",
+    "grade": "easy",
+    "color": "#1466C6",
+    "position": [
+     -302.3858647378532,
+     3072.1063241895026,
+     534.0682372513497
+    ],
+    "yaw": -131.37643521383623,
+    "left": [
+     [
+      -275.001,
+      523.143
+     ],
+     [
+      -279.065,
+      514.507
+     ],
+     [
+      -283.11,
+      505.911
+     ],
+     [
+      -285.509,
+      496.584
+     ],
+     [
+      -289.817,
+      488.775
+     ],
+     [
+      -294.856,
+      481.631
+     ],
+     [
+      -298.558,
+      473.12
+     ],
+     [
+      -300.482,
+      463.678
+     ],
+     [
+      -302.418,
+      454.17
+     ],
+     [
+      -304.351,
+      444.682
+     ],
+     [
+      -306.284,
+      435.191
+     ],
+     [
+      -308.213,
+      425.726
+     ],
+     [
+      -309.375,
+      416.074
+     ],
+     [
+      -309.92,
+      406.388
+     ],
+     [
+      -312.587,
+      397.495
+     ],
+     [
+      -315.238,
+      388.659
+     ],
+     [
+      -315.666,
+      379.142
+     ],
+     [
+      -315.469,
+      369.513
+     ],
+     [
+      -315.273,
+      359.922
+     ],
+     [
+      -315.08,
+      350.458
+     ],
+     [
+      -314.889,
+      341.09
+     ],
+     [
+      -314.327,
+      331.777
+     ],
+     [
+      -312.598,
+      322.266
+     ],
+     [
+      -314.397,
+      280.779
+     ],
+     [
+      -319.043,
+      262.218
+     ],
+     [
+      -314.075,
+      254.165
+     ],
+     [
+      -311.443,
+      244.938
+     ],
+     [
+      -308.13,
+      238.477
+     ]
+    ],
+    "right": [
+     [
+      -300.447,
+      537.58
+     ],
+     [
+      -304.613,
+      528.489
+     ],
+     [
+      -308.78,
+      519.398
+     ],
+     [
+      -314.764,
+      511.141
+     ],
+     [
+      -335.539,
+      465.726
+     ],
+     [
+      -340.245,
+      456.903
+     ],
+     [
+      -344.807,
+      448.011
+     ],
+     [
+      -351.859,
+      418.856
+     ],
+     [
+      -360.041,
+      399.877
+     ],
+     [
+      -357.47,
+      389.418
+     ],
+     [
+      -358.859,
+      379.515
+     ],
+     [
+      -361.639,
+      359.709
+     ],
+     [
+      -363.029,
+      349.806
+     ],
+     [
+      -367.015,
+      283.932
+     ],
+     [
+      -362.554,
+      275.01
+     ],
+     [
+      -358.1,
+      266.102
+     ],
+     [
+      -354.426,
+      257.021
+     ],
+     [
+      -354.071,
+      247.088
+     ],
+     [
+      -353.715,
+      237.131
+     ]
+    ]
+   },
+   {
+    "id": 696789835,
+    "name": "Tap II",
+    "grade": "easy",
+    "color": "#1466C6",
+    "position": [
+     -245.7450831586783,
+     3090.9899108885174,
+     582.9204024752072
+    ],
+    "yaw": -83.41797079220291,
+    "left": [
+     [
+      -213.96,
+      547.407
+     ],
+     [
+      -216.079,
+      537.66
+     ],
+     [
+      -217.541,
+      528.245
+     ],
+     [
+      -240.658,
+      553.981
+     ],
+     [
+      -249.131,
+      550.008
+     ],
+     [
+      -255.513,
+      543.381
+     ],
+     [
+      -261.873,
+      536.776
+     ],
+     [
+      -268.455,
+      529.941
+     ],
+     [
+      -324.809,
+      501.411
+     ],
+     [
+      -329.932,
+      492.823
+     ],
+     [
+      -333.337,
+      483.21
+     ],
+     [
+      -339.251,
+      475.166
+     ],
+     [
+      -343.312,
+      466.028
+     ],
+     [
+      -355.496,
+      438.613
+     ],
+     [
+      -363.268,
+      420.222
+     ],
+     [
+      -365.42,
+      410.456
+     ],
+     [
+      -367.572,
+      400.69
+     ],
+     [
+      -369.724,
+      390.925
+     ],
+     [
+      -371.876,
+      381.159
+     ],
+     [
+      -327.817,
+      296.17
+     ],
+     [
+      -325.791,
+      286.378
+     ],
+     [
+      -322.649,
+      256.259
+     ],
+     [
+      -320.953,
+      246.203
+     ],
+     [
+      -323.255,
+      236.269
+     ]
+    ],
+    "right": [
+     [
+      -229.822,
+      589.558
+     ],
+     [
+      -239.782,
+      589.115
+     ],
+     [
+      -249.276,
+      588.693
+     ],
+     [
+      -259.154,
+      588.254
+     ],
+     [
+      -269.121,
+      587.811
+     ],
+     [
+      -278.782,
+      586.135
+     ],
+     [
+      -288.177,
+      583.305
+     ],
+     [
+      -297.561,
+      580.479
+     ],
+     [
+      -306.907,
+      577.664
+     ],
+     [
+      -316.398,
+      574.805
+     ],
+     [
+      -344.841,
+      566.238
+     ],
+     [
+      -335.438,
+      569.07
+     ],
+     [
+      -325.919,
+      571.937
+     ],
+     [
+      -354.189,
+      563.422
+     ],
+     [
+      -363.145,
+      560.388
+     ],
+     [
+      -364.729,
+      550.881
+     ],
+     [
+      -366.279,
+      541.584
+     ],
+     [
+      -367.799,
+      532.461
+     ],
+     [
+      -369.324,
+      523.314
+     ],
+     [
+      -371.198,
+      514.143
+     ],
+     [
+      -374.718,
+      505.342
+     ],
+     [
+      -378.244,
+      496.529
+     ],
+     [
+      -381.77,
+      487.713
+     ],
+     [
+      -385.297,
+      478.896
+     ],
+     [
+      -388.815,
+      470.101
+     ],
+     [
+      -392.343,
+      461.281
+     ],
+     [
+      -395.871,
+      452.461
+     ],
+     [
+      -396.657,
+      443.068
+     ],
+     [
+      -396.975,
+      433.523
+     ],
+     [
+      -397.29,
+      424.077
+     ],
+     [
+      -398.301,
+      414.674
+     ],
+     [
+      -400.131,
+      405.372
+     ],
+     [
+      -401.964,
+      396.056
+     ],
+     [
+      -403.806,
+      386.689
+     ],
+     [
+      -405.673,
+      377.203
+     ],
+     [
+      -409.441,
+      358.048
+     ],
+     [
+      -407.562,
+      367.598
+     ],
+     [
+      -407.658,
+      349.754
+     ],
+     [
+      -402.134,
+      342.242
+     ],
+     [
+      -396.275,
+      334.274
+     ],
+     [
+      -390.371,
+      326.244
+     ],
+     [
+      -384.486,
+      318.241
+     ],
+     [
+      -379.88,
+      309.662
+     ],
+     [
+      -375.606,
+      301.114
+     ],
+     [
+      -371.369,
+      292.64
+     ]
+    ]
+   },
+   {
+    "id": 696788595,
+    "name": "Tap I",
+    "grade": "easy",
+    "color": "#1466C6",
+    "position": [
+     -351.4684195251208,
+     2988.617108641573,
+     231.5573737502679
+    ],
+    "yaw": -118.03245843623067,
+    "left": [
+     [
+      -302.886,
+      206.13
+     ],
+     [
+      -310.901,
+      211.323
+     ],
+     [
+      -319.758,
+      213.77
+     ],
+     [
+      -335.149,
+      220.208
+     ],
+     [
+      -342.94,
+      215.39
+     ],
+     [
+      -348.859,
+      207.587
+     ],
+     [
+      -354.973,
+      199.918
+     ],
+     [
+      -361.263,
+      192.709
+     ],
+     [
+      -366.87,
+      184.882
+     ],
+     [
+      -372.224,
+      176.838
+     ],
+     [
+      -378.249,
+      169.478
+     ],
+     [
+      -384.588,
+      162.19
+     ],
+     [
+      -389.956,
+      154.673
+     ],
+     [
+      -395.332,
+      147.148
+     ],
+     [
+      -402.24,
+      140.241
+     ],
+     [
+      -408.098,
+      132.277
+     ],
+     [
+      -413.852,
+      124.221
+     ],
+     [
+      -419.954,
+      116.563
+     ],
+     [
+      -428.632,
+      112.029
+     ],
+     [
+      -437.322,
+      107.49
+     ],
+     [
+      -446.035,
+      102.939
+     ],
+     [
+      -454.772,
+      98.375
+     ],
+     [
+      -463.519,
+      93.805
+     ],
+     [
+      -472.273,
+      89.232
+     ],
+     [
+      -480.996,
+      84.675
+     ],
+     [
+      -489.673,
+      80.143
+     ],
+     [
+      -498.28,
+      75.646
+     ],
+     [
+      -506.762,
+      71.216
+     ],
+     [
+      -515.176,
+      66.82
+     ],
+     [
+      -523.494,
+      62.475
+     ],
+     [
+      -531.795,
+      58.138
+     ],
+     [
+      -540.039,
+      53.832
+     ],
+     [
+      -548.359,
+      49.486
+     ],
+     [
+      -556.713,
+      45.122
+     ],
+     [
+      -564.67,
+      40.115
+     ],
+     [
+      -572.374,
+      34.605
+     ],
+     [
+      -580.599,
+      29.86
+     ],
+     [
+      -588.823,
+      25.115
+     ],
+     [
+      -596.298,
+      19.91
+     ]
+    ],
+    "right": [
+     [
+      -354.445,
+      227.5
+     ],
+     [
+      -360.602,
+      219.656
+     ],
+     [
+      -366.765,
+      211.805
+     ],
+     [
+      -372.918,
+      203.967
+     ],
+     [
+      -379.051,
+      196.153
+     ],
+     [
+      -385.167,
+      188.361
+     ],
+     [
+      -391.247,
+      180.616
+     ],
+     [
+      -397.319,
+      172.88
+     ],
+     [
+      -403.378,
+      165.161
+     ],
+     [
+      -409.468,
+      157.403
+     ],
+     [
+      -415.585,
+      149.61
+     ],
+     [
+      -421.709,
+      141.808
+     ],
+     [
+      -427.829,
+      134.012
+     ],
+     [
+      -434.72,
+      127.417
+     ],
+     [
+      -443.452,
+      122.907
+     ],
+     [
+      -452.187,
+      118.395
+     ],
+     [
+      -460.975,
+      113.856
+     ],
+     [
+      -469.768,
+      109.315
+     ],
+     [
+      -478.582,
+      104.763
+     ],
+     [
+      -487.361,
+      100.229
+     ],
+     [
+      -496.128,
+      95.701
+     ],
+     [
+      -504.796,
+      91.224
+     ],
+     [
+      -513.382,
+      86.789
+     ],
+     [
+      -521.824,
+      82.429
+     ],
+     [
+      -529.886,
+      77.825
+     ],
+     [
+      -537.696,
+      73.256
+     ],
+     [
+      -546.01,
+      69.21
+     ],
+     [
+      -553.837,
+      64.587
+     ],
+     [
+      -562.562,
+      60.77
+     ],
+     [
+      -570.611,
+      55.725
+     ],
+     [
+      -578.537,
+      50.442
+     ],
+     [
+      -586.466,
+      45.155
+     ]
+    ]
+   },
+   {
+    "id": 793267281,
+    "name": "Sol I",
+    "grade": "intermediate",
+    "color": "#E21C34",
+    "position": [
+     -685.376465557752,
+     3082.477080716409,
+     678.0359535069573
+    ],
+    "yaw": -201.35904375085326,
+    "left": [
+     [
+      -686.105,
+      671.705
+     ],
+     [
+      -686.472,
+      661.927
+     ],
+     [
+      -686.84,
+      652.117
+     ],
+     [
+      -687.206,
+      642.347
+     ],
+     [
+      -687.572,
+      632.576
+     ],
+     [
+      -687.941,
+      622.757
+     ],
+     [
+      -688.305,
+      613.03
+     ],
+     [
+      -688.672,
+      603.26
+     ],
+     [
+      -689.037,
+      593.508
+     ],
+     [
+      -689.404,
+      583.72
+     ],
+     [
+      -689.775,
+      573.852
+     ],
+     [
+      -690.143,
+      564.021
+     ],
+     [
+      -690.511,
+      554.202
+     ],
+     [
+      -690.881,
+      544.342
+     ],
+     [
+      -691.247,
+      534.59
+     ],
+     [
+      -691.612,
+      524.863
+     ],
+     [
+      -693.435,
+      515.312
+     ],
+     [
+      -696.751,
+      505.977
+     ],
+     [
+      -700.06,
+      496.662
+     ],
+     [
+      -703.368,
+      487.351
+     ],
+     [
+      -706.668,
+      478.062
+     ],
+     [
+      -709.965,
+      468.782
+     ],
+     [
+      -713.263,
+      459.498
+     ],
+     [
+      -716.574,
+      450.178
+     ],
+     [
+      -719.896,
+      440.827
+     ],
+     [
+      -724.783,
+      432.204
+     ],
+     [
+      -730.252,
+      423.855
+     ],
+     [
+      -735.708,
+      415.527
+     ],
+     [
+      -741.15,
+      407.222
+     ],
+     [
+      -746.071,
+      399.046
+     ],
+     [
+      -748.421,
+      391.691
+     ],
+     [
+      -743.376,
+      385.206
+     ],
+     [
+      -737.835,
+      378.081
+     ],
+     [
+      -732.293,
+      370.956
+     ],
+     [
+      -726.725,
+      363.797
+     ],
+     [
+      -722.314,
+      356.325
+     ],
+     [
+      -716.467,
+      349.334
+     ],
+     [
+      -710.676,
+      342.409
+     ],
+     [
+      -704.939,
+      335.55
+     ],
+     [
+      -699.23,
+      328.724
+     ],
+     [
+      -693.526,
+      321.904
+     ],
+     [
+      -687.759,
+      315.009
+     ],
+     [
+      -681.894,
+      307.997
+     ],
+     [
+      -676.503,
+      300.486
+     ],
+     [
+      -674.76,
+      291.115
+     ],
+     [
+      -673.023,
+      281.782
+     ],
+     [
+      -671.277,
+      272.397
+     ],
+     [
+      -669.514,
+      262.918
+     ],
+     [
+      -667.738,
+      253.373
+     ],
+     [
+      -665.956,
+      243.797
+     ],
+     [
+      -664.157,
+      234.127
+     ],
+     [
+      -662.348,
+      224.401
+     ],
+     [
+      -660.532,
+      214.642
+     ],
+     [
+      -659.57,
+      204.815
+     ],
+     [
+      -659.57,
+      194.891
+     ],
+     [
+      -659.57,
+      185.419
+     ]
+    ],
+    "right": [
+     [
+      -714.782,
+      681.713
+     ],
+     [
+      -715.155,
+      671.941
+     ],
+     [
+      -715.531,
+      662.123
+     ],
+     [
+      -715.903,
+      652.379
+     ],
+     [
+      -716.277,
+      642.596
+     ],
+     [
+      -716.651,
+      632.816
+     ],
+     [
+      -717.024,
+      623.049
+     ],
+     [
+      -717.398,
+      613.267
+     ],
+     [
+      -717.769,
+      603.555
+     ],
+     [
+      -718.143,
+      593.761
+     ],
+     [
+      -718.519,
+      583.916
+     ],
+     [
+      -718.895,
+      574.079
+     ],
+     [
+      -719.273,
+      564.201
+     ],
+     [
+      -719.65,
+      554.336
+     ],
+     [
+      -720.025,
+      544.527
+     ],
+     [
+      -720.399,
+      534.724
+     ],
+     [
+      -720.769,
+      525.046
+     ],
+     [
+      -723.869,
+      515.782
+     ],
+     [
+      -727.246,
+      506.495
+     ],
+     [
+      -730.62,
+      497.216
+     ],
+     [
+      -733.987,
+      487.956
+     ],
+     [
+      -737.348,
+      478.714
+     ],
+     [
+      -740.713,
+      469.46
+     ],
+     [
+      -744.09,
+      460.172
+     ],
+     [
+      -747.998,
+      451.088
+     ],
+     [
+      -753.347,
+      442.653
+     ],
+     [
+      -758.689,
+      434.229
+     ],
+     [
+      -764.015,
+      425.83
+     ],
+     [
+      -769.325,
+      417.457
+     ],
+     [
+      -774.563,
+      409.071
+     ],
+     [
+      -779.479,
+      401.088
+     ],
+     [
+      -781.897,
+      391.62
+     ],
+     [
+      -778.878,
+      382.608
+     ],
+     [
+      -773.117,
+      375.245
+     ],
+     [
+      -767.472,
+      368.128
+     ],
+     [
+      -761.891,
+      361.091
+     ],
+     [
+      -756.295,
+      354.035
+     ],
+     [
+      -751.344,
+      346.305
+     ],
+     [
+      -745.741,
+      339.21
+     ],
+     [
+      -740.302,
+      331.954
+     ],
+     [
+      -734.057,
+      325.78
+     ],
+     [
+      -729.376,
+      317.954
+     ],
+     [
+      -724.023,
+      311.638
+     ],
+     [
+      -718.339,
+      304.941
+     ],
+     [
+      -712.555,
+      298.245
+     ],
+     [
+      -706.848,
+      291.636
+     ],
+     [
+      -703.041,
+      284.745
+     ],
+     [
+      -701.397,
+      275.699
+     ],
+     [
+      -699.701,
+      266.371
+     ],
+     [
+      -697.983,
+      256.926
+     ],
+     [
+      -696.257,
+      247.43
+     ],
+     [
+      -694.519,
+      237.87
+     ],
+     [
+      -692.759,
+      228.192
+     ],
+     [
+      -690.987,
+      218.449
+     ],
+     [
+      -689.209,
+      208.669
+     ],
+     [
+      -688.752,
+      198.79
+     ],
+     [
+      -689.026,
+      188.905
+     ],
+     [
+      -689.297,
+      179.149
+     ]
+    ]
+   },
+   {
+    "id": 696788577,
+    "name": "Sol II",
+    "grade": "intermediate",
+    "color": "#E21C34",
+    "position": [
+     -594.1162710838203,
+     3103.490844345846,
+     666.3729088860604
+    ],
+    "yaw": 196.65760549390896,
+    "left": [
+     [
+      -564.498,
+      668.665
+     ],
+     [
+      -563.346,
+      659.07
+     ],
+     [
+      -562.214,
+      649.636
+     ],
+     [
+      -561.106,
+      640.398
+     ],
+     [
+      -560.015,
+      631.313
+     ],
+     [
+      -558.935,
+      622.31
+     ],
+     [
+      -557.858,
+      613.332
+     ],
+     [
+      -556.786,
+      604.4
+     ],
+     [
+      -554.161,
+      596.1
+     ],
+     [
+      -550.734,
+      587.904
+     ],
+     [
+      -547.266,
+      579.611
+     ],
+     [
+      -543.793,
+      571.306
+     ],
+     [
+      -540.332,
+      563.031
+     ],
+     [
+      -536.82,
+      554.633
+     ],
+     [
+      -533.18,
+      545.928
+     ],
+     [
+      -531.467,
+      536.601
+     ],
+     [
+      -531.022,
+      526.958
+     ],
+     [
+      -530.579,
+      517.353
+     ],
+     [
+      -530.127,
+      507.561
+     ],
+     [
+      -529.674,
+      497.746
+     ],
+     [
+      -529.216,
+      487.823
+     ],
+     [
+      -528.758,
+      477.91
+     ],
+     [
+      -530.54,
+      468.424
+     ],
+     [
+      -534.831,
+      459.452
+     ],
+     [
+      -539.115,
+      450.494
+     ],
+     [
+      -543.392,
+      441.551
+     ],
+     [
+      -547.652,
+      432.644
+     ],
+     [
+      -551.881,
+      423.802
+     ],
+     [
+      -556.089,
+      415.003
+     ],
+     [
+      -560.267,
+      406.268
+     ],
+     [
+      -564.409,
+      397.607
+     ],
+     [
+      -568.446,
+      389.166
+     ],
+     [
+      -572.42,
+      380.856
+     ],
+     [
+      -576.32,
+      372.702
+     ],
+     [
+      -580.204,
+      364.58
+     ],
+     [
+      -584.055,
+      356.529
+     ],
+     [
+      -587.698,
+      348.517
+     ],
+     [
+      -589.159,
+      339.751
+     ],
+     [
+      -590.687,
+      330.583
+     ],
+     [
+      -592.254,
+      321.182
+     ],
+     [
+      -593.841,
+      311.659
+     ],
+     [
+      -595.429,
+      302.133
+     ],
+     [
+      -597.018,
+      292.597
+     ],
+     [
+      -598.596,
+      283.13
+     ],
+     [
+      -600.161,
+      273.739
+     ],
+     [
+      -601.717,
+      264.403
+     ],
+     [
+      -602.467,
+      255.092
+     ],
+     [
+      -602.047,
+      245.727
+     ],
+     [
+      -601.624,
+      236.266
+     ],
+     [
+      -601.204,
+      226.884
+     ],
+     [
+      -600.782,
+      217.468
+     ],
+     [
+      -600.359,
+      208.017
+     ],
+     [
+      -599.936,
+      198.57
+     ],
+     [
+      -599.511,
+      189.086
+     ],
+     [
+      -598.233,
+      179.682
+     ],
+     [
+      -596.68,
+      170.17
+     ],
+     [
+      -595.119,
+      160.604
+     ],
+     [
+      -593.558,
+      151.048
+     ],
+     [
+      -591.988,
+      141.427
+     ]
+    ],
+    "right": [
+     [
+      -595.109,
+      673.471
+     ],
+     [
+      -592.603,
+      653.977
+     ],
+     [
+      -591.382,
+      644.486
+     ],
+     [
+      -590.194,
+      635.245
+     ],
+     [
+      -589.031,
+      626.201
+     ],
+     [
+      -587.882,
+      617.258
+     ],
+     [
+      -586.728,
+      608.285
+     ],
+     [
+      -585.557,
+      599.181
+     ],
+     [
+      -583.068,
+      590.245
+     ],
+     [
+      -580.417,
+      581.23
+     ],
+     [
+      -576.83,
+      572.859
+     ],
+     [
+      -573.136,
+      564.651
+     ],
+     [
+      -569.472,
+      556.509
+     ],
+     [
+      -565.795,
+      548.338
+     ],
+     [
+      -562.108,
+      540.145
+     ],
+     [
+      -560.539,
+      531.424
+     ],
+     [
+      -560.201,
+      521.945
+     ],
+     [
+      -559.856,
+      512.295
+     ],
+     [
+      -559.508,
+      502.543
+     ],
+     [
+      -559.154,
+      492.65
+     ],
+     [
+      -558.801,
+      482.764
+     ],
+     [
+      -560.424,
+      473.38
+     ],
+     [
+      -564.955,
+      464.533
+     ],
+     [
+      -569.48,
+      455.7
+     ],
+     [
+      -573.985,
+      446.903
+     ],
+     [
+      -578.466,
+      438.155
+     ],
+     [
+      -581.458,
+      429.163
+     ],
+     [
+      -586.381,
+      420.723
+     ],
+     [
+      -589.451,
+      411.928
+     ],
+     [
+      -593.487,
+      403.408
+     ],
+     [
+      -597.439,
+      395.066
+     ],
+     [
+      -601.312,
+      386.89
+     ],
+     [
+      -605.153,
+      378.781
+     ],
+     [
+      -608.964,
+      370.735
+     ],
+     [
+      -612.791,
+      362.655
+     ],
+     [
+      -616.712,
+      354.378
+     ],
+     [
+      -618.769,
+      345.363
+     ],
+     [
+      -620.222,
+      336.09
+     ],
+     [
+      -621.696,
+      326.679
+     ],
+     [
+      -623.185,
+      317.166
+     ],
+     [
+      -624.686,
+      307.585
+     ],
+     [
+      -626.186,
+      298.012
+     ],
+     [
+      -627.674,
+      288.51
+     ],
+     [
+      -629.157,
+      279.042
+     ],
+     [
+      -630.629,
+      269.64
+     ],
+     [
+      -631.517,
+      260.165
+     ],
+     [
+      -631.12,
+      250.52
+     ],
+     [
+      -630.726,
+      240.916
+     ],
+     [
+      -630.337,
+      231.47
+     ],
+     [
+      -629.947,
+      221.977
+     ],
+     [
+      -629.561,
+      212.581
+     ],
+     [
+      -629.17,
+      203.074
+     ],
+     [
+      -628.782,
+      193.621
+     ],
+     [
+      -628.248,
+      184.087
+     ],
+     [
+      -626.27,
+      174.835
+     ]
+    ]
+   },
+   {
+    "id": 793267282,
+    "name": "Sol",
+    "grade": "intermediate",
+    "color": "#E21C34",
+    "position": [
+     -672.6108417634007,
+     2941.5345453210516,
+     151.98688441925512
+    ],
+    "yaw": 139.94245502869492,
+    "left": [
+     [
+      -653.532,
+      180.568
+     ],
+     [
+      -645.662,
+      176.497
+     ],
+     [
+      -637.508,
+      172.28
+     ],
+     [
+      -628.845,
+      167.799
+     ],
+     [
+      -590.82,
+      131.651
+     ],
+     [
+      -590.82,
+      121.704
+     ],
+     [
+      -591.2,
+      111.806
+     ],
+     [
+      -594.773,
+      102.516
+     ],
+     [
+      -598.349,
+      93.217
+     ],
+     [
+      -601.562,
+      83.842
+     ],
+     [
+      -601.562,
+      73.857
+     ],
+     [
+      -601.364,
+      63.937
+     ],
+     [
+      -600.129,
+      54.06
+     ],
+     [
+      -598.899,
+      44.222
+     ],
+     [
+      -601.688,
+      12.331
+     ],
+     [
+      -603.858,
+      2.665
+     ],
+     [
+      -606.038,
+      -7.047
+     ],
+     [
+      -608.217,
+      -16.754
+     ],
+     [
+      -610.392,
+      -26.443
+     ],
+     [
+      -612.558,
+      -36.089
+     ],
+     [
+      -614.023,
+      -45.753
+     ],
+     [
+      -615.059,
+      -55.43
+     ],
+     [
+      -616.091,
+      -65.054
+     ],
+     [
+      -617.117,
+      -74.637
+     ],
+     [
+      -618.145,
+      -84.229
+     ],
+     [
+      -619.176,
+      -93.851
+     ],
+     [
+      -619.824,
+      -103.535
+     ],
+     [
+      -619.092,
+      -113.04
+     ],
+     [
+      -616.262,
+      -122.303
+     ],
+     [
+      -613.473,
+      -131.429
+     ],
+     [
+      -610.703,
+      -140.496
+     ],
+     [
+      -607.96,
+      -149.741
+     ],
+     [
+      -606.871,
+      -159.324
+     ],
+     [
+      -605.773,
+      -168.984
+     ],
+     [
+      -604.665,
+      -178.734
+     ],
+     [
+      -603.547,
+      -188.575
+     ],
+     [
+      -602.637,
+      -198.432
+     ],
+     [
+      -602.637,
+      -208.321
+     ],
+     [
+      -602.637,
+      -218.204
+     ],
+     [
+      -602.637,
+      -228.082
+     ],
+     [
+      -602.637,
+      -237.975
+     ],
+     [
+      -602.637,
+      -247.893
+     ],
+     [
+      -602.637,
+      -257.825
+     ],
+     [
+      -602.637,
+      -267.741
+     ],
+     [
+      -598.458,
+      -275.795
+     ],
+     [
+      -591.488,
+      -282.497
+     ],
+     [
+      -584.661,
+      -289.062
+     ],
+     [
+      -577.929,
+      -295.535
+     ],
+     [
+      -570.478,
+      -301.139
+     ],
+     [
+      -562.118,
+      -306.093
+     ],
+     [
+      -553.667,
+      -311.101
+     ],
+     [
+      -545.157,
+      -316.144
+     ],
+     [
+      -536.649,
+      -321.186
+     ],
+     [
+      -528.159,
+      -326.217
+     ],
+     [
+      -519.656,
+      -331.256
+     ],
+     [
+      -513.793,
+      -338.613
+     ],
+     [
+      -509.279,
+      -347.319
+     ],
+     [
+      -504.76,
+      -356.033
+     ],
+     [
+      -499.07,
+      -363.825
+     ]
+    ],
+    "right": [
+     [
+      -678.488,
+      154.568
+     ],
+     [
+      -661.64,
+      146.732
+     ],
+     [
+      -653.316,
+      142.86
+     ],
+     [
+      -644.713,
+      138.858
+     ],
+     [
+      -635.813,
+      134.719
+     ],
+     [
+      -627.876,
+      129.037
+     ],
+     [
+      -625.195,
+      120.378
+     ],
+     [
+      -627.097,
+      110.882
+     ],
+     [
+      -630.56,
+      101.53
+     ],
+     [
+      -634.028,
+      92.166
+     ],
+     [
+      -635.625,
+      82.562
+     ],
+     [
+      -634.927,
+      72.607
+     ],
+     [
+      -634.23,
+      62.685
+     ],
+     [
+      -633.542,
+      52.875
+     ],
+     [
+      -632.853,
+      43.061
+     ],
+     [
+      -632.157,
+      33.138
+     ],
+     [
+      -632.26,
+      23.254
+     ],
+     [
+      -634.639,
+      13.555
+     ],
+     [
+      -637.019,
+      3.853
+     ],
+     [
+      -639.399,
+      -5.851
+     ],
+     [
+      -641.779,
+      -15.552
+     ],
+     [
+      -644.155,
+      -25.238
+     ],
+     [
+      -646.03,
+      -34.975
+     ],
+     [
+      -647.121,
+      -44.789
+     ],
+     [
+      -648.2,
+      -54.5
+     ],
+     [
+      -649.268,
+      -64.115
+     ],
+     [
+      -650.328,
+      -73.652
+     ],
+     [
+      -651.388,
+      -83.194
+     ],
+     [
+      -652.452,
+      -92.773
+     ],
+     [
+      -653.125,
+      -102.514
+     ],
+     [
+      -653.125,
+      -112.417
+     ],
+     [
+      -650.939,
+      -122.046
+     ],
+     [
+      -648.049,
+      -131.439
+     ],
+     [
+      -645.224,
+      -140.621
+     ],
+     [
+      -642.444,
+      -149.654
+     ],
+     [
+      -640.04,
+      -158.682
+     ],
+     [
+      -639.05,
+      -168.086
+     ],
+     [
+      -638.042,
+      -177.668
+     ],
+     [
+      -637.018,
+      -187.396
+     ],
+     [
+      -635.983,
+      -197.226
+     ],
+     [
+      -635.824,
+      -207.117
+     ],
+     [
+      -635.704,
+      -217.009
+     ],
+     [
+      -635.585,
+      -226.911
+     ],
+     [
+      -635.465,
+      -236.834
+     ],
+     [
+      -635.346,
+      -246.787
+     ],
+     [
+      -635.225,
+      -256.761
+     ],
+     [
+      -635.105,
+      -266.74
+     ],
+     [
+      -634.985,
+      -276.715
+     ],
+     [
+      -634.865,
+      -286.679
+     ],
+     [
+      -627.815,
+      -293.675
+     ],
+     [
+      -620.683,
+      -300.614
+     ],
+     [
+      -613.691,
+      -307.417
+     ],
+     [
+      -606.88,
+      -314.044
+     ],
+     [
+      -600.072,
+      -320.667
+     ],
+     [
+      -592.833,
+      -326.84
+     ],
+     [
+      -584.425,
+      -331.817
+     ],
+     [
+      -575.966,
+      -336.823
+     ],
+     [
+      -567.451,
+      -341.862
+     ],
+     [
+      -558.905,
+      -346.92
+     ],
+     [
+      -550.37,
+      -351.972
+     ],
+     [
+      -542.037,
+      -357.084
+     ],
+     [
+      -536.883,
+      -364.979
+     ],
+     [
+      -532.714,
+      -373.959
+     ],
+     [
+      -528.515,
+      -383.002
+     ],
+     [
+      -523.44,
+      -391.367
+     ],
+     [
+      -515.519,
+      -397.46
+     ]
+    ]
+   },
+   {
+    "id": 793267287,
+    "name": "Diablada",
+    "grade": "intermediate",
+    "color": "#E21C34",
+    "position": [
+     -84.57927661182495,
+     3088.3777389844277,
+     569.8362135405409
+    ],
+    "yaw": -145.70059572755443,
+    "left": [
+     [
+      -56.071,
+      562.727
+     ],
+     [
+      -57.751,
+      552.921
+     ],
+     [
+      -59.426,
+      543.15
+     ],
+     [
+      -61.094,
+      533.411
+     ],
+     [
+      -62.756,
+      523.71
+     ],
+     [
+      -64.405,
+      514.085
+     ],
+     [
+      -66.051,
+      504.481
+     ],
+     [
+      -67.703,
+      494.84
+     ],
+     [
+      -69.368,
+      485.12
+     ],
+     [
+      -71.036,
+      475.382
+     ],
+     [
+      -72.713,
+      465.592
+     ],
+     [
+      -74.391,
+      455.799
+     ],
+     [
+      -76.073,
+      445.984
+     ],
+     [
+      -77.755,
+      436.164
+     ],
+     [
+      -79.433,
+      426.371
+     ],
+     [
+      -81.108,
+      416.593
+     ],
+     [
+      -82.763,
+      406.936
+     ],
+     [
+      -84.416,
+      397.29
+     ],
+     [
+      -86.075,
+      387.603
+     ],
+     [
+      -87.747,
+      377.844
+     ],
+     [
+      -89.426,
+      368.045
+     ],
+     [
+      -91.106,
+      358.237
+     ],
+     [
+      -92.785,
+      348.44
+     ],
+     [
+      -94.461,
+      338.66
+     ],
+     [
+      -96.135,
+      328.888
+     ],
+     [
+      -97.802,
+      319.155
+     ],
+     [
+      -99.459,
+      309.483
+     ],
+     [
+      -101.098,
+      299.92
+     ],
+     [
+      -102.707,
+      290.529
+     ],
+     [
+      -104.293,
+      281.269
+     ],
+     [
+      -105.852,
+      272.169
+     ],
+     [
+      -107.398,
+      263.147
+     ],
+     [
+      -109.0,
+      254.124
+     ],
+     [
+      -110.756,
+      245.015
+     ],
+     [
+      -112.545,
+      235.733
+     ],
+     [
+      -114.369,
+      226.273
+     ],
+     [
+      -116.199,
+      216.781
+     ],
+     [
+      -118.03,
+      207.282
+     ],
+     [
+      -119.85,
+      197.84
+     ],
+     [
+      -121.664,
+      188.432
+     ],
+     [
+      -123.471,
+      179.055
+     ],
+     [
+      -125.25,
+      169.825
+     ],
+     [
+      -125.411,
+      160.569
+     ],
+     [
+      -125.043,
+      151.081
+     ],
+     [
+      -124.672,
+      141.521
+     ],
+     [
+      -124.302,
+      132.002
+     ],
+     [
+      -123.93,
+      122.415
+     ],
+     [
+      -123.555,
+      112.755
+     ],
+     [
+      -123.178,
+      103.049
+     ],
+     [
+      -122.795,
+      93.188
+     ],
+     [
+      -122.409,
+      83.266
+     ],
+     [
+      -122.023,
+      73.317
+     ],
+     [
+      -121.639,
+      63.42
+     ]
+    ],
+    "right": [
+     [
+      -126.052,
+      544.469
+     ],
+     [
+      -117.876,
+      538.969
+     ],
+     [
+      -117.633,
+      530.113
+     ],
+     [
+      -120.422,
+      520.596
+     ],
+     [
+      -122.408,
+      510.916
+     ],
+     [
+      -124.373,
+      501.337
+     ],
+     [
+      -126.331,
+      491.793
+     ],
+     [
+      -128.296,
+      482.213
+     ],
+     [
+      -130.283,
+      472.522
+     ],
+     [
+      -132.288,
+      462.751
+     ],
+     [
+      -134.295,
+      452.965
+     ],
+     [
+      -136.301,
+      443.186
+     ],
+     [
+      -137.671,
+      433.299
+     ],
+     [
+      -138.998,
+      423.406
+     ],
+     [
+      -140.325,
+      413.508
+     ],
+     [
+      -141.649,
+      403.641
+     ],
+     [
+      -142.969,
+      393.804
+     ],
+     [
+      -144.288,
+      383.971
+     ],
+     [
+      -145.608,
+      374.131
+     ],
+     [
+      -146.925,
+      364.31
+     ],
+     [
+      -148.228,
+      354.598
+     ],
+     [
+      -149.174,
+      344.936
+     ],
+     [
+      -150.101,
+      335.441
+     ],
+     [
+      -151.016,
+      326.057
+     ],
+     [
+      -151.929,
+      316.703
+     ],
+     [
+      -152.854,
+      307.217
+     ],
+     [
+      -153.786,
+      297.671
+     ],
+     [
+      -154.691,
+      288.39
+     ],
+     [
+      -155.585,
+      279.231
+     ],
+     [
+      -156.476,
+      270.092
+     ],
+     [
+      -159.841,
+      261.732
+     ],
+     [
+      -164.739,
+      254.112
+     ],
+     [
+      -146.094,
+      219.723
+     ],
+     [
+      -146.625,
+      210.103
+     ],
+     [
+      -148.574,
+      200.602
+     ],
+     [
+      -150.515,
+      191.142
+     ],
+     [
+      -152.447,
+      181.725
+     ],
+     [
+      -154.384,
+      172.281
+     ],
+     [
+      -154.403,
+      162.746
+     ],
+     [
+      -154.063,
+      153.099
+     ],
+     [
+      -153.725,
+      143.54
+     ],
+     [
+      -153.386,
+      133.929
+     ],
+     [
+      -153.043,
+      124.221
+     ],
+     [
+      -152.702,
+      114.548
+     ],
+     [
+      -152.358,
+      104.79
+     ],
+     [
+      -152.008,
+      94.889
+     ],
+     [
+      -151.658,
+      84.973
+     ]
+    ]
+   },
+   {
+    "id": 294739793,
+    "name": "Cancán",
+    "grade": "intermediate",
+    "color": "#E21C34",
+    "position": [
+     223.9218891011477,
+     3190.027037538329,
+     653.3573935700981
+    ],
+    "yaw": -36.886039118299564,
+    "left": [
+     [
+      207.279,
+      626.152
+     ],
+     [
+      199.236,
+      630.914
+     ],
+     [
+      191.327,
+      635.626
+     ],
+     [
+      182.65,
+      639.496
+     ],
+     [
+      174.891,
+      644.669
+     ],
+     [
+      167.515,
+      645.875
+     ],
+     [
+      158.857,
+      644.278
+     ],
+     [
+      150.052,
+      642.654
+     ],
+     [
+      141.165,
+      641.015
+     ],
+     [
+      132.276,
+      639.375
+     ],
+     [
+      123.307,
+      637.72
+     ],
+     [
+      114.258,
+      636.051
+     ],
+     [
+      105.149,
+      634.371
+     ],
+     [
+      96.086,
+      632.699
+     ],
+     [
+      87.159,
+      631.052
+     ],
+     [
+      78.236,
+      629.407
+     ],
+     [
+      69.35,
+      627.767
+     ],
+     [
+      60.782,
+      626.038
+     ],
+     [
+      52.912,
+      621.984
+     ],
+     [
+      44.666,
+      617.736
+     ],
+     [
+      36.287,
+      613.42
+     ],
+     [
+      27.872,
+      609.085
+     ],
+     [
+      19.388,
+      604.715
+     ],
+     [
+      10.898,
+      600.341
+     ],
+     [
+      2.343,
+      595.934
+     ],
+     [
+      -6.28,
+      591.491
+     ],
+     [
+      -14.006,
+      586.129
+     ],
+     [
+      -22.957,
+      582.101
+     ],
+     [
+      -31.963,
+      578.048
+     ],
+     [
+      -39.874,
+      572.86
+     ],
+     [
+      -48.911,
+      568.844
+     ]
+    ],
+    "right": [
+     [
+      215.988,
+      657.941
+     ],
+     [
+      207.427,
+      662.736
+     ],
+     [
+      199.021,
+      667.443
+     ],
+     [
+      190.662,
+      672.124
+     ],
+     [
+      182.176,
+      676.876
+     ],
+     [
+      172.849,
+      678.594
+     ],
+     [
+      163.424,
+      677.679
+     ],
+     [
+      154.405,
+      675.923
+     ],
+     [
+      145.569,
+      674.203
+     ],
+     [
+      136.689,
+      672.474
+     ],
+     [
+      127.736,
+      670.731
+     ],
+     [
+      118.761,
+      668.984
+     ],
+     [
+      109.731,
+      667.226
+     ],
+     [
+      100.598,
+      665.448
+     ],
+     [
+      91.575,
+      663.691
+     ],
+     [
+      82.648,
+      661.953
+     ],
+     [
+      73.749,
+      660.22
+     ],
+     [
+      64.848,
+      658.487
+     ],
+     [
+      55.826,
+      656.731
+     ],
+     [
+      46.77,
+      654.466
+     ],
+     [
+      38.511,
+      650.218
+     ],
+     [
+      30.193,
+      645.941
+     ],
+     [
+      21.82,
+      641.635
+     ],
+     [
+      13.371,
+      637.289
+     ],
+     [
+      5.898,
+      632.093
+     ],
+     [
+      -2.868,
+      628.148
+     ],
+     [
+      -11.693,
+      624.177
+     ],
+     [
+      -19.384,
+      619.051
+     ],
+     [
+      -28.329,
+      615.025
+     ],
+     [
+      -36.187,
+      609.824
+     ],
+     [
+      -45.23,
+      605.755
+     ],
+     [
+      -54.29,
+      601.678
+     ],
+     [
+      -62.242,
+      596.487
+     ],
+     [
+      -71.364,
+      592.496
+     ]
+    ]
+   },
+   {
+    "id": 696789831,
+    "name": "Fox Trot",
+    "grade": "easy",
+    "color": "#1466C6",
+    "position": [
+     253.35922211369765,
+     3165.022273083756,
+     543.8862848120662
+    ],
+    "yaw": -145.2435983299461,
+    "left": [
+     [
+      278.175,
+      507.841
+     ],
+     [
+      276.548,
+      498.804
+     ],
+     [
+      274.915,
+      489.732
+     ],
+     [
+      273.279,
+      480.641
+     ],
+     [
+      271.634,
+      471.504
+     ],
+     [
+      269.963,
+      462.218
+     ],
+     [
+      267.799,
+      452.943
+     ],
+     [
+      263.457,
+      444.606
+     ],
+     [
+      259.127,
+      436.294
+     ],
+     [
+      254.822,
+      428.028
+     ],
+     [
+      250.51,
+      419.749
+     ],
+     [
+      246.144,
+      411.365
+     ],
+     [
+      241.764,
+      402.956
+     ],
+     [
+      237.339,
+      394.46
+     ],
+     [
+      232.87,
+      385.88
+     ],
+     [
+      228.399,
+      377.297
+     ],
+     [
+      223.907,
+      368.672
+     ],
+     [
+      219.379,
+      359.978
+     ],
+     [
+      214.834,
+      351.259
+     ],
+     [
+      208.331,
+      344.121
+     ],
+     [
+      201.885,
+      337.047
+     ],
+     [
+      195.448,
+      329.981
+     ],
+     [
+      189.023,
+      322.93
+     ],
+     [
+      182.588,
+      315.867
+     ],
+     [
+      176.144,
+      308.795
+     ],
+     [
+      170.801,
+      301.229
+     ],
+     [
+      164.049,
+      294.874
+     ],
+     [
+      158.493,
+      287.93
+     ],
+     [
+      152.909,
+      280.995
+     ],
+     [
+      146.074,
+      274.511
+     ],
+     [
+      140.457,
+      266.487
+     ],
+     [
+      133.475,
+      259.93
+     ],
+     [
+      127.791,
+      252.867
+     ],
+     [
+      121.185,
+      245.861
+     ],
+     [
+      115.386,
+      237.926
+     ],
+     [
+      108.123,
+      231.571
+     ],
+     [
+      102.418,
+      224.52
+     ],
+     [
+      96.189,
+      217.059
+     ],
+     [
+      89.982,
+      209.52
+     ],
+     [
+      82.636,
+      203.092
+     ],
+     [
+      75.333,
+      196.703
+     ],
+     [
+      68.066,
+      190.344
+     ],
+     [
+      60.806,
+      183.991
+     ],
+     [
+      53.545,
+      177.638
+     ],
+     [
+      46.283,
+      171.283
+     ],
+     [
+      39.016,
+      164.925
+     ],
+     [
+      31.741,
+      158.559
+     ],
+     [
+      24.482,
+      152.208
+     ],
+     [
+      17.242,
+      145.873
+     ],
+     [
+      10.004,
+      139.539
+     ],
+     [
+      2.787,
+      133.224
+     ],
+     [
+      -4.383,
+      126.951
+     ],
+     [
+      -11.549,
+      120.681
+     ],
+     [
+      -18.746,
+      114.384
+     ],
+     [
+      -25.958,
+      108.073
+     ]
+    ],
+    "right": [
+     [
+      251.713,
+      534.175
+     ],
+     [
+      250.02,
+      524.865
+     ],
+     [
+      248.362,
+      515.745
+     ],
+     [
+      246.715,
+      506.69
+     ],
+     [
+      245.082,
+      497.708
+     ],
+     [
+      243.445,
+      488.702
+     ],
+     [
+      241.803,
+      479.675
+     ],
+     [
+      240.167,
+      470.674
+     ],
+     [
+      237.074,
+      462.439
+     ],
+     [
+      232.904,
+      454.281
+     ],
+     [
+      228.677,
+      446.01
+     ],
+     [
+      224.442,
+      437.725
+     ],
+     [
+      220.175,
+      429.376
+     ],
+     [
+      215.871,
+      420.956
+     ],
+     [
+      210.665,
+      413.404
+     ],
+     [
+      206.7,
+      404.682
+     ],
+     [
+      202.715,
+      395.915
+     ],
+     [
+      197.545,
+      388.193
+     ],
+     [
+      193.52,
+      379.337
+     ],
+     [
+      189.507,
+      370.508
+     ],
+     [
+      183.471,
+      363.24
+     ],
+     [
+      177.145,
+      356.124
+     ],
+     [
+      170.802,
+      348.988
+     ],
+     [
+      164.433,
+      341.823
+     ],
+     [
+      158.062,
+      334.656
+     ],
+     [
+      151.699,
+      327.498
+     ],
+     [
+      145.339,
+      320.342
+     ],
+     [
+      138.972,
+      313.18
+     ],
+     [
+      132.604,
+      306.015
+     ],
+     [
+      126.223,
+      298.837
+     ],
+     [
+      119.828,
+      291.643
+     ],
+     [
+      113.391,
+      284.401
+     ],
+     [
+      106.922,
+      277.123
+     ],
+     [
+      100.43,
+      269.82
+     ],
+     [
+      93.934,
+      262.512
+     ],
+     [
+      87.437,
+      255.202
+     ],
+     [
+      80.96,
+      247.916
+     ],
+     [
+      74.487,
+      240.633
+     ],
+     [
+      68.0,
+      233.336
+     ],
+     [
+      61.565,
+      226.097
+     ],
+     [
+      54.462,
+      220.375
+     ],
+     [
+      47.393,
+      214.634
+     ],
+     [
+      40.324,
+      208.894
+     ],
+     [
+      33.857,
+      201.953
+     ],
+     [
+      26.99,
+      195.844
+     ],
+     [
+      19.936,
+      190.121
+     ],
+     [
+      12.869,
+      184.383
+     ],
+     [
+      5.795,
+      178.635
+     ],
+     [
+      -0.757,
+      171.875
+     ],
+     [
+      -7.53,
+      165.597
+     ],
+     [
+      -14.557,
+      159.904
+     ],
+     [
+      -21.548,
+      154.256
+     ],
+     [
+      -28.52,
+      148.627
+     ],
+     [
+      -34.902,
+      141.797
+     ],
+     [
+      -42.476,
+      136.362
+     ],
+     [
+      -49.587,
+      129.87
+     ],
+     [
+      -56.804,
+      123.28
+     ],
+     [
+      -62.092,
+      115.445
+     ],
+     [
+      -64.292,
+      105.766
+     ]
+    ]
+   },
+   {
+    "id": 294739780,
+    "name": "Retorno Bajo",
+    "grade": "easy",
+    "color": "#1466C6",
+    "position": [
+     239.46199113786233,
+     3189.758928190719,
+     638.3055756008097
+    ],
+    "yaw": 109.23740164546834,
+    "left": [
+     [
+      245.166,
+      633.545
+     ],
+     [
+      252.181,
+      626.53
+     ],
+     [
+      259.188,
+      619.523
+     ],
+     [
+      261.265,
+      610.335
+     ],
+     [
+      261.575,
+      600.389
+     ],
+     [
+      261.88,
+      590.646
+     ],
+     [
+      262.973,
+      581.957
+     ],
+     [
+      267.787,
+      574.469
+     ],
+     [
+      272.877,
+      567.462
+     ],
+     [
+      280.173,
+      562.156
+     ],
+     [
+      285.205,
+      554.298
+     ],
+     [
+      289.401,
+      545.754
+     ],
+     [
+      295.536,
+      538.224
+     ],
+     [
+      301.815,
+      530.518
+     ],
+     [
+      308.12,
+      522.78
+     ],
+     [
+      312.956,
+      514.137
+     ],
+     [
+      316.922,
+      504.985
+     ],
+     [
+      320.867,
+      495.882
+     ],
+     [
+      324.793,
+      486.822
+     ],
+     [
+      328.711,
+      477.779
+     ],
+     [
+      332.631,
+      468.733
+     ],
+     [
+      336.544,
+      459.704
+     ],
+     [
+      338.207,
+      450.222
+     ],
+     [
+      337.886,
+      440.426
+     ],
+     [
+      337.565,
+      430.64
+     ],
+     [
+      337.241,
+      420.75
+     ],
+     [
+      336.914,
+      410.787
+     ],
+     [
+      336.587,
+      400.818
+     ],
+     [
+      336.26,
+      390.835
+     ],
+     [
+      334.257,
+      381.06
+     ],
+     [
+      332.09,
+      371.308
+     ],
+     [
+      329.924,
+      361.564
+     ],
+     [
+      327.763,
+      351.837
+     ],
+     [
+      325.606,
+      342.131
+     ],
+     [
+      321.082,
+      333.308
+     ],
+     [
+      316.443,
+      324.575
+     ],
+     [
+      311.833,
+      315.897
+     ],
+     [
+      307.264,
+      307.298
+     ],
+     [
+      302.294,
+      299.471
+     ],
+     [
+      297.328,
+      291.68
+     ],
+     [
+      293.337,
+      282.901
+     ],
+     [
+      289.342,
+      274.11
+     ],
+     [
+      284.15,
+      266.358
+     ],
+     [
+      280.06,
+      257.496
+     ],
+     [
+      275.952,
+      248.596
+     ],
+     [
+      271.828,
+      239.66
+     ],
+     [
+      266.568,
+      231.798
+     ],
+     [
+      262.467,
+      222.852
+     ],
+     [
+      258.364,
+      213.899
+     ],
+     [
+      252.885,
+      206.184
+     ],
+     [
+      248.437,
+      197.482
+     ],
+     [
+      243.989,
+      188.779
+     ],
+     [
+      239.529,
+      180.053
+     ],
+     [
+      235.103,
+      171.394
+     ],
+     [
+      230.862,
+      162.869
+     ],
+     [
+      228.74,
+      153.676
+     ],
+     [
+      226.614,
+      144.463
+     ],
+     [
+      224.483,
+      135.228
+     ],
+     [
+      222.348,
+      125.974
+     ],
+     [
+      220.211,
+      116.717
+     ],
+     [
+      218.067,
+      107.423
+     ],
+     [
+      215.546,
+      98.23
+     ],
+     [
+      213.047,
+      89.115
+     ],
+     [
+      210.548,
+      80.0
+     ],
+     [
+      208.04,
+      70.855
+     ],
+     [
+      205.51,
+      61.63
+     ],
+     [
+      202.973,
+      52.376
+     ],
+     [
+      200.446,
+      43.161
+     ],
+     [
+      199.805,
+      33.768
+     ],
+     [
+      200.238,
+      24.563
+     ],
+     [
+      233.243,
+      13.645
+     ],
+     [
+      224.464,
+      12.97
+     ],
+     [
+      217.342,
+      6.72
+     ],
+     [
+      210.076,
+      -10.026
+     ],
+     [
+      210.962,
+      -18.446
+     ],
+     [
+      211.555,
+      -1.381
+     ],
+     [
+      210.314,
+      -27.321
+     ],
+     [
+      203.106,
+      -33.956
+     ],
+     [
+      194.329,
+      -36.523
+     ],
+     [
+      185.073,
+      -35.603
+     ],
+     [
+      178.536,
+      -29.127
+     ],
+     [
+      171.269,
+      -25.313
+     ],
+     [
+      163.442,
+      -31.099
+     ],
+     [
+      153.85,
+      -33.876
+     ],
+     [
+      144.194,
+      -36.441
+     ],
+     [
+      134.539,
+      -39.005
+     ],
+     [
+      124.894,
+      -41.567
+     ],
+     [
+      115.268,
+      -44.124
+     ],
+     [
+      105.699,
+      -46.666
+     ]
+    ],
+    "right": [
+     [
+      215.417,
+      621.424
+     ],
+     [
+      224.509,
+      617.679
+     ],
+     [
+      231.531,
+      610.656
+     ],
+     [
+      237.348,
+      603.427
+     ],
+     [
+      236.96,
+      593.725
+     ],
+     [
+      236.573,
+      584.051
+     ],
+     [
+      238.037,
+      574.756
+     ],
+     [
+      242.574,
+      566.33
+     ],
+     [
+      247.84,
+      558.775
+     ],
+     [
+      253.102,
+      551.934
+     ],
+     [
+      283.176,
+      512.573
+     ],
+     [
+      289.045,
+      504.503
+     ],
+     [
+      292.465,
+      495.532
+     ],
+     [
+      296.642,
+      486.551
+     ],
+     [
+      300.812,
+      477.586
+     ],
+     [
+      304.981,
+      468.622
+     ],
+     [
+      309.141,
+      459.678
+     ],
+     [
+      312.568,
+      450.75
+     ],
+     [
+      312.375,
+      441.119
+     ],
+     [
+      312.18,
+      431.352
+     ],
+     [
+      311.983,
+      421.499
+     ],
+     [
+      311.784,
+      411.557
+     ],
+     [
+      311.584,
+      401.586
+     ],
+     [
+      310.136,
+      391.75
+     ],
+     [
+      308.136,
+      381.974
+     ],
+     [
+      306.136,
+      372.199
+     ],
+     [
+      304.139,
+      362.435
+     ],
+     [
+      302.147,
+      352.695
+     ],
+     [
+      297.938,
+      343.826
+     ],
+     [
+      293.368,
+      335.143
+     ],
+     [
+      288.022,
+      327.428
+     ],
+     [
+      284.044,
+      318.731
+     ],
+     [
+      279.428,
+      310.549
+     ],
+     [
+      274.415,
+      302.727
+     ],
+     [
+      270.386,
+      293.938
+     ],
+     [
+      266.345,
+      285.12
+     ],
+     [
+      261.226,
+      277.244
+     ],
+     [
+      257.053,
+      268.459
+     ],
+     [
+      252.967,
+      259.546
+     ],
+     [
+      248.469,
+      250.992
+     ],
+     [
+      243.604,
+      242.783
+     ],
+     [
+      239.495,
+      233.88
+     ],
+     [
+      235.388,
+      224.982
+     ],
+     [
+      229.968,
+      217.252
+     ],
+     [
+      225.521,
+      208.551
+     ],
+     [
+      221.072,
+      199.847
+     ],
+     [
+      216.636,
+      191.168
+     ],
+     [
+      212.195,
+      182.479
+     ],
+     [
+      207.773,
+      173.827
+     ],
+     [
+      205.384,
+      164.483
+     ],
+     [
+      203.257,
+      155.2
+     ],
+     [
+      201.14,
+      145.962
+     ],
+     [
+      199.019,
+      136.71
+     ],
+     [
+      196.899,
+      127.455
+     ],
+     [
+      194.652,
+      118.233
+     ],
+     [
+      192.152,
+      109.023
+     ],
+     [
+      189.66,
+      99.844
+     ],
+     [
+      187.177,
+      90.695
+     ],
+     [
+      184.687,
+      81.521
+     ],
+     [
+      182.183,
+      72.296
+     ],
+     [
+      179.666,
+      63.022
+     ],
+     [
+      177.156,
+      53.776
+     ],
+     [
+      175.098,
+      44.451
+     ],
+     [
+      175.098,
+      34.842
+     ],
+     [
+      175.098,
+      25.201
+     ],
+     [
+      174.933,
+      15.539
+     ],
+     [
+      170.976,
+      7.09
+     ],
+     [
+      163.086,
+      1.079
+     ],
+     [
+      155.211,
+      -4.921
+     ],
+     [
+      146.71,
+      -9.59
+     ],
+     [
+      137.079,
+      -12.199
+     ],
+     [
+      127.451,
+      -14.807
+     ],
+     [
+      117.838,
+      -17.41
+     ],
+     [
+      108.251,
+      -20.007
+     ],
+     [
+      98.828,
+      -22.559
+     ]
+    ]
+   }
+  ],
+  "pole_count": 1475,
+  "pole_batches": 69
+ }
+}

@@ -2,8 +2,14 @@
 
 Cambios del mapa y del proyecto. Las versiones del mapa siguen el campo
 `mod_version` alcanzado por la salida en `output/` (`tools/config.json` =
-1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3; `tools/prado14.json` = 1.4; `tools/prado15.json` = 1.5; `tools/prado16.json` = 1.6; `tools/prado17.json` = 1.7). La versión de formato
+1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3; `tools/prado14.json` = 1.4; `tools/prado15.json` = 1.5; `tools/prado16.json` = 1.6; `tools/prado17.json` = 1.7; `tools/prado18.json` = 1.8). La versión de formato
 (`version: 0.5` de Jibbers Map Tools) es independiente.
+
+## 1.8 — 2026-12-17
+
+- Se redimensionaron seis edificios y se retiraron el anexo y la cabaña independientes de Bajo Cero y el anexo de la plaza. El refugio tiene techo oscuro y colisión en la terraza. El hotel tiene una torre más alta con pisos horizontales, ala larga y balcón elevado. Se quitó la pantalla del mapa de la Plaza de la Góndola, incluido su material emisivo.
+- 15 carteles de doble cara para los 15 tramos de las 12 pistas locales, según `resources/3MAPA_compressed.pdf`. 1.475 balizas de bambú sobre ambos bordes, con una separación mediana de 9,98 m y aperturas para cruces, remontes y parque. [Vistas de revisión](output/prado-1.8/edificios.png) y [plano de señalización](output/prado-1.8/pistas.png).
+- Escena y recursos propios de 1.8. Mapa y reexportación Unity validados: 90 objetos propios, 181 partes, 11 colisiones, 74 mallas y 34 texturas. Se conservaron los píxeles de las 34 texturas al reexportar. El relieve, las máscaras, los objetos de catálogo y las siete salidas coinciden con 1.7.
 
 ## 1.7 — 2026-12-17
 

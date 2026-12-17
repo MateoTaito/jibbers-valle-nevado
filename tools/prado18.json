@@ -1,0 +1,58 @@
+{
+  "base_config": "prado17.json",
+  "map": {
+    "id": "valle-nevado-prado-18",
+    "name": "Valle Nevado - Prado 1.8",
+    "output_subdir": "prado-1.8",
+    "mod_version": "1.8"
+  },
+  "sector": {
+    "building_style": {
+      "generator": 2,
+      "texture_prefix": "ValleNevado/Generated/valle-nevado-prado-18_",
+      "mesh_box": "ValleNevado/Generated/valle-nevado-prado-18_BuildingWall",
+      "mesh_roof": "ValleNevado/Generated/valle-nevado-prado-18_GableRoof",
+      "mesh_gable": "ValleNevado/Generated/valle-nevado-prado-18_GableWall",
+      "mesh_wedge": "ValleNevado/Generated/valle-nevado-prado-18_SlopedTower",
+      "inherit_materials_except": ["screen_led", "facade_bajo_hut", "facade_plaza_annex", "facade_plaza_white"],
+      "level_windows": true,
+      "foundation_m": 0.40
+    },
+    "building_zones": [
+      {
+        "name": "Bajo Cero",
+        "buildings": [
+          {"name": "Refugio Bajo Cero", "type": "bajocero_lodge", "center_xz": [-205, 627], "yaw": -8, "front_z": -1, "size_m": [27, 12.5], "wall_m": 5.7, "roof_m": 2.55, "roof_snow": false, "terrace_contact": true}
+        ]
+      },
+      {
+        "name": "Hotel Vaivén",
+        "buildings": [
+          {"name": "Chalet del hotel", "type": "hotel_chalet", "center_xz": [81, -70], "yaw": 0, "front_z": 1, "size_m": [18, 13], "wall_m": 12.5, "roof_m": 4.3, "balcony_m": 8.6},
+          {"name": "Torre del hotel", "type": "hotel_tower", "center_xz": [109, -72], "yaw": 180, "front_z": 1, "size_m": [33, 16], "wall_m": 22.5, "roof_m": 8, "podium_m": 6},
+          {"name": "Ala larga del hotel", "type": "hotel_wing", "center_xz": [145, -68], "yaw": 0, "front_z": 1, "size_m": [34, 13], "wall_m": 14.5, "roof_m": 2.9}
+        ]
+      },
+      {
+        "name": "Plaza de la Góndola",
+        "buildings": [
+          {"name": "Pabellón de la plaza", "type": "plaza_main", "center_xz": [-223, -426], "yaw": 0, "front_z": 1, "size_m": [36, 12], "wall_m": 10.2, "roof_m": 2.85, "shop_floor_m": 5.3},
+          {"name": "Nave de servicio", "type": "plaza_gallery", "center_xz": [-249, -399], "yaw": 0, "front_z": 1, "size_m": [14, 21], "wall_m": 7.0, "roof_m": 2.8, "portal_raise_m": 1.45}
+        ]
+      }
+    ],
+    "piste_markings": {
+      "reference": "resources/3MAPA_compressed.pdf",
+      "spacing_m": 10,
+      "pole_height_m": 1.60,
+      "pole_diameter_m": 0.055,
+      "entry_offset_m": {"294739787": 35, "294739788": 18, "294739779": 27, "696789835": 25},
+      "shared_park_edges": {"294739796": "right", "696789835": "left"},
+      "grades": {
+        "novice": {"color": "#009851", "symbol": "circle", "runs": ["Cuando", "Cuncuna"]},
+        "easy": {"color": "#1466C6", "symbol": "square", "runs": ["Polka", "Tap I", "Tap II", "Fox Trot", "Retorno Bajo"]},
+        "intermediate": {"color": "#E21C34", "symbol": "triangle", "runs": ["Sol I", "Sol II", "Sol", "Diablada", "Cancán"]}
+      }
+    }
+  }
+}
