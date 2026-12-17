@@ -18,6 +18,7 @@ namespace ValleNevado.EditorTools
         const string Prado12Id = "valle-nevado-prado-12";
         const string Prado13Id = "valle-nevado-prado-13";
         const string Prado14Id = "valle-nevado-prado-14";
+        const string Prado15Id = "valle-nevado-prado-15";
         const string GeneratedDir = "Assets/ValleNevado/Generated";
 
         [MenuItem("Jibbers/Valle Nevado/Importar base (valle-nevado-prado)")]
@@ -49,12 +50,20 @@ namespace ValleNevado.EditorTools
                 ImportBase(Prado14Id);
         }
 
+        [MenuItem("Jibbers/Valle Nevado/Importar Prado 1.5")]
+        public static void ImportPrado15Menu()
+        {
+            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                ImportBase(Prado15Id);
+        }
+
         // Entry point for batchmode:
         // Unity -batchmode -projectPath ... -executeMethod ValleNevado.EditorTools.ValleNevadoTools.ImportBaseBatch -quit
         public static void ImportBaseBatch() => ImportAndCheck(DefaultMapId);
         public static void ImportPrado12Batch() => ImportAndCheck(Prado12Id);
         public static void ImportPrado13Batch() => ImportAndCheck(Prado13Id);
         public static void ImportPrado14Batch() => ImportAndCheck(Prado14Id);
+        public static void ImportPrado15Batch() => ImportAndCheck(Prado15Id);
 
         static void ImportAndCheck(string mapId)
         {
@@ -76,7 +85,8 @@ namespace ValleNevado.EditorTools
 
         static void CheckGeometry(MapExporter exporter, string mapId)
         {
-            bool park = mapId == Prado14Id;
+            bool prado15 = mapId == Prado15Id;
+            bool park = mapId == Prado14Id || prado15;
             bool stationExits = mapId == Prado13Id || park;
             bool revised = mapId == Prado12Id || stationExits;
             var chunk = exporter.chunks[0];
@@ -130,6 +140,8 @@ namespace ValleNevado.EditorTools
                     !System.Array.Exists(spawns, spawn => spawn.name == "Snowpark"))
                     throw new InvalidDataException("Snowpark incompleto.");
             }
+            if (prado15)
+                CheckBuildings(exporter, terrain, data, origin, mask, powderMax);
             foreach (var lift in lifts)
             {
                 lift.Rebuild();
@@ -202,6 +214,90 @@ namespace ValleNevado.EditorTools
             }
         }
 
+        static void CheckBuildings(MapExporter exporter, Terrain terrain, TerrainData data,
+            Vector3 origin, Texture2D mask, float powderMax)
+        {
+            var custom = exporter.GetComponentsInChildren<CustomMapObject>();
+            if (custom.Length != 9)
+                throw new InvalidDataException("Se esperaban nueve edificios CustomMapObject.");
+            int parts = 0, colliders = 0;
+            var meshes = new HashSet<Mesh>();
+            var materials = new HashSet<Material>();
+            var boxMeshCheck = false;
+            var gableMeshCheck = false;
+            foreach (var obj in custom)
+            {
+                if (obj.surfaceType != SurfaceType.Generic || obj.timedVisibility)
+                    throw new InvalidDataException("Edificio con superficie o visibilidad inesperada.");
+                var filters = obj.GetComponentsInChildren<MeshFilter>();
+                parts += filters.Length;
+                if (filters.Length != 2)
+                    throw new InvalidDataException("Cada edificio debe tener pared y techo.");
+                foreach (var mf in filters)
+                {
+                    var mesh = mf.sharedMesh;
+                    if (mesh == null || !mesh.isReadable || mesh.vertexCount == 0 ||
+                        mesh.triangles.Length == 0 || mesh.normals.Length != mesh.vertexCount)
+                        throw new InvalidDataException("Malla de edificio inválida o no legible.");
+                    meshes.Add(mesh);
+                    if (mesh.name.Contains("OxideBox")) boxMeshCheck = true;
+                    if (mesh.name.Contains("OxideGable")) gableMeshCheck = true;
+                    var mr = mf.GetComponent<MeshRenderer>();
+                    if (mr == null || mr.sharedMaterials.Length != 1 || mr.sharedMaterials[0] == null)
+                        throw new InvalidDataException("Renderer de edificio sin material único.");
+                    var mat = mr.sharedMaterials[0];
+                    if (mat.shader.name != "Custom/CustomObjectLit")
+                        throw new InvalidDataException("Material de edificio con shader incorrecto: " + mat.shader.name);
+                    materials.Add(mat);
+                    if (!mat.HasProperty("_BaseColor") || !mat.HasProperty("_Metallic") ||
+                        !mat.HasProperty("_Smoothness"))
+                        throw new InvalidDataException("Material sin propiedades de óxido.");
+                    var c = mat.GetColor("_BaseColor");
+                    if (c.r <= c.g || c.g <= c.b || Mathf.Abs(c.r - 0.43f) > 0.005f ||
+                        Mathf.Abs(c.g - 0.21f) > 0.005f || Mathf.Abs(c.b - 0.11f) > 0.005f || c.a < 0.99f)
+                        throw new InvalidDataException("Color de óxido alterado: " + c);
+                    if (Mathf.Abs(mat.GetFloat("_Metallic") - 0.68f) > 0.005f ||
+                        Mathf.Abs(mat.GetFloat("_Smoothness") - 0.30f) > 0.005f)
+                        throw new InvalidDataException("Metal o brillo de óxido alterados.");
+                }
+                var boxes = obj.GetComponentsInChildren<BoxCollider>();
+                colliders += boxes.Length;
+                if (boxes.Length != 1)
+                    throw new InvalidDataException("Cada edificio necesita un BoxCollider.");
+                var bc = boxes[0];
+                var ct = bc.transform;
+                Vector3 centre = ct.TransformPoint(bc.center);
+                float baseY = centre.y - bc.size.y * 0.5f;
+                float topY = centre.y + bc.size.y * 0.5f;
+                float minSnow = float.PositiveInfinity, maxSnow = float.NegativeInfinity;
+                for (int i = -2; i <= 2; i++)
+                    for (int j = -2; j <= 2; j++)
+                    {
+                        Vector3 p = ct.TransformPoint(bc.center + new Vector3(
+                            i * bc.size.x * 0.25f, 0f, j * bc.size.z * 0.25f));
+                        float u = (p.x - origin.x) / data.size.x;
+                        float v = (p.z - origin.z) / data.size.z;
+                        if (u < 0f || u > 1f || v < 0f || v > 1f)
+                            throw new InvalidDataException("Edificio fuera del terreno.");
+                        float snow = origin.y + data.GetInterpolatedHeight(u, v) +
+                            mask.GetPixelBilinear(u, 1f - v).a * powderMax;
+                        minSnow = Mathf.Min(minSnow, snow);
+                        maxSnow = Mathf.Max(maxSnow, snow);
+                    }
+                if (baseY > minSnow - 0.05f)
+                    throw new InvalidDataException("Edificio flotando sobre la nieve.");
+                if (topY < maxSnow + 0.65f)
+                    throw new InvalidDataException("Edificio demasiado enterrado en la ladera.");
+                Debug.Log($"[ValleNevado] Edificio {obj.name}: {bc.size.x:F0}×{bc.size.z:F0} m, " +
+                    $"base {baseY - minSnow:F2} m bajo la nieve mínima, muro libre {topY - maxSnow:F2} m.");
+            }
+            if (parts != 18 || colliders != 9 || meshes.Count != 2 || materials.Count != 1 ||
+                !boxMeshCheck || !gableMeshCheck)
+                throw new InvalidDataException("Recuento de piezas, mallas, colliders o materiales de edificios incorrecto.");
+            Debug.Log($"[ValleNevado] 9 edificios de óxido: {parts} partes, {meshes.Count} mallas, " +
+                      $"{colliders} colliders, {materials.Count} material.");
+        }
+
         public static void ImportBase(string mapId)
         {
             string sourceFile = Path.Combine(Utility.DataPath, "Maps", mapId + ".jbrmap");
@@ -235,10 +331,13 @@ namespace ValleNevado.EditorTools
             if (pMap != null) pMap.stringValue = mapId;
             var pMat = so.FindProperty("material");
             if (pMat != null) pMat.objectReferenceValue = terrainMat;
+            // Leave the custom-object templates null: MapImporter then builds
+            // materials with the dedicated Custom/CustomObjectLit shader instead
+            // of inheriting the snow-terrain shader.
             var pCustom = so.FindProperty("customObjectMaterial");
-            if (pCustom != null) pCustom.objectReferenceValue = terrainMat;
+            if (pCustom != null) pCustom.objectReferenceValue = null;
             var pCustomUnlit = so.FindProperty("customObjectUnlitMaterial");
-            if (pCustomUnlit != null) pCustomUnlit.objectReferenceValue = terrainMat;
+            if (pCustomUnlit != null) pCustomUnlit.objectReferenceValue = null;
             so.ApplyModifiedPropertiesWithoutUndo();
 
             Undo.RegisterCreatedObjectUndo(root, "Import Valle Nevado Base");
@@ -354,7 +453,46 @@ namespace ValleNevado.EditorTools
                 }
                 EditorUtility.SetDirty(terrain);
             }
+            PersistCustomObjectAssets(root, mapId);
             AssetDatabase.SaveAssets();
+        }
+
+        static void PersistCustomObjectAssets(GameObject root, string mapId)
+        {
+            var meshes = new HashSet<Mesh>();
+            var materials = new HashSet<Material>();
+            foreach (var obj in root.GetComponentsInChildren<CustomMapObject>(true))
+            {
+                foreach (var mf in obj.GetComponentsInChildren<MeshFilter>(true))
+                {
+                    var mesh = mf.sharedMesh;
+                    if (mesh == null || AssetDatabase.Contains(mesh) || !meshes.Add(mesh)) continue;
+                    string assetPath;
+                    if (mesh.name.StartsWith("ValleNevado/Generated/") && !mesh.name.Contains(".."))
+                        assetPath = "Assets/" + mesh.name + ".asset";
+                    else
+                        assetPath = GeneratedDir + "/" + mapId + "_" + Sanitize(mesh.name) + ".asset";
+                    assetPath = AssetDatabase.GenerateUniqueAssetPath(assetPath);
+                    AssetDatabase.CreateAsset(mesh, assetPath);
+                    EditorUtility.SetDirty(mesh);
+                }
+                foreach (var mr in obj.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    var mats = mr.sharedMaterials;
+                    for (int i = 0; i < mats.Length; i++)
+                    {
+                        var mat = mats[i];
+                        if (mat == null || AssetDatabase.Contains(mat) || !materials.Add(mat)) continue;
+                        mat.name = mapId + "_OxideMetal";
+                        string matPath = AssetDatabase.GenerateUniqueAssetPath(
+                            GeneratedDir + "/" + mapId + "_OxideMetal.mat");
+                        AssetDatabase.CreateAsset(mat, matPath);
+                        EditorUtility.SetDirty(mat);
+                    }
+                    mr.sharedMaterials = mats;
+                    EditorUtility.SetDirty(mr);
+                }
+            }
         }
 
         static Texture2D PersistTexture(Texture2D tex, string baseName)

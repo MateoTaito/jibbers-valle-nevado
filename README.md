@@ -9,10 +9,11 @@ Este proyecto genera una **base jugable y editable** del sector **Prado / Vaivé
 
 ## Estado actual
 
+- **Prado 1.5:** [mapa](output/prado-1.5/valle-nevado-prado-15.jbrmap) · [vista general](output/prado-1.5/preview.png) · [vistas de los edificios](output/prado-1.5/edificios.png) · [datos de generación](output/prado-1.5/base_info.json).
 - **Prado 1.4:** [mapa](output/prado-1.4/valle-nevado-prado-14.jbrmap) · [vista general](output/prado-1.4/preview.png) · [Prado top antes y después](output/prado-1.4/prado-top.png) · [plano del snowpark](output/prado-1.4/snowpark.png) · [datos de generación](output/prado-1.4/base_info.json).
 - **Prado 1.3:** [mapa](output/prado-1.3/valle-nevado-prado-13.jbrmap) · [vista general](output/prado-1.3/preview.png) · [cortes transversales](output/prado-1.3/cortes.png) · [datos de generación](output/prado-1.3/base_info.json).
 - **Prado 1.2:** [mapa](output/prado-1.2/valle-nevado-prado-12.jbrmap) · [vista general](output/prado-1.2/preview.png) · [comparación con 1.1](output/prado-1.2/comparacion.png) · [datos de generación](output/prado-1.2/base_info.json).
-- **Base 1.1:** `output/valle-nevado-prado.jbrmap`. Las cuatro versiones usan formato 0.5 y se pueden instalar juntas en `~/.config/Jibbers/Maps/`.
+- **Base 1.1:** `output/valle-nevado-prado.jbrmap`. Las cinco versiones usan formato 0.5 y se pueden instalar juntas en `~/.config/Jibbers/Maps/`.
 - **Proyecto Unity listo:** `UnityProject/` (URP + `fun.jibbers.map-tools` + script de importación).
 - **Editor Unity instalado:** `~/Unity/Hub/Editor/6000.3.12f1/Editor/Unity` (`6000.3.12f1`, la misma versión que reporta Jibbers).
 - **Unity Hub (Flatpak):** `com.unity.UnityHub`.
@@ -21,6 +22,26 @@ Este proyecto genera una **base jugable y editable** del sector **Prado / Vaivé
 - **Repositorio:** público en GitHub — <https://github.com/MateoTaito/jibbers-valle-nevado> (primera publicación: 2026-12-17). Se versiona el código, el proyecto Unity, la salida 1.1 y los datos procesados; las entradas locales grandes o descargables quedan fuera de git (qué incluye y cómo reobtenerlas: sección «Repositorio» más abajo). Historial de versiones en [`CHANGELOG.md`](CHANGELOG.md).
 
 La escena importada está en `UnityProject/Assets/Scenes/valle-nevado-prado_base.unity`. Los respaldos de la versión inicial y de la corrección a la 1.1, con herramientas, salidas y assets de Unity, están en `backups/antes-correccion-prado-1.0.tar.gz` y `backups/antes-correccion-prado-1.1.tar.gz` (locales, no versionados en git).
+
+### Probar Prado 1.5
+
+Abre **Valle Nevado - Prado 1.5** en Jibbers o `UnityProject/Assets/Scenes/valle-nevado-prado-15_base.unity` en Unity. Añade nueve edificios simples de óxido en las tres zonas:
+
+- **Bajo Cero:** refugio, anexo y cabaña al norte de la plataforma superior de la góndola.
+- **Hotel Vaivén:** tres alas escalonadas en la ladera sureste del extremo superior de Vaivén.
+- **Plaza de la Góndola:** pabellón sur, ala oeste y anexo este alrededor de la plataforma base.
+
+Son volúmenes rectangulares con techo a dos aguas (sin ventanas ni detalles), todos con el mismo material `Custom/CustomObjectLit` café metálico oxidado: color RGBA `(0.43, 0.21, 0.11, 1)`, metallic `0.68` y smoothness `0.30`, sin texturas. Usan dos mallas compartidas (`OxideBox` y `OxideGable`), 18 partes visuales y nueve `BoxCollider` genéricos. `tools/buildings.py` apoya cada edificio de 0,38 a 0,41 m bajo la nieve mínima de su huella y conserva entre 1,0 y 3,9 m de muro libre sobre la nieve más alta; ninguna huella invade pistas, remontes, salidas ni el snowpark.
+
+`tools/prado15.json` hereda de `tools/prado14.json`. Para generar, comprobar e instalar esta versión:
+
+```bash
+.venv/bin/python tools/build_base.py --config tools/prado15.json
+.venv/bin/python tools/validate_jbrmap.py output/prado-1.5/valle-nevado-prado-15.jbrmap
+install -Dm644 output/prado-1.5/valle-nevado-prado-15.jbrmap ~/.config/Jibbers/Maps/valle-nevado-prado-15.jbrmap
+```
+
+La importación, guardado, reapertura y reexportación con Unity 6000.3.12f1 y Map Tools 0.5.0 conservan los nueve edificios. El validador comprueba mallas, normales, material, colisiones, apoyo en la nieve y separación de los andariveles. Falta probar el aspecto y la colisión dentro de Jibbers. Para reimportar: **Jibbers → Valle Nevado → Importar Prado 1.5** o `ImportPrado15Batch`.
 
 ### Probar Prado 1.4
 
@@ -231,7 +252,7 @@ Repositorio público: <https://github.com/MateoTaito/jibbers-valle-nevado>. Prim
 
 | Versionado en git | Local, no versionado (`.gitignore`) |
 |---|---|
-| `tools/` — `build_base.py`, `sector.py`, `validate_jbrmap.py`, `extract_osm.py`, `fetch_tessadem.py`, `height_reference.py`, `config.json`, `prado12.json` | `.venv/` — recrear con `requirements.txt` |
+| `tools/` — `build_base.py`, `sector.py`, `validate_jbrmap.py`, `extract_osm.py`, `fetch_tessadem.py`, `height_reference.py`, `snowpark.py`, `buildings.py`, `config.json`, `prado12.json`, `prado13.json`, `prado14.json`, `prado15.json` | `.venv/` — recrear con `requirements.txt` |
 | `UnityProject/Assets/`, `UnityProject/Packages/` (`fun.jibbers.map-tools` 0.5.0 vendorizado en 9b8d9f0, con su propia licencia), `UnityProject/ProjectSettings/` | `UnityProject/Library/`, `Temp/`, `Logs/`, `UserSettings/`, `*.csproj`/`*.sln` (los regenera Unity) |
 | `output/valle-nevado-prado.jbrmap` (1.1), `output/preview.png`, `output/base_info.json` | `backups/*.tar.gz` |
 | `data/processed/osm_valle_nevado.json`, `resources/*.png` (imágenes de referencia/corrección) | `data/raw/` — DEM, PBF y DTM descargables (ver abajo) |

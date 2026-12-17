@@ -2,8 +2,15 @@
 
 Cambios del mapa y del proyecto. Las versiones del mapa siguen el campo
 `mod_version` alcanzado por la salida en `output/` (`tools/config.json` =
-1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3; `tools/prado14.json` = 1.4). La versión de formato
+1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3; `tools/prado14.json` = 1.4; `tools/prado15.json` = 1.5). La versión de formato
 (`version: 0.5` de Jibbers Map Tools) es independiente.
+
+## 1.5 — 2026-12-17
+
+- Nueve edificios simples de metal café oxidado en tres zonas: Bajo Cero (3), Hotel Vaivén (3) y Plaza de la Góndola (3). Mismo material `Custom/CustomObjectLit` (RGBA 0.43, 0.21, 0.11, 1; metallic 0.68; smoothness 0.30), sin texturas.
+- Dos mallas compartidas, 18 partes y nueve `BoxCollider` genéricos. Bases enterradas de 0,38 a 0,41 m bajo la nieve mínima y muros libres de 1,0 a 3,9 m.
+- Mapa y escena independientes con ID `valle-nevado-prado-15`; importación, guardado, reapertura, reexportación y auditoría de Unity superados. Las cuatro versiones anteriores regeneran con los mismos SHA-256.
+- Vistas de los edificios en `output/prado-1.5/edificios.png` y vista general en `output/prado-1.5/preview.png`.
 
 ## 1.4 — 2026-12-17
 

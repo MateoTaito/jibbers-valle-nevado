@@ -1,0 +1,46 @@
+{
+  "base_config": "prado14.json",
+  "map": {
+    "id": "valle-nevado-prado-15",
+    "name": "Valle Nevado - Prado 1.5",
+    "output_subdir": "prado-1.5",
+    "mod_version": "1.5"
+  },
+  "sector": {
+    "building_style": {
+      "mesh_box": "ValleNevado/Generated/valle-nevado-prado-15_OxideBox",
+      "mesh_roof": "ValleNevado/Generated/valle-nevado-prado-15_OxideGable",
+      "base_color": [0.43, 0.21, 0.11, 1.0],
+      "metallic": 0.68,
+      "smoothness": 0.30,
+      "roof_overhang_m": 0.6,
+      "foundation_m": 0.40
+    },
+    "building_zones": [
+      {
+        "name": "Bajo Cero",
+        "buildings": [
+          {"name": "Refugio Bajo Cero", "center_xz": [-204, 622.5], "yaw": -8, "size_m": [30, 13], "wall_m": 6.3, "roof_m": 2.8, "ridge": "x"},
+          {"name": "Anexo Bajo Cero", "center_xz": [-235, 619], "yaw": -8, "size_m": [14, 11], "wall_m": 4.2, "roof_m": 2.2, "ridge": "x"},
+          {"name": "Cabaña Bajo Cero", "center_xz": [-174, 629], "yaw": 6, "size_m": [11, 9], "wall_m": 3.6, "roof_m": 1.8, "ridge": "x"}
+        ]
+      },
+      {
+        "name": "Hotel Vaivén",
+        "buildings": [
+          {"name": "Hotel ala oeste", "center_xz": [94, -68], "yaw": 0, "size_m": [16, 12], "wall_m": 9.4, "roof_m": 2.8, "ridge": "x"},
+          {"name": "Hotel cuerpo central", "center_xz": [120, -71], "yaw": 0, "size_m": [26, 14], "wall_m": 10.2, "roof_m": 3.6, "ridge": "x"},
+          {"name": "Hotel ala este", "center_xz": [146, -71], "yaw": -3, "size_m": [17, 12], "wall_m": 8.0, "roof_m": 2.7, "ridge": "x"}
+        ]
+      },
+      {
+        "name": "Plaza de la Góndola",
+        "buildings": [
+          {"name": "Pabellón de la plaza", "center_xz": [-223, -440], "yaw": 0, "size_m": [32, 14], "wall_m": 7.0, "roof_m": 3.0, "ridge": "x"},
+          {"name": "Ala oeste de la plaza", "center_xz": [-254, -399], "yaw": 0, "size_m": [15, 30], "wall_m": 6.2, "roof_m": 2.4, "ridge": "z"},
+          {"name": "Anexo de la plaza", "center_xz": [-192, -426], "yaw": 0, "size_m": [15, 10], "wall_m": 4.3, "roof_m": 2.2, "ridge": "x"}
+        ]
+      }
+    ]
+  }
+}

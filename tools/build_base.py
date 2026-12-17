@@ -21,6 +21,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinat
 from sector import Terrain, make_lift, select_routes, shape_snow, spawn_on_piste, vector
 from height_reference import apply_reference
 from snowpark import direction, make_park, rail_frame, sculpt_park
+from buildings import add_buildings_to_preview, make_buildings
 
 ROOT = Path(__file__).resolve().parents[1]
 DEM_PATH = ROOT / "data" / "raw" / "Copernicus_DSM_COG_10_S34_00_W071_00_DEM.tif"
@@ -149,15 +150,19 @@ def snow_masks(terrain, powder, mask_w, flow_w):
     return snow, flow
 
 
-def make_map(cfg, terrain, base_y, size_y, raw, snow, flow, objects, spawns):
+def make_map(cfg, terrain, base_y, size_y, raw, snow, flow, objects, spawns,
+             custom_objects=None, mesh_library=None):
     first = spawns[0]
     sx, sz = cfg["sector"]["size_m"]
+    custom_objects = custom_objects or []
+    mesh_library = mesh_library or {}
     chunk = {
         **vector("position", terrain.xmin, base_y, terrain.zmin), **vector("size", sx, size_y, sz),
         "heightmap-resolution": terrain.h.shape[0], "terrain-data": gz_b64(raw),
         "snow-mask": texture_data(snow), "snow-mask-4channel": True, "snow-mask-2": texture_data(flow),
         "objects-count": len(objects), "objects": {f"value-{i}": obj for i, obj in enumerate(objects)},
-        "custom-objects-count": 0, "custom-objects": {},
+        "custom-objects-count": len(custom_objects),
+        "custom-objects": {f"value-{i}": obj for i, obj in enumerate(custom_objects)},
         "tree-prototypes-count": 0, "tree-prototypes": {},
         "repeats": 1, **vector("repeat-offset", 0, 0, 0),
     }
@@ -170,11 +175,12 @@ def make_map(cfg, terrain, base_y, size_y, raw, snow, flow, objects, spawns):
         "allow-background-mountains": True, "override-time": False, "day-time": 0.0, "sun-angle": 0.0,
         "chunks-count": 1, "chunks": {"value-0": chunk},
         "spawnpoints-count": len(spawns), "spawnpoints": {f"value-{i}": s for i, s in enumerate(spawns)},
-        "mesh-library": {}, "texture-library": {},
+        "mesh-library": mesh_library, "texture-library": {},
     }
 
 
-def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_exits=False, park=None):
+def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_exits=False, park=None,
+            buildings=None):
     """North-up relief, including actual spawn positions and headings."""
     h = resize(terrain.h, size)
     sx = (size-1) / (terrain.dx * (terrain.h.shape[1]-1))
@@ -218,6 +224,7 @@ def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_e
         for p in lift.stations:
             x, y = px(p.x, p.y)
             draw.rectangle((x-4, y-4, x+4, y+4), ink, "white")
+    add_buildings_to_preview(draw, px, buildings)
     # Label long runs away from the crowded lift exits.
     labels = {
         "Sol I": 0.23, "Sol II": 0.23, "Sol": 0.53, "Tap I": 0.52, "Tap II": 0.51,
@@ -328,13 +335,16 @@ def main():
             crossfalls.append(angles)
             record["crossfall_p90_deg"] = round(float(np.percentile(angles, 90)), 2)
     snow, flow = snow_masks(terrain, powder, sector["mask_resolution"], sector["flow_resolution"])
+    custom_objects, mesh_library, building_records, building_style = make_buildings(
+        terrain, powder, sector, pistes, lifts, starts)
     objects, lift_records = zip(*(make_lift(terrain, sector, lift) for lift in lifts))
     spawns = [spawn_on_piste(terrain, sector, l.name, *starts[l.name]) for l in lifts]
     if "snowpark" in sector:
         rails, park_spawn = make_park(terrain, sector)
         objects = [*objects, *rails]
         spawns.append(park_spawn)
-    data = make_map(cfg, terrain, base_y, size_y, r16.tobytes(), snow, flow, objects, spawns)
+    data = make_map(cfg, terrain, base_y, size_y, r16.tobytes(), snow, flow, objects, spawns,
+                    custom_objects=custom_objects, mesh_library=mesh_library)
     xmin, zmin, xmax, zmax = terrain.bounds.bounds
     info = {
         "sector": sector["name"], "map_id": data["id"], "mod_version": data["mod-version"],
@@ -370,6 +380,9 @@ def main():
         info["terrain"]["height_reference"] = registration
     if "snowpark" in sector:
         info["snowpark"] = sector["snowpark"]
+    if building_records:
+        info["buildings"] = building_records
+        info["building_style"] = building_style
     if crossfalls:
         values = np.concatenate(crossfalls)
         info["terrain"]["crossfall"] = {
@@ -387,13 +400,15 @@ def main():
     out = args.out_dir or ROOT / "output" / cfg["map"].get("output_subdir", "")
     out.mkdir(parents=True, exist_ok=True)
     preview(out / "preview.png", terrain, snow, pistes, records, lifts, spawns,
-            sector["preview_resolution"], "station_exits" in sector, sector.get("snowpark"))
+            sector["preview_resolution"], "station_exits" in sector, sector.get("snowpark"),
+            building_records)
     (out / "base_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     path = out / f"{data['id']}.jbrmap"
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{path} ({path.stat().st_size/1e6:.2f} MB)")
+    extra = f", {len(building_records)} edificios" if building_records else ""
     print(f"{len(set(r['name'] for r in records))} pistas, {len(records)} tramos, "
-          f"{len(lifts)} andariveles, {len(spawns)} spawns, {info['groomed_fraction']:.1%} pisado.")
+          f"{len(lifts)} andariveles, {len(spawns)} spawns, {info['groomed_fraction']:.1%} pisado{extra}.")
 
 
 if __name__ == "__main__":

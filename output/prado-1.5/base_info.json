@@ -1,0 +1,1160 @@
+{
+ "sector": "Valle Nevado - Sector Prado / Vaivén / Bajo Cero",
+ "map_id": "valle-nevado-prado-15",
+ "mod_version": "1.5",
+ "bbox_lonlat_west_south_east_north": [
+  -70.26188661863114,
+  -33.36217596282193,
+  -70.23796364236118,
+  -33.34257497480998
+ ],
+ "utm_epsg": "EPSG:32719",
+ "utm_origin_easting_northing": [
+  383699.87450028997,
+  6308950.066709279
+ ],
+ "terrain": {
+  "x": [
+   -1100.0,
+   1100.0
+  ],
+  "z": [
+   -1100.0,
+   1100.0
+  ],
+  "base_y": 2286,
+  "size_y": 997,
+  "min_elevation": 2297.607666015625,
+  "max_elevation": 3273.735107421875,
+  "heightmap_resolution": 2049,
+  "mask_resolution": 2048,
+  "flow_resolution": 1024,
+  "off_piste_raise_m": 0.75,
+  "piste_transition_m": 5.0,
+  "dtm": "gem15-prado.tif",
+  "grade_multiplier": 1.2,
+  "grade_anchor_m": 2950,
+  "piste_cut_m": 0.6,
+  "gondola_pad_m": [
+   28,
+   40
+  ],
+  "gondola_blend_m": [
+   60,
+   22
+  ],
+  "tbar_lane_half_width_m": 3.5,
+  "rope_flat_half_width_m": 3.5,
+  "height_reference": {
+   "image": "Height_map_gondola.png",
+   "legend": "Height_color_reference_gondola.png",
+   "control_points": 8,
+   "max_error_px": 0.442,
+   "valid_fraction": 0.843,
+   "weight": 0.4,
+   "correction_before_grade_m": [
+    -4.0,
+    3.98
+   ]
+  },
+  "crossfall": {
+   "width_fraction": 0.64,
+   "sample_interval_m": 1,
+   "samples": 7684,
+   "median_deg": 0.61,
+   "p90_deg": 3.06
+  }
+ },
+ "groomed_fraction": 0.06275010108947754,
+ "pistes": [
+  {
+   "id": 294739787,
+   "name": "Cuando",
+   "osm_name": "Camino Bajo",
+   "difficulty": "novice",
+   "type": "downhill",
+   "width_m": 22,
+   "length_m": 496.6,
+   "drop_m": 91.39,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 1.84
+  },
+  {
+   "id": 294739788,
+   "name": "Cuando",
+   "osm_name": "Cuando",
+   "difficulty": "novice",
+   "type": "downhill",
+   "width_m": 24,
+   "length_m": 1113.8,
+   "drop_m": 172.77,
+   "max_uphill_m": 0.09,
+   "crossfall_p90_deg": 3.57
+  },
+  {
+   "id": 696788596,
+   "name": "Cuando",
+   "osm_name": "",
+   "difficulty": "novice",
+   "type": "downhill",
+   "width_m": 16,
+   "length_m": 110.3,
+   "drop_m": 13.38,
+   "max_uphill_m": 0.04,
+   "crossfall_p90_deg": 6.58
+  },
+  {
+   "id": 294739802,
+   "name": "Polka",
+   "osm_name": "Polka",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 32,
+   "length_m": 601.5,
+   "drop_m": 162.2,
+   "max_uphill_m": 0.07,
+   "crossfall_p90_deg": 2.57
+  },
+  {
+   "id": 294739779,
+   "name": "Cuncuna",
+   "osm_name": "",
+   "difficulty": "novice",
+   "type": "downhill",
+   "width_m": 24,
+   "length_m": 287.6,
+   "drop_m": 57.29,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 4.1
+  },
+  {
+   "id": 294739796,
+   "name": "Tap I",
+   "osm_name": "Tap",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 28,
+   "length_m": 314.3,
+   "drop_m": 85.62,
+   "max_uphill_m": 0.02,
+   "crossfall_p90_deg": 7.6
+  },
+  {
+   "id": 696789835,
+   "name": "Tap II",
+   "osm_name": "",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 24,
+   "length_m": 443.1,
+   "drop_m": 105.68,
+   "max_uphill_m": 0.02,
+   "crossfall_p90_deg": 7.75
+  },
+  {
+   "id": 696788595,
+   "name": "Tap I",
+   "osm_name": "",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 15,
+   "length_m": 368.0,
+   "drop_m": 74.22,
+   "max_uphill_m": 0.09,
+   "crossfall_p90_deg": 1.25
+  },
+  {
+   "id": 793267281,
+   "name": "Sol I",
+   "osm_name": "Sol 1",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 28,
+   "length_m": 558.8,
+   "drop_m": 139.43,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 1.64
+  },
+  {
+   "id": 696788577,
+   "name": "Sol II",
+   "osm_name": "Sol 2",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 28,
+   "length_m": 567.4,
+   "drop_m": 181.02,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 1.51
+  },
+  {
+   "id": 793267282,
+   "name": "Sol",
+   "osm_name": "Sol",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 32,
+   "length_m": 654.6,
+   "drop_m": 108.53,
+   "max_uphill_m": 0.01,
+   "crossfall_p90_deg": 2.14
+  },
+  {
+   "id": 793267287,
+   "name": "Diablada",
+   "osm_name": "Diablada",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 28,
+   "length_m": 530.3,
+   "drop_m": 106.36,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 0.61
+  },
+  {
+   "id": 294739793,
+   "name": "Cancán",
+   "osm_name": "Can Can",
+   "difficulty": "intermediate",
+   "type": "downhill",
+   "width_m": 30,
+   "length_m": 317.5,
+   "drop_m": 101.06,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 1.25
+  },
+  {
+   "id": 696789831,
+   "name": "Fox Trot",
+   "osm_name": "Fox Trot",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 30,
+   "length_m": 575.3,
+   "drop_m": 163.0,
+   "max_uphill_m": 0.0,
+   "crossfall_p90_deg": 1.21
+  },
+  {
+   "id": 294739780,
+   "name": "Retorno Bajo",
+   "osm_name": "Retorno Bajo",
+   "difficulty": "easy",
+   "type": "downhill",
+   "width_m": 24,
+   "length_m": 797.2,
+   "drop_m": 153.41,
+   "max_uphill_m": 0.02,
+   "crossfall_p90_deg": 1.3
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Prado",
+   "osm_id": 258926381,
+   "aerialway": "chair_lift",
+   "object_id": "chairlift",
+   "base": [
+    -503.4704601909616,
+    2836.3621484375,
+    -383.07041560392827
+   ],
+   "top": [
+    -310.94083949766355,
+    3009.06283203125,
+    149.6820452483371
+   ],
+   "run_m": 566.4740422887052,
+   "masts": 13,
+   "speed": 4.0,
+   "clearance_m": 0.16,
+   "exit_distance_m": 12.55
+  },
+  {
+   "name": "Vaivén",
+   "osm_id": 258926377,
+   "aerialway": "chair_lift",
+   "object_id": "chairlift",
+   "base": [
+    -131.0,
+    2958.0984765625,
+    -109.5
+   ],
+   "top": [
+    80.84139358089305,
+    3035.549404296875,
+    -11.842167506925762
+   ],
+   "run_m": 233.2677180441824,
+   "masts": 5,
+   "speed": 4.0,
+   "clearance_m": 0.16,
+   "exit_distance_m": 12.79
+  },
+  {
+   "name": "Candonga",
+   "osm_id": 258926382,
+   "aerialway": "platter",
+   "object_id": "tbar",
+   "base": [
+    -330.3071329887607,
+    2988.99642578125,
+    245.54895217437297
+   ],
+   "top": [
+    -230.0,
+    3093.414150390625,
+    566.0
+   ],
+   "run_m": 335.7832559568259,
+   "masts": 10,
+   "speed": 3.0,
+   "clearance_m": 0.16,
+   "exit_distance_m": 8.54
+  },
+  {
+   "name": "Bajo Cero",
+   "osm_id": 258926380,
+   "aerialway": "gondola",
+   "object_id": "gondola",
+   "base": [
+    -223.65382229816169,
+    2906.97216796875,
+    -393.86393113806844
+   ],
+   "top": [
+    -204.50257437111577,
+    3095.0380859375,
+    588.2566053429618
+   ],
+   "run_m": 982.3072427505377,
+   "masts": 23,
+   "speed": 5.0,
+   "clearance_m": 0.5,
+   "exit_distance_m": 10.41
+  },
+  {
+   "name": "Carrusel",
+   "osm_id": 258926379,
+   "aerialway": "rope_tow",
+   "object_id": "tbar",
+   "base": [
+    -190.79944208572851,
+    2935.16390625,
+    -231.54311941936612
+   ],
+   "top": [
+    -158.20102038705954,
+    2956.451015625,
+    -87.32330425735563
+   ],
+   "run_m": 147.85808122185517,
+   "masts": 4,
+   "speed": 2.5,
+   "clearance_m": 0.16,
+   "exit_distance_m": 7.42
+  },
+  {
+   "name": "Baby",
+   "osm_id": 258926376,
+   "aerialway": "rope_tow",
+   "object_id": "ropetow",
+   "base": [
+    193.3513494108338,
+    3041.649267578125,
+    -18.389683813787997
+   ],
+   "top": [
+    227.9675348456949,
+    3047.17099609375,
+    30.906335058622062
+   ],
+   "run_m": 60.23601722167311,
+   "masts": 0,
+   "speed": 3.0,
+   "clearance_m": 0.15,
+   "exit_distance_m": 7.28
+  }
+ ],
+ "spawnpoints": [
+  {
+   "name": "Prado top",
+   "position-x": -298.5,
+   "position-y": 3009.852965146232,
+   "position-z": 148.0,
+   "rotation-x": 3.8461209285608287,
+   "rotation-y": 100.53918372862822,
+   "rotation-z": 0.0,
+   "velocity-x": 0.0,
+   "velocity-y": 0.0,
+   "velocity-z": 0.0
+  },
+  {
+   "name": "Vaivén top",
+   "position-x": 79.0,
+   "position-y": 3036.286892700136,
+   "position-z": -24.5,
+   "rotation-x": 9.505046030284914,
+   "rotation-y": 257.9052429229879,
+   "rotation-z": 0.0,
+   "velocity-x": 0.0,
+   "velocity-y": 0.0,
+   "velocity-z": 0.0
+  },
+  {
+   "name": "Candonga top",
+   "position-x": -238.0,
+   "position-y": 3092.4283823447527,
+   "position-z": 563.0,
+   "rotation-x": 15.825736533457677,
+   "rotation-y": 247.0678995624103,
+   "rotation-z": 0.0,
+   "velocity-x": 0.0,
+   "velocity-y": 0.0,
+   "velocity-z": 0.0
+  },
+  {
+   "name": "Bajo Cero top",
+   "position-x": -195.0,
+   "position-y": 3095.4884102398787,
+   "position-z": 584.0,
+   "rotation-x": -0.005741504307276473,
+   "rotation-y": 124.82448915695687,
+   "rotation-z": 0.0,
+   "velocity-x": 2.8731682062492023,
+   "velocity-y": 0.0,
+   "velocity-z": -1.9987257086951027
+  },
+  {
+   "name": "Carrusel top",
+   "position-x": -165.5,
+   "position-y": 2956.9381493286214,
+   "position-z": -86.0,
+   "rotation-x": 15.255119315022128,
+   "rotation-y": 234.5829447235326,
+   "rotation-z": 0.0,
+   "velocity-x": 0.0,
+   "velocity-y": 0.0,
+   "velocity-z": 0.0
+  },
+  {
+   "name": "Baby top",
+   "position-x": 221.0,
+   "position-y": 3047.9636703954475,
+   "position-z": 33.0,
+   "rotation-x": 5.075663919590834,
+   "rotation-y": 223.53119928561418,
+   "rotation-z": 0.0,
+   "velocity-x": 0.0,
+   "velocity-y": 0.0,
+   "velocity-z": 0.0
+  },
+  {
+   "name": "Snowpark",
+   "position-x": -250.0,
+   "position-y": 3090.457434946075,
+   "position-z": 576.0,
+   "rotation-x": 10.667009028263479,
+   "rotation-y": 256.6075022462488,
+   "rotation-z": 0.0,
+   "velocity-x": 0.0,
+   "velocity-y": 0.0,
+   "velocity-z": 0.0
+  }
+ ],
+ "crs": {
+  "utm": "EPSG:32719",
+  "origin": "local x=east, z=north relative to sector center"
+ },
+ "credits": {
+  "dem": "Copernicus DEM GLO-30 Public (ESA/Copernicus)",
+  "osm": "© OpenStreetMap contributors (ODbL)",
+  "piste_reference": "3MAPA_compressed.pdf",
+  "dtm": "GEM-15 v1.1.0 DTM (15 m). This dataset is produced by Google. CC BY 4.0.",
+  "dtm_url": "https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/m40_m80/wm71sm34/dtm/zall/mosaic.tif",
+  "corrections": [
+   "resources/Correction_references_0.png",
+   "resources/Correction_Prado_top.png",
+   "resources/Correction_snowpark.png"
+  ]
+ },
+ "snowpark": {
+  "spawn_xz": [
+   -250,
+   576
+  ],
+  "aim_xz": [
+   -271,
+   571
+  ],
+  "grade_area_xz": [
+   [
+    -250,
+    582
+   ],
+   [
+    -311,
+    565
+   ],
+   [
+    -350,
+    541
+   ],
+   [
+    -372,
+    512
+   ],
+   [
+    -396,
+    449
+   ],
+   [
+    -397,
+    400
+   ],
+   [
+    -386,
+    344
+   ],
+   [
+    -356,
+    335
+   ],
+   [
+    -337,
+    359
+   ],
+   [
+    -327,
+    404
+   ],
+   [
+    -309,
+    455
+   ],
+   [
+    -286,
+    503
+   ],
+   [
+    -276,
+    533
+   ],
+   [
+    -246,
+    565
+   ]
+  ],
+  "jumps": [
+   {
+    "lip_xz": [
+     -358.3,
+     517.4
+    ],
+    "yaw": 191
+   },
+   {
+    "lip_xz": [
+     -318.5,
+     494.9
+    ],
+    "yaw": 207
+   },
+   {
+    "lip_xz": [
+     -377.5,
+     455.2
+    ],
+    "yaw": 189
+   },
+   {
+    "lip_xz": [
+     -339.6,
+     442
+    ],
+    "yaw": 221
+   },
+   {
+    "lip_xz": [
+     -352,
+     400
+    ],
+    "yaw": 163
+   }
+  ],
+  "rails": [
+   {
+    "id": "rail_short",
+    "xz": [
+     -297.5,
+     564.6
+    ],
+    "yaw": 256.5,
+    "scale": 0.9
+   },
+   {
+    "id": "shotgun_short",
+    "xz": [
+     -327.4,
+     540.1
+    ],
+    "yaw": 198,
+    "scale": 0.8
+   },
+   {
+    "id": "s_rail",
+    "xz": [
+     -286.4,
+     526.4
+    ],
+    "yaw": 193,
+    "scale": 0.85
+   },
+   {
+    "id": "rail_long2",
+    "xz": [
+     -322,
+     525.6
+    ],
+    "yaw": 190,
+    "scale": 0.82
+   },
+   {
+    "id": "street_rail_short",
+    "xz": [
+     -344.4,
+     503
+    ],
+    "yaw": 191,
+    "scale": 0.85
+   },
+   {
+    "id": "wave_rail_3",
+    "xz": [
+     -339,
+     485.9
+    ],
+    "yaw": 188,
+    "scale": 0.78
+   },
+   {
+    "id": "up_down_rail",
+    "xz": [
+     -354.8,
+     474.3
+    ],
+    "yaw": 196,
+    "scale": 1.0
+   },
+   {
+    "id": "nipple_rail",
+    "xz": [
+     -349,
+     457.1
+    ],
+    "yaw": 188,
+    "scale": 0.7
+   },
+   {
+    "id": "flat_down_flat_rail",
+    "xz": [
+     -328,
+     455.4
+    ],
+    "yaw": 221,
+    "scale": 1.1
+   },
+   {
+    "id": "tube",
+    "xz": [
+     -365.7,
+     443.9
+    ],
+    "yaw": 190,
+    "scale": 0.72
+   },
+   {
+    "id": "whaletail_rail",
+    "xz": [
+     -340.4,
+     425.6
+    ],
+    "yaw": 184,
+    "scale": 0.95
+   },
+   {
+    "id": "street_rainbow_rail",
+    "xz": [
+     -363,
+     429
+    ],
+    "yaw": 189,
+    "scale": 0.78
+   },
+   {
+    "id": "bike_rack_rail",
+    "xz": [
+     -372.4,
+     417
+    ],
+    "yaw": 192,
+    "scale": 0.53
+   },
+   {
+    "id": "c_rail_wide",
+    "xz": [
+     -362.5,
+     360.8
+    ],
+    "yaw": 214,
+    "scale": 1.94
+   }
+  ]
+ },
+ "buildings": [
+  {
+   "zone": "Bajo Cero",
+   "name": "Refugio Bajo Cero",
+   "kind": "gable_hall",
+   "center_xz": [
+    -204.0,
+    622.5
+   ],
+   "base_y": 3094.2787109375,
+   "top_y": 3103.3787109375003,
+   "yaw_deg": -8.0,
+   "size_m": [
+    30.0,
+    13.0
+   ],
+   "wall_height_m": 6.3,
+   "roof_height_m": 2.8,
+   "ridge": "x",
+   "overhang_m": 0.6,
+   "footprint_xz": [
+    [
+     -188.241,
+     618.151
+    ],
+    [
+     -190.051,
+     631.024
+    ],
+    [
+     -219.759,
+     626.849
+    ],
+    [
+     -217.949,
+     613.976
+    ],
+    [
+     -188.241,
+     618.151
+    ]
+   ],
+   "snow_surface_y": [
+    3094.6787109375,
+    3096.7275390625
+   ]
+  },
+  {
+   "zone": "Bajo Cero",
+   "name": "Anexo Bajo Cero",
+   "kind": "gable_hall",
+   "center_xz": [
+    -235.0,
+    619.0
+   ],
+   "base_y": 3094.41005859375,
+   "top_y": 3100.8100585937495,
+   "yaw_deg": -8.0,
+   "size_m": [
+    14.0,
+    11.0
+   ],
+   "wall_height_m": 4.2,
+   "roof_height_m": 2.2,
+   "ridge": "x",
+   "overhang_m": 0.6,
+   "footprint_xz": [
+    [
+     -227.303,
+     614.528
+    ],
+    [
+     -228.834,
+     625.421
+    ],
+    [
+     -242.697,
+     623.472
+    ],
+    [
+     -241.166,
+     612.579
+    ],
+    [
+     -227.303,
+     614.528
+    ]
+   ],
+   "snow_surface_y": [
+    3094.81005859375,
+    3096.472900390625
+   ]
+  },
+  {
+   "zone": "Bajo Cero",
+   "name": "Cabaña Bajo Cero",
+   "kind": "gable_hall",
+   "center_xz": [
+    -174.0,
+    629.0
+   ],
+   "base_y": 3094.86416015625,
+   "top_y": 3100.26416015625,
+   "yaw_deg": 6.0,
+   "size_m": [
+    11.0,
+    9.0
+   ],
+   "wall_height_m": 3.6,
+   "roof_height_m": 1.8,
+   "ridge": "x",
+   "overhang_m": 0.6,
+   "footprint_xz": [
+    [
+     -169.001,
+     623.95
+    ],
+    [
+     -168.06,
+     632.9
+    ],
+    [
+     -178.999,
+     634.05
+    ],
+    [
+     -179.94,
+     625.1
+    ],
+    [
+     -169.001,
+     623.95
+    ]
+   ],
+   "snow_surface_y": [
+    3095.26416015625,
+    3096.5703125
+   ]
+  },
+  {
+   "zone": "Hotel Vaivén",
+   "name": "Hotel ala oeste",
+   "kind": "gable_hall",
+   "center_xz": [
+    94.0,
+    -68.0
+   ],
+   "base_y": 3039.482568359375,
+   "top_y": 3051.682568359375,
+   "yaw_deg": 0.0,
+   "size_m": [
+    16.0,
+    12.0
+   ],
+   "wall_height_m": 9.4,
+   "roof_height_m": 2.8,
+   "ridge": "x",
+   "overhang_m": 0.6,
+   "footprint_xz": [
+    [
+     102.0,
+     -74.0
+    ],
+    [
+     102.0,
+     -62.0
+    ],
+    [
+     86.0,
+     -62.0
+    ],
+    [
+     86.0,
+     -74.0
+    ],
+    [
+     102.0,
+     -74.0
+    ]
+   ],
+   "snow_surface_y": [
+    3039.882568359375,
+    3047.46240234375
+   ]
+  },
+  {
+   "zone": "Hotel Vaivén",
+   "name": "Hotel cuerpo central",
+   "kind": "gable_hall",
+   "center_xz": [
+    120.0,
+    -71.0
+   ],
+   "base_y": 3042.92275390625,
+   "top_y": 3056.7227539062496,
+   "yaw_deg": 0.0,
+   "size_m": [
+    26.0,
+    14.0
+   ],
+   "wall_height_m": 10.2,
+   "roof_height_m": 3.6,
+   "ridge": "x",
+   "overhang_m": 0.6,
+   "footprint_xz": [
+    [
+     133.0,
+     -78.0
+    ],
+    [
+     133.0,
+     -64.0
+    ],
+    [
+     107.0,
+     -64.0
+    ],
+    [
+     107.0,
+     -78.0
+    ],
+    [
+     133.0,
+     -78.0
+    ]
+   ],
+   "snow_surface_y": [
+    3043.32275390625,
+    3049.7041015625
+   ]
+  },
+  {
+   "zone": "Hotel Vaivén",
+   "name": "Hotel ala este",
+   "kind": "gable_hall",
+   "center_xz": [
+    146.0,
+    -71.0
+   ],
+   "base_y": 3039.49453125,
+   "top_y": 3050.1945312499997,
+   "yaw_deg": -3.0,
+   "size_m": [
+    17.0,
+    12.0
+   ],
+   "wall_height_m": 8.0,
+   "roof_height_m": 2.7,
+   "ridge": "x",
+   "overhang_m": 0.6,
+   "footprint_xz": [
+    [
+     154.802,
+     -76.547
+    ],
+    [
+     154.174,
+     -64.563
+    ],
+    [
+     137.198,
+     -65.453
+    ],
+    [
+     137.826,
+     -77.437
+    ],
+    [
+     154.802,
+     -76.547
+    ]
+   ],
+   "snow_surface_y": [
+    3039.89453125,
+    3045.46826171875
+   ]
+  },
+  {
+   "zone": "Plaza de la Góndola",
+   "name": "Pabellón de la plaza",
+   "kind": "gable_hall",
+   "center_xz": [
+    -223.0,
+    -440.0
+   ],
+   "base_y": 2903.48427734375,
+   "top_y": 2913.48427734375,
+   "yaw_deg": 0.0,
+   "size_m": [
+    32.0,
+    14.0
+   ],
+   "wall_height_m": 7.0,
+   "roof_height_m": 3.0,
+   "ridge": "x",
+   "overhang_m": 0.6,
+   "footprint_xz": [
+    [
+     -207.0,
+     -447.0
+    ],
+    [
+     -207.0,
+     -433.0
+    ],
+    [
+     -239.0,
+     -433.0
+    ],
+    [
+     -239.0,
+     -447.0
+    ],
+    [
+     -207.0,
+     -447.0
+    ]
+   ],
+   "snow_surface_y": [
+    2903.88427734375,
+    2908.489990234375
+   ]
+  },
+  {
+   "zone": "Plaza de la Góndola",
+   "name": "Ala oeste de la plaza",
+   "kind": "gable_hall",
+   "center_xz": [
+    -254.0,
+    -399.0
+   ],
+   "base_y": 2904.40322265625,
+   "top_y": 2913.00322265625,
+   "yaw_deg": 0.0,
+   "size_m": [
+    15.0,
+    30.0
+   ],
+   "wall_height_m": 6.2,
+   "roof_height_m": 2.4,
+   "ridge": "z",
+   "overhang_m": 0.6,
+   "footprint_xz": [
+    [
+     -246.5,
+     -414.0
+    ],
+    [
+     -246.5,
+     -384.0
+    ],
+    [
+     -261.5,
+     -384.0
+    ],
+    [
+     -261.5,
+     -414.0
+    ],
+    [
+     -246.5,
+     -414.0
+    ]
+   ],
+   "snow_surface_y": [
+    2904.80322265625,
+    2908.337646484375
+   ]
+  },
+  {
+   "zone": "Plaza de la Góndola",
+   "name": "Anexo de la plaza",
+   "kind": "gable_hall",
+   "center_xz": [
+    -192.0,
+    -426.0
+   ],
+   "base_y": 2908.614404296875,
+   "top_y": 2915.114404296875,
+   "yaw_deg": 0.0,
+   "size_m": [
+    15.0,
+    10.0
+   ],
+   "wall_height_m": 4.3,
+   "roof_height_m": 2.2,
+   "ridge": "x",
+   "overhang_m": 0.6,
+   "footprint_xz": [
+    [
+     -184.5,
+     -431.0
+    ],
+    [
+     -184.5,
+     -421.0
+    ],
+    [
+     -199.5,
+     -421.0
+    ],
+    [
+     -199.5,
+     -431.0
+    ],
+    [
+     -184.5,
+     -431.0
+    ]
+   ],
+   "snow_surface_y": [
+    2909.014404296875,
+    2911.9013671875
+   ]
+  }
+ ],
+ "building_style": {
+  "material": {
+   "base-tex": "",
+   "metallic-tex": "",
+   "roughness-tex": "",
+   "normal-tex": "",
+   "emission-tex": "",
+   "render-mode": 0,
+   "alpha-cutoff": 0.5,
+   "tiling-x": 1.0,
+   "tiling-y": 1.0,
+   "offset-x": 0.0,
+   "offset-y": 0.0,
+   "cull-mode": 2,
+   "base-color-r": 0.43,
+   "base-color-g": 0.21,
+   "base-color-b": 0.11,
+   "base-color-a": 1.0,
+   "emission-color-r": 0.0,
+   "emission-color-g": 0.0,
+   "emission-color-b": 0.0,
+   "metallic": 0.68,
+   "smoothness": 0.3,
+   "lit": true
+  },
+  "overhang_m": 0.6,
+  "foundation_m": 0.4,
+  "mesh_box": "ValleNevado/Generated/valle-nevado-prado-15_OxideBox",
+  "mesh_roof": "ValleNevado/Generated/valle-nevado-prado-15_OxideGable"
+ }
+}
