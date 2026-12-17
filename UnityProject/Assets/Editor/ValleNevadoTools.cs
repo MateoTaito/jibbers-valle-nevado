@@ -19,6 +19,7 @@ namespace ValleNevado.EditorTools
         const string Prado13Id = "valle-nevado-prado-13";
         const string Prado14Id = "valle-nevado-prado-14";
         const string Prado15Id = "valle-nevado-prado-15";
+        const string Prado16Id = "valle-nevado-prado-16";
         const string GeneratedDir = "Assets/ValleNevado/Generated";
 
         [MenuItem("Jibbers/Valle Nevado/Importar base (valle-nevado-prado)")]
@@ -57,6 +58,13 @@ namespace ValleNevado.EditorTools
                 ImportBase(Prado15Id);
         }
 
+        [MenuItem("Jibbers/Valle Nevado/Importar Prado 1.6")]
+        public static void ImportPrado16Menu()
+        {
+            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                ImportBase(Prado16Id);
+        }
+
         // Entry point for batchmode:
         // Unity -batchmode -projectPath ... -executeMethod ValleNevado.EditorTools.ValleNevadoTools.ImportBaseBatch -quit
         public static void ImportBaseBatch() => ImportAndCheck(DefaultMapId);
@@ -64,6 +72,7 @@ namespace ValleNevado.EditorTools
         public static void ImportPrado13Batch() => ImportAndCheck(Prado13Id);
         public static void ImportPrado14Batch() => ImportAndCheck(Prado14Id);
         public static void ImportPrado15Batch() => ImportAndCheck(Prado15Id);
+        public static void ImportPrado16Batch() => ImportAndCheck(Prado16Id);
 
         static void ImportAndCheck(string mapId)
         {
@@ -85,7 +94,8 @@ namespace ValleNevado.EditorTools
 
         static void CheckGeometry(MapExporter exporter, string mapId)
         {
-            bool prado15 = mapId == Prado15Id;
+            bool prado16 = mapId == Prado16Id;
+            bool prado15 = mapId == Prado15Id || prado16;
             bool park = mapId == Prado14Id || prado15;
             bool stationExits = mapId == Prado13Id || park;
             bool revised = mapId == Prado12Id || stationExits;
@@ -211,6 +221,28 @@ namespace ValleNevado.EditorTools
                 Debug.Log($"[ValleNevado] {spawn.name}: +{gap:F2} m.");
                 if (gap < 1.05f || gap > 1.5f)
                     throw new InvalidDataException($"Altura incorrecta: {spawn.name}.");
+            }
+            if (prado16)
+                CheckSpawnVelocities(spawns);
+        }
+
+        static void CheckSpawnVelocities(MapSpawnPoint[] spawns)
+        {
+            if (spawns.Length != 7)
+                throw new InvalidDataException("Se esperaban siete salidas con velocidad.");
+            foreach (var sp in spawns)
+            {
+                if (!sp.forwardVelocity || sp.speedKmh < 3f)
+                    throw new InvalidDataException($"Salida sin velocidad editable: {sp.name}");
+                var v = sp.GetVelocity();
+                if (v.magnitude < 1f || sp.velocity.magnitude < 1f)
+                    throw new InvalidDataException($"Velocidad inicial nula en {sp.name}");
+                if (Vector3.Dot(v.normalized, sp.transform.forward.normalized) < 0.999f)
+                    throw new InvalidDataException($"La velocidad no sigue la dirección en {sp.name}");
+                if (v.y > 0.02f)
+                    throw new InvalidDataException($"La salida {sp.name} apunta hacia arriba");
+                Debug.Log($"[ValleNevado] Salida {sp.name}: {sp.speedKmh:F1} km/h, " +
+                          $"velocidad ({v.x:F2}, {v.y:F2}, {v.z:F2}) m/s.");
             }
         }
 
@@ -346,6 +378,22 @@ namespace ValleNevado.EditorTools
             if (root.transform.childCount == 0)
             {
                 throw new InvalidDataException("La importación no creó objetos. Revisa la consola.");
+            }
+
+            if (mapId == Prado16Id)
+            {
+                // Jibbers derives speed and direction from each spawn vector.
+                // Keep every terminal editable as forward velocity + km/h in Unity.
+                foreach (var spawn in root.GetComponentsInChildren<MapSpawnPoint>())
+                {
+                    float speed = spawn.velocity.magnitude;
+                    if (speed > 0.01f)
+                    {
+                        spawn.forwardVelocity = true;
+                        spawn.speedKmh = speed * 3.6f;
+                        EditorUtility.SetDirty(spawn);
+                    }
+                }
             }
 
             foreach (var lift in root.GetComponentsInChildren<LiftSetup>())

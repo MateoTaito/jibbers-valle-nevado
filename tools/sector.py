@@ -457,11 +457,15 @@ def spawn_on_piste(terrain, sector, name, line, distance):
     pitch = math.atan(-gx*math.sin(yaw) - gz*math.cos(yaw))
     roll = math.atan((gx*math.cos(yaw) - gz*math.sin(yaw)) * math.cos(pitch))
     speed = 0.0
+    forward_velocity = "exit_speeds_mps" in sector
     if "station_exits" in sector:
         # The SDK's ski soles are 0.95 m below the body pivot. Fit the
         # lowest point of both skis against the quantised surface.
         roll = 0.0  # MapExporter serializes the forward direction only.
-        speed = sector["station_exits"].get(name, {}).get("glide_mps", 0)
+        if forward_velocity:
+            speed = float(sector["exit_speeds_mps"][name])
+        else:
+            speed = sector["station_exits"].get(name, {}).get("glide_mps", 0)
         y = -math.inf
         for lateral in (-0.185, 0.185):
             for longitudinal in np.linspace(-0.8, 1.0, 10):
@@ -471,7 +475,13 @@ def spawn_on_piste(terrain, sector, name, line, distance):
                 y = max(y, h(px, pz) + 0.95*math.cos(pitch) + longitudinal*math.sin(pitch))
     else:
         y = h(x, z) + sector["spawn_height_offset_m"] * math.sqrt(1 + gx*gx + gz*gz)
-    velocity = vector("velocity", speed*math.sin(yaw), 0, speed*math.cos(yaw)) if speed else vector("velocity", 0, 0, 0)
+    if forward_velocity and speed:
+        # Jibbers takes both the initial direction and speed from this vector.
+        # Pitching it with the terrain reproduces the convention of the built-in maps.
+        velocity = vector("velocity", speed*math.sin(yaw)*math.cos(pitch),
+                          -speed*math.sin(pitch), speed*math.cos(yaw)*math.cos(pitch))
+    else:
+        velocity = vector("velocity", speed*math.sin(yaw), 0, speed*math.cos(yaw)) if speed else vector("velocity", 0, 0, 0)
     return {
         "name": name if name == "Snowpark" else f"{name} top", **vector("position", x, y, z),
         **vector("rotation", math.degrees(pitch), math.degrees(yaw) % 360, math.degrees(roll)),

@@ -1,0 +1,29 @@
+{
+  "base_config": "prado15.json",
+  "map": {
+    "id": "valle-nevado-prado-16",
+    "name": "Valle Nevado - Prado 1.6",
+    "output_subdir": "prado-1.6",
+    "mod_version": "1.6"
+  },
+  "sector": {
+    "exit_speeds_mps": {
+      "Prado": 10.0,
+      "Vaivén": 10.0,
+      "Candonga": 10.0,
+      "Bajo Cero": 3.5,
+      "Carrusel": 10.0,
+      "Baby": 8.33,
+      "Snowpark": 7.0
+    },
+    "building_style": {
+      "mesh_box": "ValleNevado/Generated/valle-nevado-prado-16_OxideBox",
+      "mesh_roof": "ValleNevado/Generated/valle-nevado-prado-16_OxideGable",
+      "base_color": [0.43, 0.21, 0.11, 1.0],
+      "metallic": 0.68,
+      "smoothness": 0.30,
+      "roof_overhang_m": 0.6,
+      "foundation_m": 0.40
+    }
+  }
+}

@@ -2,8 +2,15 @@
 
 Cambios del mapa y del proyecto. Las versiones del mapa siguen el campo
 `mod_version` alcanzado por la salida en `output/` (`tools/config.json` =
-1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3; `tools/prado14.json` = 1.4; `tools/prado15.json` = 1.5). La versión de formato
+1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3; `tools/prado14.json` = 1.4; `tools/prado15.json` = 1.5; `tools/prado16.json` = 1.6). La versión de formato
 (`version: 0.5` de Jibbers Map Tools) es independiente.
+
+## 1.6 — 2026-12-17
+
+- Siete salidas con vector de velocidad inicial 3D real, alineado con el rumbo y la pendiente. Jibbers obtiene de ese vector la dirección y la velocidad de partida.
+- Velocidades: 10 m/s en Prado, Vaivén, Candonga y Carrusel; 8,33 en Baby; 7,0 en Snowpark; Bajo Cero conserva 3,5. Contacto de esquís con la nieve mantenido (0–2 cm).
+- En la escena 1.6 los `MapSpawnPoint` quedan con **Forward Velocity** y `Speed (kph)` editables; el validador Python comprueba módulo, dirección y sentido de las siete salidas.
+- Mapa, escena y assets independientes con ID `valle-nevado-prado-16`; importación, reapertura y reexportación verificadas en Unity. Versiones 1.1–1.5 regeneradas con los mismos SHA-256.
 
 ## 1.5 — 2026-12-17
 

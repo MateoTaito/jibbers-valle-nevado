@@ -9,11 +9,12 @@ Este proyecto genera una **base jugable y editable** del sector **Prado / Vaivé
 
 ## Estado actual
 
+- **Prado 1.6:** [mapa](output/prado-1.6/valle-nevado-prado-16.jbrmap) · [vista general](output/prado-1.6/preview.png) · [datos de generación](output/prado-1.6/base_info.json).
 - **Prado 1.5:** [mapa](output/prado-1.5/valle-nevado-prado-15.jbrmap) · [vista general](output/prado-1.5/preview.png) · [vistas de los edificios](output/prado-1.5/edificios.png) · [datos de generación](output/prado-1.5/base_info.json).
 - **Prado 1.4:** [mapa](output/prado-1.4/valle-nevado-prado-14.jbrmap) · [vista general](output/prado-1.4/preview.png) · [Prado top antes y después](output/prado-1.4/prado-top.png) · [plano del snowpark](output/prado-1.4/snowpark.png) · [datos de generación](output/prado-1.4/base_info.json).
 - **Prado 1.3:** [mapa](output/prado-1.3/valle-nevado-prado-13.jbrmap) · [vista general](output/prado-1.3/preview.png) · [cortes transversales](output/prado-1.3/cortes.png) · [datos de generación](output/prado-1.3/base_info.json).
 - **Prado 1.2:** [mapa](output/prado-1.2/valle-nevado-prado-12.jbrmap) · [vista general](output/prado-1.2/preview.png) · [comparación con 1.1](output/prado-1.2/comparacion.png) · [datos de generación](output/prado-1.2/base_info.json).
-- **Base 1.1:** `output/valle-nevado-prado.jbrmap`. Las cinco versiones usan formato 0.5 y se pueden instalar juntas en `~/.config/Jibbers/Maps/`.
+- **Base 1.1:** `output/valle-nevado-prado.jbrmap`. Las seis versiones usan formato 0.5 y se pueden instalar juntas en `~/.config/Jibbers/Maps/`.
 - **Proyecto Unity listo:** `UnityProject/` (URP + `fun.jibbers.map-tools` + script de importación).
 - **Editor Unity instalado:** `~/Unity/Hub/Editor/6000.3.12f1/Editor/Unity` (`6000.3.12f1`, la misma versión que reporta Jibbers).
 - **Unity Hub (Flatpak):** `com.unity.UnityHub`.
@@ -22,6 +23,32 @@ Este proyecto genera una **base jugable y editable** del sector **Prado / Vaivé
 - **Repositorio:** público en GitHub — <https://github.com/MateoTaito/jibbers-valle-nevado> (primera publicación: 2026-12-17). Se versiona el código, el proyecto Unity, la salida 1.1 y los datos procesados; las entradas locales grandes o descargables quedan fuera de git (qué incluye y cómo reobtenerlas: sección «Repositorio» más abajo). Historial de versiones en [`CHANGELOG.md`](CHANGELOG.md).
 
 La escena importada está en `UnityProject/Assets/Scenes/valle-nevado-prado_base.unity`. Los respaldos de la versión inicial y de la corrección a la 1.1, con herramientas, salidas y assets de Unity, están en `backups/antes-correccion-prado-1.0.tar.gz` y `backups/antes-correccion-prado-1.1.tar.gz` (locales, no versionados en git).
+
+### Probar Prado 1.6
+
+Abre **Valle Nevado - Prado 1.6** en Jibbers o `UnityProject/Assets/Scenes/valle-nevado-prado-16_base.unity` en Unity. Las siete salidas tienen ahora velocidad inicial real y dirección alineada con su rumbo y pendiente, como en los mapas oficiales:
+
+| Salida | Velocidad inicial | Rumbo | Pendiente |
+|---|---:|---:|---:|
+| Prado | 36,0 km/h (10,0 m/s) | 100,5° | 3,8° |
+| Vaivén | 36,0 km/h (10,0 m/s) | 257,9° | 9,5° |
+| Candonga | 36,0 km/h (10,0 m/s) | 247,1° | 15,8° |
+| Bajo Cero | 12,6 km/h (3,5 m/s) | 124,8° | 0,0° |
+| Carrusel | 36,0 km/h (10,0 m/s) | 234,6° | 15,3° |
+| Baby | 30,0 km/h (8,3 m/s) | 223,5° | 5,1° |
+| Snowpark | 25,2 km/h (7,0 m/s) | 256,6° | 10,7° |
+
+Jibbers calcula la dirección y la velocidad de partida a partir del vector `velocity` de cada spawn. Todos parten ya con movimiento real; los esquís siguen apoyados sobre la nieve (0–2 cm). En la escena de Unity, los `MapSpawnPoint` de 1.6 usan **Forward Velocity** con la velocidad en km/h editable, de modo que al cambiar `Speed (kph)` y reexportar se actualiza el vector.
+
+`tools/prado16.json` hereda de `tools/prado15.json`. Para generar, comprobar e instalar esta versión:
+
+```bash
+.venv/bin/python tools/build_base.py --config tools/prado16.json
+.venv/bin/python tools/validate_jbrmap.py output/prado-1.6/valle-nevado-prado-16.jbrmap
+install -Dm644 output/prado-1.6/valle-nevado-prado-16.jbrmap ~/.config/Jibbers/Maps/valle-nevado-prado-16.jbrmap
+```
+
+Para reimportar: **Jibbers → Valle Nevado → Importar Prado 1.6** o `ImportPrado16Batch`. El validador comprueba módulo, dirección y sentido de las siete velocidades; falta confirmar las salidas dentro de Jibbers.
 
 ### Probar Prado 1.5
 
@@ -252,7 +279,7 @@ Repositorio público: <https://github.com/MateoTaito/jibbers-valle-nevado>. Prim
 
 | Versionado en git | Local, no versionado (`.gitignore`) |
 |---|---|
-| `tools/` — `build_base.py`, `sector.py`, `validate_jbrmap.py`, `extract_osm.py`, `fetch_tessadem.py`, `height_reference.py`, `snowpark.py`, `buildings.py`, `config.json`, `prado12.json`, `prado13.json`, `prado14.json`, `prado15.json` | `.venv/` — recrear con `requirements.txt` |
+| `tools/` — `build_base.py`, `sector.py`, `validate_jbrmap.py`, `extract_osm.py`, `fetch_tessadem.py`, `height_reference.py`, `snowpark.py`, `buildings.py`, `config.json`, `prado12.json`, `prado13.json`, `prado14.json`, `prado15.json`, `prado16.json` | `.venv/` — recrear con `requirements.txt` |
 | `UnityProject/Assets/`, `UnityProject/Packages/` (`fun.jibbers.map-tools` 0.5.0 vendorizado en 9b8d9f0, con su propia licencia), `UnityProject/ProjectSettings/` | `UnityProject/Library/`, `Temp/`, `Logs/`, `UserSettings/`, `*.csproj`/`*.sln` (los regenera Unity) |
 | `output/valle-nevado-prado.jbrmap` (1.1), `output/preview.png`, `output/base_info.json` | `backups/*.tar.gz` |
 | `data/processed/osm_valle_nevado.json`, `resources/*.png` (imágenes de referencia/corrección) | `data/raw/` — DEM, PBF y DTM descargables (ver abajo) |

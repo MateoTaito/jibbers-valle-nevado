@@ -234,6 +234,30 @@ def check_placements(ch, heights, alpha, spawns, revised=False, station_exits=Fa
         print(f"  {name}: altura +{y-ground:.2f} m, separación {clearance:.1f} m, bajada {drop:.1f} m en 25 m")
 
 
+def check_spawn_velocities(spawns, sector_cfg):
+    speeds = sector_cfg["exit_speeds_mps"]
+    def base_name(name):
+        return name[:-4] if name.endswith(" top") else name
+    assert {base_name(s["name"]) for s in spawns.values()} == set(speeds), \
+        "Faltan velocidades por salida"
+    for sp in spawns.values():
+        name = base_name(sp["name"])
+        speed = float(speeds[name])
+        assert speed > 0.5, f"{name}: velocidad inicial nula"
+        pitch = math.radians(sp["rotation-x"])
+        yaw = math.radians(sp["rotation-y"])
+        forward = np.array([math.sin(yaw)*math.cos(pitch), -math.sin(pitch),
+                            math.cos(yaw)*math.cos(pitch)])
+        vel = xyz(sp, "velocity")
+        mag = float(np.linalg.norm(vel))
+        assert abs(mag-speed) < 0.02, f"{name}: módulo {mag:.3f} != {speed:.3f} m/s"
+        assert float(vel @ forward / mag) > 0.999, f"{name}: velocidad no sigue la dirección"
+        assert vel[1] <= 0.02, f"{name}: velocidad inicial apunta hacia arriba ({vel[1]:.3f})"
+        assert sp["velocity-x"] != 0 or sp["velocity-z"] != 0, f"{name}: dirección horizontal nula"
+        print(f"  {name}: {speed:.2f} m/s ({speed*3.6:.1f} km/h), rumbo {math.degrees(yaw):.1f}°, "
+              f"pendiente {math.degrees(pitch):.1f}°")
+
+
 def _decode_building_mesh(name, mesh):
     n = mesh["vertex-count"]
     assert n > 0, name
@@ -406,13 +430,15 @@ def main(path: Path):
               f"custom={ch['custom-objects-count']} trees={ch['tree-prototypes-count']} repeats={ch['repeats']}")
         assert ch["snow-mask-4channel"]
         heights = ch["position-y"] + arr.astype(float) * (ch["size-y"]/65535)
-        decorated = d["id"] in ("valle-nevado-prado-14", "valle-nevado-prado-15")
+        decorated = d["id"] in ("valle-nevado-prado-14", "valle-nevado-prado-15", "valle-nevado-prado-16")
         park = decorated
         station_exits = park or d["id"] == "valle-nevado-prado-13"
         check_placements(ch, heights, alpha, d["spawnpoints"],
                          station_exits or d["id"] == "valle-nevado-prado-12", station_exits, park)
-        if d["id"] == "valle-nevado-prado-15":
+        if d["id"] in ("valle-nevado-prado-15", "valle-nevado-prado-16"):
             sector_cfg = json.loads(Path(__file__).with_name("prado15.json").read_text())["sector"]
+            if d["id"] == "valle-nevado-prado-16":
+                sector_cfg.update(json.loads(Path(__file__).with_name("prado16.json").read_text())["sector"])
             assert d["mesh-library"] and not d["texture-library"]
             origin = xyz(ch)
             size = xyz(ch, "size")
@@ -434,8 +460,12 @@ def main(path: Path):
             print("  Edificios de óxido:")
             check_buildings(ch, heights, alpha, d["mesh-library"], sector_cfg,
                             surface, d["spawnpoints"], native_lines)
-        elif d["id"] != "valle-nevado-prado-12" and d["id"] != "valle-nevado-prado-13":
+        elif d["id"] not in ("valle-nevado-prado-12", "valle-nevado-prado-13"):
             assert ch["custom-objects-count"] == 0 and not d["mesh-library"]
+        if d["id"] == "valle-nevado-prado-16":
+            print("  Velocidades de salida:")
+            check_spawn_velocities(d["spawnpoints"], json.loads(
+                Path(__file__).with_name("prado16.json").read_text())["sector"])
     print("OK")
 
 
