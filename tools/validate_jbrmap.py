@@ -27,7 +27,7 @@ def xyz(data, prefix="position"):
     return np.array([data[f"{prefix}-{axis}"] for axis in "xyz"])
 
 
-def check_placements(ch, heights, alpha, spawns, revised=False):
+def check_placements(ch, heights, alpha, spawns, revised=False, station_exits=False):
     origin = xyz(ch)
     size = xyz(ch, "size")
 
@@ -50,6 +50,7 @@ def check_placements(ch, heights, alpha, spawns, revised=False):
 
     assert ch["objects-count"] == len(ch["objects"])
     lines = []
+    terminals = {}
     for key, obj in ch["objects"].items():
         lift = obj["lift"]
         assert np.allclose(xyz(obj, "rotation"), 0) and np.allclose(xyz(obj, "scale"), 1)
@@ -82,6 +83,12 @@ def check_placements(ch, heights, alpha, spawns, revised=False):
         path = np.array([base, *posts, top])
         spans = np.linalg.norm(np.diff(path[:, [0, 2]], axis=0), axis=1)
         lines.append(LineString(path[:, [0, 2]]))
+        if station_exits:
+            terminals[key] = (base, top, obj)
+            if obj["id"] == "tbar":
+                assert count > 0 and obj["parameters"]["extension"] > 0
+                assert all(isinstance(obj["parameters"][k], float) for k in ("spacing", "extension"))
+                assert 0 < obj["parameters"]["spacing"] < spans.sum()
         if obj["id"] == "ropetow":
             assert count == 0
             # No intermediate supports: check both strands with the SDK's sag equation.
@@ -104,7 +111,7 @@ def check_placements(ch, heights, alpha, spawns, revised=False):
 
     assert len(lines) == len(spawns) > 0
     positions = []
-    for sp in spawns.values():
+    for key, sp in spawns.items():
         name = sp["name"]
         x, y, z = xyz(sp)
         yaw = math.radians(sp["rotation-y"])
@@ -115,16 +122,43 @@ def check_placements(ch, heights, alpha, spawns, revised=False):
         positions.append(point)
         launch = LineString([(x, z), [x, z] + 25*forward])
         clearance = min(line.distance(launch) for line in lines)
-        assert clearance >= 18, f"{name} run-out too close to lift: {clearance:.1f} m"
         ground = surface(x, z)[0]
-        assert 1.08 <= y-ground <= 1.5, f"{name} height = {y-ground:.2f} m"
+        if station_exits:
+            base, top, obj = terminals[key]
+            direction = (top-base)[::2]
+            direction /= np.linalg.norm(direction)
+            delta = [x, z] - top[::2]
+            lateral = abs(delta @ np.array([direction[1], -direction[0]]))
+            assert 5 <= np.linalg.norm(delta) <= 14 and lateral >= 5, f"{name} not beside terminal"
+            assert clearance >= 4.5, f"{name} crosses lift: {clearance:.1f} m"
+            if name == "Telecuerda top":
+                assert obj["id"] == "tbar" and obj["lift"]["masts-count"] == 4
+            if name == "Vaivén top":
+                assert -133 < base[0] < -129 and obj["id"] == "chairlift"
+                assert surface(base[0]+15, base[2])[1] > 0.5, "Vaivén too far from east edge"
+            # MapSpawnPoint.cs draws the two ski bottoms at local y=-0.95.
+            pitch = math.radians(sp["rotation-x"])
+            assert abs(math.remainder(sp["rotation-z"], 360)) < 0.01
+            gaps = []
+            for dx in (-0.185, -0.035, 0.035, 0.185):
+                for dz in np.linspace(-0.8, 1.0, 10):
+                    along = dz*math.cos(pitch) - 0.95*math.sin(pitch)
+                    h, a = surface(*([x, z] + along*forward + dx*side))
+                    assert a < 0.01
+                    gaps.append(y - 0.95*math.cos(pitch) - dz*math.sin(pitch) - h)
+            assert -0.02 < min(gaps) < 0.02 and max(gaps) < 0.04, f"{name}: ski clearance {min(gaps)}..{max(gaps)}"
+            print(f"  {name}: a {np.linalg.norm(delta):.1f} m de estación, esquís {min(gaps)*100:.1f}–{max(gaps)*100:.1f} cm")
+        else:
+            assert clearance >= 18, f"{name} run-out too close to lift: {clearance:.1f} m"
+            assert 1.08 <= y-ground <= 1.5, f"{name} height = {y-ground:.2f} m"
         for metre in range(26):
             p = [x, z] + metre*forward
             for offset in (-2, 0, 2):
                 h, powder = surface(*(p + offset*side))
                 assert powder <= 0.01, f"{name} powder at {metre} m"
                 if offset == 0 and metre:
-                    assert h < ground, f"{name} faces uphill"
+                    gliding = station_exits and np.linalg.norm(xyz(sp, "velocity")) > 0
+                    assert h < ground + (0.02 if gliding else 0), f"{name} faces uphill"
         drop = ground - surface(*launch.coords[-1])[0]
         assert drop > 1, f"{name} flat run-out"
         print(f"  {name}: altura +{y-ground:.2f} m, separación {clearance:.1f} m, bajada {drop:.1f} m en 25 m")
@@ -166,7 +200,9 @@ def main(path: Path):
               f"custom={ch['custom-objects-count']} trees={ch['tree-prototypes-count']} repeats={ch['repeats']}")
         assert ch["snow-mask-4channel"]
         heights = ch["position-y"] + arr.astype(float) * (ch["size-y"]/65535)
-        check_placements(ch, heights, alpha, d["spawnpoints"], d["id"] == "valle-nevado-prado-12")
+        station_exits = d["id"] == "valle-nevado-prado-13"
+        check_placements(ch, heights, alpha, d["spawnpoints"],
+                         station_exits or d["id"] == "valle-nevado-prado-12", station_exits)
     print("OK")
 
 

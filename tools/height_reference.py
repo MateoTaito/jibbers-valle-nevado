@@ -27,11 +27,11 @@ def apply_reference(terrain, lifts, settings, resources):
     legend = np.asarray(Image.open(resources / settings["legend"]).convert("RGB"))
     if image.shape[:2] != (527, 415) or legend.shape[:2] != (419, 51):
         raise ValueError("Re-register the new height image and legend before using them")
-    stations = {lift.name: lift.stations for lift in lifts}
+    stations = {lift.name: (lift.survey.coords[0], lift.survey.coords[-1]) for lift in lifts}
     world, pixels = [], []
     for name, ends in settings["stations_px"].items():
         for station, uv in zip(stations[name], ends, strict=True):
-            world.append([station.x, station.y, 1])
+            world.append([*station, 1])
             pixels.append(uv)
     matrix = np.linalg.lstsq(world, pixels, rcond=None)[0]
     error = np.linalg.norm(world @ matrix - pixels, axis=1)

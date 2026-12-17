@@ -12,10 +12,11 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
+import shapely
 from PIL import Image, ImageDraw, ImageFont
 from pyproj import Transformer
 from rasterio.warp import Resampling, reproject
-from scipy.ndimage import distance_transform_edt, gaussian_filter
+from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
 
 from sector import Terrain, make_lift, select_routes, shape_snow, spawn_on_piste, vector
 from height_reference import apply_reference
@@ -43,7 +44,7 @@ def texture_data(arr: np.ndarray) -> dict:
 def load_config(path):
     cfg = json.loads(path.read_text())
     if "base_config" in cfg:
-        base = json.loads((path.parent / cfg["base_config"]).read_text())
+        base = load_config(path.parent / cfg["base_config"])
         for key in ("sector", "map"):
             base[key].update(cfg[key])
         cfg = base
@@ -110,6 +111,22 @@ def resize(grid, size):
     return np.asarray(Image.fromarray(grid).resize((size, size), Image.Resampling.BILINEAR))
 
 
+def crossfall_degrees(terrain, line, width):
+    """Measure the transverse grade over the inner 64% of a piste, every metre."""
+    distances = np.arange(2, line.length-2, 1.0)
+    centres = shapely.get_coordinates(line.interpolate(distances))
+    tangent = (shapely.get_coordinates(line.interpolate(distances+2)) -
+               shapely.get_coordinates(line.interpolate(distances-2)))
+    right = tangent[:, ::-1] * [1, -1] / np.linalg.norm(tangent, axis=1)[:, None]
+    half = 0.32*width
+
+    def sample(offset):
+        x, z = (centres + offset*right).T
+        return map_coordinates(terrain.h, [(z-terrain.zmin)/terrain.dz, (x-terrain.xmin)/terrain.dx], order=1)
+
+    return np.degrees(np.arctan(np.abs(sample(half)-sample(-half))/(2*half)))
+
+
 def snow_masks(terrain, powder, mask_w, flow_w):
     # Texture samples are at cell centres, between the four R16 vertices.
     def centres(field, size):
@@ -153,7 +170,7 @@ def make_map(cfg, terrain, base_y, size_y, raw, snow, flow, objects, spawns):
     }
 
 
-def preview(path, terrain, snow, pistes, records, lifts, spawns, size):
+def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_exits=False):
     """North-up relief, including actual spawn positions and headings."""
     h = resize(terrain.h, size)
     sx = (size-1) / (terrain.dx * (terrain.h.shape[1]-1))
@@ -202,10 +219,21 @@ def preview(path, terrain, snow, pistes, records, lifts, spawns, size):
         w = text.getlength(name)/2 + 7
         draw.rounded_rectangle((x-w, y-12, x+w, y+12), 5, colors[record["difficulty"]])
         draw.text((x, y-1), name, "white", text, anchor="mm")
+    offsets = {"Prado": (-27, -19), "Vaivén": (26, 21), "Candonga": (-27, -13),
+               "Bajo Cero": (19, -25), "Carrusel": (-28, 18), "Telecuerda": (9, -30),
+               "Baby": (21, -22)}
     for i, sp in enumerate(spawns, 1):
         x, y = px(sp["position-x"], sp["position-z"])
         yaw = math.radians(sp["rotation-y"])
-        draw.line((x, y, x + 20*math.sin(yaw), y - 20*math.cos(yaw)), ink, 4)
+        if station_exits:
+            # Mark the exact spawn separately so its number does not hide the terminal.
+            dx, dy = offsets[lifts[i-1].name]
+            draw.line((x, y, x+dx, y+dy), ink, 1)
+            draw.line((x, y, x + 12*math.sin(yaw), y - 12*math.cos(yaw)), ink, 2)
+            draw.circle((x, y), radius=3, fill="#ffda62", outline=ink)
+            x, y = x+dx, y+dy
+        else:
+            draw.line((x, y, x + 20*math.sin(yaw), y - 20*math.cos(yaw)), ink, 4)
         draw.circle((x, y), radius=10, fill="#ffda62", outline=ink, width=2)
         draw.text((x, y), str(i), ink, font(12), anchor="mm")
     draw.text((42, 38), "Valle Nevado", ink, font(37))
@@ -260,7 +288,8 @@ def main():
     r16 = np.rint(normalized * 65535).astype("<u2")
     # Anchor everything to the actual encoded surface, after all terrain edits.
     terrain.h = base_y + r16.astype(np.float32) * (size_y / 65535)
-    for (line, _), record in zip(pistes, records):
+    crossfalls = []
+    for (line, width), record in zip(pistes, records):
         points = line.interpolate(np.linspace(0, line.length, math.ceil(line.length) + 1))
         profile = np.array([terrain.height(p.x, p.y) for p in points])
         rise = float(np.max(profile - np.minimum.accumulate(profile)))
@@ -268,6 +297,10 @@ def main():
         record["max_uphill_m"] = round(rise, 2)
         if rise > 0.5:
             raise ValueError(f"{record['name']} ({record['id']}) climbs {rise:.2f} m")
+        if "crossfall_reduction" in sector:
+            angles = crossfall_degrees(terrain, line, width)
+            crossfalls.append(angles)
+            record["crossfall_p90_deg"] = round(float(np.percentile(angles, 90)), 2)
     snow, flow = snow_masks(terrain, powder, sector["mask_resolution"], sector["flow_resolution"])
     objects, lift_records = zip(*(make_lift(terrain, sector, lift) for lift in lifts))
     spawns = [spawn_on_piste(terrain, sector, l.name, *starts[l.name]) for l in lifts]
@@ -305,10 +338,24 @@ def main():
             info["credits"]["dem"] = "TessaDEM (https://tessadem.com/, ODbL 1.0)"
     if "height_reference" in sector:
         info["terrain"]["height_reference"] = registration
+    if crossfalls:
+        values = np.concatenate(crossfalls)
+        info["terrain"]["crossfall"] = {
+            "width_fraction": 0.64, "sample_interval_m": 1, "samples": len(values),
+            "median_deg": round(float(np.median(values)), 2),
+            "p90_deg": round(float(np.percentile(values, 90)), 2),
+        }
+        if np.percentile(values, 90) > 4:
+            raise ValueError("Excessive crossfall on the groomed runs")
+    if "station_exits" in sector:
+        for lift, sp in zip(lift_records, spawns):
+            lift["exit_distance_m"] = round(math.hypot(lift["top"][0]-sp["position-x"],
+                                                       lift["top"][2]-sp["position-z"]), 2)
     # Each variant owns its preview and manifest as well as its map.
     out = args.out_dir or ROOT / "output" / cfg["map"].get("output_subdir", "")
     out.mkdir(parents=True, exist_ok=True)
-    preview(out / "preview.png", terrain, snow, pistes, records, lifts, spawns, sector["preview_resolution"])
+    preview(out / "preview.png", terrain, snow, pistes, records, lifts, spawns,
+            sector["preview_resolution"], "station_exits" in sector)
     (out / "base_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     path = out / f"{data['id']}.jbrmap"
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

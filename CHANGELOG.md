@@ -2,8 +2,15 @@
 
 Cambios del mapa y del proyecto. Las versiones del mapa siguen el campo
 `mod_version` alcanzado por la salida en `output/` (`tools/config.json` =
-1.1; `tools/prado12.json` = 1.2). La versión de formato
+1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3). La versión de formato
 (`version: 0.5` de Jibbers Map Tools) es independiente.
+
+## 1.3 — 2026-12-17
+
+- Nivelación transversal en los 15 tramos; perfiles comparados en `output/prado-1.3/cortes.png`.
+- Salidas al lado de las siete estaciones superiores, ajustadas a la altura de los esquís.
+- Telecuerda convertida a arrastre con anclas en T y cuatro torres. Vaivén se desplaza al borde derecho de Cuando en su extremo inferior.
+- Mapa y escena independientes con ID `valle-nevado-prado-13`. Las bases 1.1 y 1.2 se regeneran con los mismos SHA-256.
 
 ## 1.2 — 2026-12-17
 

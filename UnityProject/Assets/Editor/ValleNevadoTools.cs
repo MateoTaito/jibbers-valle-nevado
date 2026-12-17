@@ -15,6 +15,7 @@ namespace ValleNevado.EditorTools
     {
         public const string DefaultMapId = "valle-nevado-prado";
         const string Prado12Id = "valle-nevado-prado-12";
+        const string Prado13Id = "valle-nevado-prado-13";
         const string GeneratedDir = "Assets/ValleNevado/Generated";
 
         [MenuItem("Jibbers/Valle Nevado/Importar base (valle-nevado-prado)")]
@@ -32,10 +33,18 @@ namespace ValleNevado.EditorTools
                 ImportBase(Prado12Id);
         }
 
+        [MenuItem("Jibbers/Valle Nevado/Importar Prado 1.3")]
+        public static void ImportPrado13Menu()
+        {
+            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                ImportBase(Prado13Id);
+        }
+
         // Entry point for batchmode:
         // Unity -batchmode -projectPath ... -executeMethod ValleNevado.EditorTools.ValleNevadoTools.ImportBaseBatch -quit
         public static void ImportBaseBatch() => ImportAndCheck(DefaultMapId);
         public static void ImportPrado12Batch() => ImportAndCheck(Prado12Id);
+        public static void ImportPrado13Batch() => ImportAndCheck(Prado13Id);
 
         static void ImportAndCheck(string mapId)
         {
@@ -44,7 +53,7 @@ namespace ValleNevado.EditorTools
             // overrides or the texture references were lost on save.
             EditorSceneManager.OpenScene($"Assets/Scenes/{mapId}_base.unity");
             var exporter = Object.FindFirstObjectByType<MapExporter>();
-            CheckGeometry(exporter, mapId == Prado12Id);
+            CheckGeometry(exporter, mapId);
             string checkDir = System.Environment.GetEnvironmentVariable("VN_CHECK_EXPORT_DIR");
             if (!string.IsNullOrEmpty(checkDir))
             {
@@ -55,8 +64,10 @@ namespace ValleNevado.EditorTools
             EditorApplication.Exit(0);
         }
 
-        static void CheckGeometry(MapExporter exporter, bool prado12)
+        static void CheckGeometry(MapExporter exporter, string mapId)
         {
+            bool revised = mapId == Prado12Id || mapId == Prado13Id;
+            bool stationExits = mapId == Prado13Id;
             var chunk = exporter.chunks[0];
             var terrain = chunk.terrain;
             var data = terrain.terrainData;
@@ -66,7 +77,8 @@ namespace ValleNevado.EditorTools
             if (!mask || !chunk.snowMask2 || material.GetTexture("_SnowMask") != mask ||
                 material.GetTexture("_SnowMask2") != chunk.snowMask2)
                 throw new InvalidDataException("Faltan las máscaras de nieve en la escena guardada.");
-            if (terrain.GetComponent<TerrainCollider>()?.terrainData != data)
+            var terrainCollider = terrain.GetComponent<TerrainCollider>();
+            if (terrainCollider?.terrainData != data)
                 throw new InvalidDataException("El collider no usa el relieve de la escena.");
             float powderMax = material.GetFloat("_PowderMaxHeight");
             float Clearance(Vector3 p)
@@ -95,9 +107,17 @@ namespace ValleNevado.EditorTools
                 for (float d = 0; d < loop.LoopLength; d += 0.5f)
                     gap = Mathf.Min(gap, Clearance(LiftGeometry.SamplePoint(loop, d)));
                 Debug.Log($"[ValleNevado] {obj.id} {lift.transform.position}: {masts.Length} torres, mínimo cable-nieve {gap:F2} m.");
-                if (gap < (prado12 && obj.id == "ropetow" ? 1.05f : 0.5f))
+                if (gap < (revised && obj.id == "ropetow" ? 1.05f : 0.5f))
                     throw new InvalidDataException($"Cable demasiado bajo en {obj.id}.");
-                if (prado12 && obj.id == "gondola")
+                if (stationExits && obj.id == "tbar")
+                {
+                    float spacing = LiftGeometry.GetFloat(obj.parameters, "spacing", 0);
+                    float extension = LiftGeometry.GetFloat(obj.parameters, "extension", 0);
+                    if (masts.Length == 0 || gap < 2.5f || spacing <= 0 || extension <= 0)
+                        throw new InvalidDataException("Arrastre sin anclas configuradas o cable demasiado bajo.");
+                    Debug.Log($"[ValleNevado] Anclas T: separación {spacing:F1} m, extensión {extension:F1} m.");
+                }
+                if (revised && obj.id == "gondola")
                 {
                     // Check the entire 28 × 40 m pads in each terminal's local frame.
                     foreach (var station in new[] {lift.baseStation.transform, lift.topStation.transform})
@@ -116,8 +136,28 @@ namespace ValleNevado.EditorTools
                     }
                 }
             }
+            Physics.SyncTransforms();
             foreach (var spawn in spawns)
             {
+                if (stationExits)
+                {
+                    // Measure the soles in the same local frame as MapSpawnPoint.OnDrawGizmos.
+                    float min = float.PositiveInfinity, max = float.NegativeInfinity;
+                    foreach (float x in new[] {-0.185f, -0.035f, 0.035f, 0.185f})
+                        for (int j = -4; j <= 5; j++)
+                        {
+                            Vector3 p = spawn.transform.TransformPoint(x, -0.95f, j*0.2f);
+                            var ray = new Ray(p + Vector3.up, Vector3.down);
+                            if (!terrainCollider.Raycast(ray, out var hit, 2f))
+                                throw new InvalidDataException("Sin terreno bajo " + spawn.name);
+                            min = Mathf.Min(min, p.y-hit.point.y);
+                            max = Mathf.Max(max, p.y-hit.point.y);
+                        }
+                    Debug.Log($"[ValleNevado] {spawn.name}: suelas a {min*100:F1}–{max*100:F1} cm del collider.");
+                    if (min < -0.015f || min > 0.015f || max > 0.03f)
+                        throw new InvalidDataException("Esquís fuera de la superficie: " + spawn.name);
+                    continue;
+                }
                 float gap = Clearance(spawn.transform.position);
                 Debug.Log($"[ValleNevado] {spawn.name}: +{gap:F2} m.");
                 if (gap < 1.05f || gap > 1.5f)
