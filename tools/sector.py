@@ -88,7 +88,8 @@ def select_routes(ways, project, sector, terrain):
     types = {"chair_lift": "chairlift", "gondola": "gondola", "platter": "tbar", "rope_tow": "ropetow"}
     lifts = []
     for name in sector["include_lifts"]:
-        w = aerialways[name]
+        edit = sector.get("lift_edits", {}).get(name, {})
+        w = aerialways[edit.get("source", name)]
         aerialway = w["tags"]["aerialway"]
         kind = types[aerialway]
         pts = points(w)
@@ -97,10 +98,9 @@ def select_routes(ways, project, sector, terrain):
         # Keep the original surveyed endpoints as control points for the DTM,
         # even when the entrance in the skiable map moves to the piste edge.
         survey = LineString(pts)
-        edit = sector.get("lift_edits", {}).get(name, {})
         kind = edit.get("kind", kind)
-        if "base_xz" in edit:
-            pts = [edit["base_xz"], pts[-1]]
+        if "base_xz" in edit or "top_xz" in edit:
+            pts = [edit.get("base_xz", pts[0]), edit.get("top_xz", pts[-1])]
         # Rope tows have no mast template in Map Tools. Their cable goes straight across.
         line = LineString([pts[0], pts[-1]] if kind == "ropetow" else pts)
         if not terrain.bounds.contains(line.buffer(sector["station_clear_radius_m"])):
@@ -290,6 +290,8 @@ def shape_snow(terrain, sector, pistes, lifts):
     base_levels = {lift.name: terrain.height(*lift.line.coords[0])-cut for lift in lifts}
     exits = [(LineString(spec["path_xz"]), spec["width_m"])
              for spec in sector.get("station_exits", {}).values()]
+    if "prado_link_xz" in sector:
+        exits.append((LineString(sector["prado_link_xz"]), 13))
     if "crossfall_reduction" in sector:
         bench_pistes(terrain, pistes + exits, sector["crossfall_reduction"])
     else:
@@ -305,6 +307,11 @@ def shape_snow(terrain, sector, pistes, lifts):
     if exclusions:
         clearings = [shapely.union_all(clearings).difference(shapely.union_all(exclusions))]
     clearings.extend(line.buffer(width/2) for line, width in exits)
+    if "snowpark" in sector:
+        from snowpark import grade_park
+        park_runs = [run for spec, run in zip(sector["pistes"], pistes)
+                     if spec["id"] in (294739796, 696789835)]
+        clearings.append(grade_park(terrain, sector["snowpark"], park_runs))
     # Keep the tow lane and terminals usable even next to a powder exclusion.
     for lift in lifts:
         narrow_tow = lift.kind == "tbar" and "tbar_lane_half_width_m" in sector
@@ -349,7 +356,7 @@ def shape_snow(terrain, sector, pistes, lifts):
                 h += (1 - smoothstep((dist-2)/blend)) * (level + bank - h)
                 continue
             radius = 6 if lift.kind == "tbar" and i == 1 else 11
-            if lift.name == "Telecuerda" and lift.kind == "tbar":
+            if lift.kind == "tbar" and lift.name in ("Telecuerda", "Carrusel"):
                 radius = 4.8
             region, x, z = terrain.patch(station, radius * 2.5)
             dist = np.hypot(x - station.x, z - station.y)
@@ -361,7 +368,8 @@ def shape_snow(terrain, sector, pistes, lifts):
                 if exits:
                     level = base_levels[lift.name]
                 level -= 0.9
-            if lift.name == "Candonga" and i == 1 and "tbar_lane_half_width_m" in sector:
+            if (lift.name == "Candonga" and i == 1 and "tbar_lane_half_width_m" in sector
+                    and "top_xz" not in sector.get("lift_edits", {}).get(lift.name, {})):
                 level -= 1.1
             h += weight * (level - h)
             if lift.name == "Candonga" and i == 0 and "tbar_lane_half_width_m" in sector:
@@ -453,7 +461,7 @@ def spawn_on_piste(terrain, sector, name, line, distance):
         # The SDK's ski soles are 0.95 m below the body pivot. Fit the
         # lowest point of both skis against the quantised surface.
         roll = 0.0  # MapExporter serializes the forward direction only.
-        speed = sector["station_exits"][name].get("glide_mps", 0)
+        speed = sector["station_exits"].get(name, {}).get("glide_mps", 0)
         y = -math.inf
         for lateral in (-0.185, 0.185):
             for longitudinal in np.linspace(-0.8, 1.0, 10):
@@ -465,7 +473,7 @@ def spawn_on_piste(terrain, sector, name, line, distance):
         y = h(x, z) + sector["spawn_height_offset_m"] * math.sqrt(1 + gx*gx + gz*gz)
     velocity = vector("velocity", speed*math.sin(yaw), 0, speed*math.cos(yaw)) if speed else vector("velocity", 0, 0, 0)
     return {
-        "name": f"{name} top", **vector("position", x, y, z),
+        "name": name if name == "Snowpark" else f"{name} top", **vector("position", x, y, z),
         **vector("rotation", math.degrees(pitch), math.degrees(yaw) % 360, math.degrees(roll)),
         **velocity,
     }

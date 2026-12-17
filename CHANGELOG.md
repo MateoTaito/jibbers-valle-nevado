@@ -2,8 +2,15 @@
 
 Cambios del mapa y del proyecto. Las versiones del mapa siguen el campo
 `mod_version` alcanzado por la salida en `output/` (`tools/config.json` =
-1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3). La versión de formato
+1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3; `tools/prado14.json` = 1.4). La versión de formato
 (`version: 0.5` de Jibbers Map Tools) es independiente.
+
+## 1.4 — 2026-12-17
+
+- Carrusel conserva solo el arrastre con anclas. Candonga se prolonga 104,5 m en planta, hasta casi la cota de la góndola.
+- Prado top: ajuste de Cuando, conexión hacia Tap y recuperación de nieve profunda en la zona roja del croquis.
+- Snowpark con salida propia, cinco saltos esculpidos y catorce tipos de riel. Seis remontes y siete puntos de aparición en total.
+- Mapa y escena `valle-nevado-prado-14` validados tras reabrir y reexportar en Unity. Comprobados perfiles de salto, recepciones, rieles y salidas.
 
 ## 1.3 — 2026-12-17
 

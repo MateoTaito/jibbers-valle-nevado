@@ -1,0 +1,68 @@
+{
+  "base_config": "prado13.json",
+  "map": {
+    "id": "valle-nevado-prado-14",
+    "name": "Valle Nevado - Prado 1.4",
+    "output_subdir": "prado-1.4",
+    "mod_version": "1.4"
+  },
+  "sector": {
+    "reference": ["resources/Correction_references_0.png", "resources/Correction_Prado_top.png", "resources/Correction_snowpark.png"],
+    "include_lifts": ["Prado", "Vaivén", "Candonga", "Bajo Cero", "Carrusel", "Baby"],
+    "lift_edits": {
+      "Vaivén": {"base_xz": [-131, -109.5], "base_clear_radius_m": 10.5},
+      "Candonga": {"top_xz": [-230, 566]},
+      "Carrusel": {"source": "Telecuerda", "kind": "tbar", "parameters": {"speed": 2.5}}
+    },
+    "station_exits": {
+      "Prado": {"path_xz": [[-298.5,148],[-277,144],[-260,140]], "width_m": 12},
+      "Vaivén": {"path_xz": [[79,-24.5],[58,-29],[53,-15]], "width_m": 12},
+      "Candonga": {"path_xz": [[-238,563],[-264,552],[-284,534]], "width_m": 10},
+      "Bajo Cero": {"path_xz": [[-195,584],[-172,568],[-161,546]], "width_m": 12, "glide_mps": 3.5},
+      "Carrusel": {"path_xz": [[-165.5,-86],[-188,-102],[-199,-143]], "width_m": 10},
+      "Baby": {"path_xz": [[221,33],[202,13],[180,-4]], "width_m": 12}
+    },
+    "route_edits": {
+      "294739787": {
+        "replace": {"22": [-178,452], "23": [-179,376], "24": [-184,356], "25": [-184,232], "26": [-213,204], "27": [-248,175], "28": [-272,145]}
+      }
+    },
+    "groomed_areas_xz": {
+      "Enlace a Tap": [[-335,221],[-316,237],[-286,241],[-274,236],[-273,224],[-285,185],[-290,163],[-311,161],[-302,179],[-298,194],[-301,205],[-314,214],[-327,214]],
+      "Prado a Cuando": [[-287,155],[-268,181],[-244,199],[-216,225],[-202,236],[-182,218],[-200,195],[-216,180],[-244,157],[-260,148],[-269,144]],
+      "Salida Snowpark": [[-259,586],[-241,581],[-240,566],[-289,543],[-311,551],[-310,565]]
+    },
+    "powder_areas_xz": {
+      "Prado superior": [[-316,242],[-296,256],[-261,260],[-221,246],[-199,239],[-216,226],[-228,211],[-268,179],[-287,162],[-291,163],[-275,225],[-276,235],[-286,238],[-304,237]]
+    },
+    "prado_link_xz": [[-299,155],[-294,180],[-286,208],[-284,224],[-293,230],[-312,229],[-331,232]],
+    "snowpark": {
+      "spawn_xz": [-250,576],
+      "aim_xz": [-271,571],
+      "grade_area_xz": [[-250,582],[-311,565],[-350,541],[-372,512],[-396,449],[-397,400],[-386,344],[-356,335],[-337,359],[-327,404],[-309,455],[-286,503],[-276,533],[-246,565]],
+      "jumps": [
+        {"lip_xz": [-358.3,517.4], "yaw": 191},
+        {"lip_xz": [-318.5,494.9], "yaw": 207},
+        {"lip_xz": [-377.5,455.2], "yaw": 189},
+        {"lip_xz": [-339.6,442], "yaw": 221},
+        {"lip_xz": [-352,400], "yaw": 163}
+      ],
+      "rails": [
+        {"id": "rail_short",          "xz": [-297.5,564.6], "yaw": 256.5, "scale": 0.90},
+        {"id": "shotgun_short",       "xz": [-327.4,540.1], "yaw": 198, "scale": 0.80},
+        {"id": "s_rail",              "xz": [-286.4,526.4], "yaw": 193, "scale": 0.85},
+        {"id": "rail_long2",          "xz": [-322,525.6],   "yaw": 190, "scale": 0.82},
+        {"id": "street_rail_short",   "xz": [-344.4,503],   "yaw": 191, "scale": 0.85},
+        {"id": "wave_rail_3",         "xz": [-339,485.9],   "yaw": 188, "scale": 0.78},
+        {"id": "up_down_rail",        "xz": [-354.8,474.3], "yaw": 196, "scale": 1.0},
+        {"id": "nipple_rail",         "xz": [-349,457.1],   "yaw": 188, "scale": 0.70},
+        {"id": "flat_down_flat_rail", "xz": [-328,455.4],   "yaw": 221, "scale": 1.10},
+        {"id": "tube",                "xz": [-365.7,443.9], "yaw": 190, "scale": 0.72},
+        {"id": "whaletail_rail",      "xz": [-340.4,425.6], "yaw": 184, "scale": 0.95},
+        {"id": "street_rainbow_rail", "xz": [-363,429],     "yaw": 189, "scale": 0.78},
+        {"id": "bike_rack_rail",      "xz": [-372.4,417],   "yaw": 192, "scale": 0.53},
+        {"id": "c_rail_wide",         "xz": [-362.5,360.8], "yaw": 214, "scale": 1.94}
+      ]
+    }
+  }
+}

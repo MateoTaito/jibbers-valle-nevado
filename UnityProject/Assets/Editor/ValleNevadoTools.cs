@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEditor;
@@ -16,6 +17,7 @@ namespace ValleNevado.EditorTools
         public const string DefaultMapId = "valle-nevado-prado";
         const string Prado12Id = "valle-nevado-prado-12";
         const string Prado13Id = "valle-nevado-prado-13";
+        const string Prado14Id = "valle-nevado-prado-14";
         const string GeneratedDir = "Assets/ValleNevado/Generated";
 
         [MenuItem("Jibbers/Valle Nevado/Importar base (valle-nevado-prado)")]
@@ -40,11 +42,19 @@ namespace ValleNevado.EditorTools
                 ImportBase(Prado13Id);
         }
 
+        [MenuItem("Jibbers/Valle Nevado/Importar Prado 1.4")]
+        public static void ImportPrado14Menu()
+        {
+            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                ImportBase(Prado14Id);
+        }
+
         // Entry point for batchmode:
         // Unity -batchmode -projectPath ... -executeMethod ValleNevado.EditorTools.ValleNevadoTools.ImportBaseBatch -quit
         public static void ImportBaseBatch() => ImportAndCheck(DefaultMapId);
         public static void ImportPrado12Batch() => ImportAndCheck(Prado12Id);
         public static void ImportPrado13Batch() => ImportAndCheck(Prado13Id);
+        public static void ImportPrado14Batch() => ImportAndCheck(Prado14Id);
 
         static void ImportAndCheck(string mapId)
         {
@@ -66,8 +76,9 @@ namespace ValleNevado.EditorTools
 
         static void CheckGeometry(MapExporter exporter, string mapId)
         {
-            bool revised = mapId == Prado12Id || mapId == Prado13Id;
-            bool stationExits = mapId == Prado13Id;
+            bool park = mapId == Prado14Id;
+            bool stationExits = mapId == Prado13Id || park;
+            bool revised = mapId == Prado12Id || stationExits;
             var chunk = exporter.chunks[0];
             var terrain = chunk.terrain;
             var data = terrain.terrainData;
@@ -91,8 +102,34 @@ namespace ValleNevado.EditorTools
 
             var lifts = exporter.GetComponentsInChildren<LiftSetup>();
             var spawns = exporter.GetComponentsInChildren<MapSpawnPoint>();
-            if (lifts.Length != 7 || lifts.Length != spawns.Length)
+            if (lifts.Length != (park ? 6 : 7) || spawns.Length != 7)
                 throw new InvalidDataException("Faltan andariveles o puntos de salida.");
+            if (park)
+            {
+                var rails = new HashSet<string>();
+                foreach (var obj in exporter.GetComponentsInChildren<MapObject>())
+                {
+                    if (obj.GetComponent<LiftSetup>()) continue;
+                    if (!rails.Add(obj.id))
+                        throw new InvalidDataException("Riel repetido: " + obj.id);
+                    // Check the actual catalogue support and top after reopening:
+                    // different rail families have very different pivot offsets.
+                    float min = float.PositiveInfinity, max = float.NegativeInfinity;
+                    foreach (var mesh in obj.GetComponentsInChildren<MeshFilter>())
+                        foreach (var vertex in mesh.sharedMesh.vertices)
+                        {
+                            float gap = Clearance(mesh.transform.TransformPoint(vertex));
+                            min = Mathf.Min(min, gap);
+                            max = Mathf.Max(max, gap);
+                        }
+                    Debug.Log($"[ValleNevado] {obj.id}: base {min:F2} m, extremo superior {max:F2} m sobre nieve.");
+                    if (min > 0.02f || max < 0.25f || max > 2f)
+                        throw new InvalidDataException("Revisar el apoyo del riel: " + obj.id);
+                }
+                if (rails.Count != 14 || !rails.Contains("c_rail_wide") ||
+                    !System.Array.Exists(spawns, spawn => spawn.name == "Snowpark"))
+                    throw new InvalidDataException("Snowpark incompleto.");
+            }
             foreach (var lift in lifts)
             {
                 lift.Rebuild();
@@ -213,9 +250,11 @@ namespace ValleNevado.EditorTools
             }
 
             foreach (var lift in root.GetComponentsInChildren<LiftSetup>())
-            {
                 PrefabUtility.RecordPrefabInstancePropertyModifications(lift);
-                PrefabUtility.RecordPrefabInstancePropertyModifications(lift.GetComponent<MapObject>());
+            foreach (var obj in root.GetComponentsInChildren<MapObject>())
+            {
+                PrefabUtility.RecordPrefabInstancePropertyModifications(obj.transform);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(obj);
             }
             PersistImportedAssets(root, mapId);
 

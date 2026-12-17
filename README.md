@@ -9,9 +9,10 @@ Este proyecto genera una **base jugable y editable** del sector **Prado / Vaivé
 
 ## Estado actual
 
+- **Prado 1.4:** [mapa](output/prado-1.4/valle-nevado-prado-14.jbrmap) · [vista general](output/prado-1.4/preview.png) · [Prado top antes y después](output/prado-1.4/prado-top.png) · [plano del snowpark](output/prado-1.4/snowpark.png) · [datos de generación](output/prado-1.4/base_info.json).
 - **Prado 1.3:** [mapa](output/prado-1.3/valle-nevado-prado-13.jbrmap) · [vista general](output/prado-1.3/preview.png) · [cortes transversales](output/prado-1.3/cortes.png) · [datos de generación](output/prado-1.3/base_info.json).
 - **Prado 1.2:** [mapa](output/prado-1.2/valle-nevado-prado-12.jbrmap) · [vista general](output/prado-1.2/preview.png) · [comparación con 1.1](output/prado-1.2/comparacion.png) · [datos de generación](output/prado-1.2/base_info.json).
-- **Base 1.1:** `output/valle-nevado-prado.jbrmap`. Las tres versiones usan formato 0.5 y se pueden instalar juntas en `~/.config/Jibbers/Maps/`.
+- **Base 1.1:** `output/valle-nevado-prado.jbrmap`. Las cuatro versiones usan formato 0.5 y se pueden instalar juntas en `~/.config/Jibbers/Maps/`.
 - **Proyecto Unity listo:** `UnityProject/` (URP + `fun.jibbers.map-tools` + script de importación).
 - **Editor Unity instalado:** `~/Unity/Hub/Editor/6000.3.12f1/Editor/Unity` (`6000.3.12f1`, la misma versión que reporta Jibbers).
 - **Unity Hub (Flatpak):** `com.unity.UnityHub`.
@@ -20,6 +21,22 @@ Este proyecto genera una **base jugable y editable** del sector **Prado / Vaivé
 - **Repositorio:** público en GitHub — <https://github.com/MateoTaito/jibbers-valle-nevado> (primera publicación: 2026-12-17). Se versiona el código, el proyecto Unity, la salida 1.1 y los datos procesados; las entradas locales grandes o descargables quedan fuera de git (qué incluye y cómo reobtenerlas: sección «Repositorio» más abajo). Historial de versiones en [`CHANGELOG.md`](CHANGELOG.md).
 
 La escena importada está en `UnityProject/Assets/Scenes/valle-nevado-prado_base.unity`. Los respaldos de la versión inicial y de la corrección a la 1.1, con herramientas, salidas y assets de Unity, están en `backups/antes-correccion-prado-1.0.tar.gz` y `backups/antes-correccion-prado-1.1.tar.gz` (locales, no versionados en git).
+
+### Probar Prado 1.4
+
+En **Valle Nevado - Prado 1.4**, selecciona **Snowpark** (salida 7) para entrar al parque entre Tap I y Tap II. La flecha verde de `resources/Correction_snowpark.png` determina la dirección de salida. Los cinco saltos medianos tienen rampa, meseta y recepción esculpidas en el terreno. Los 14 rieles usan modelos distintos del catálogo de Jibbers, incluido el último en C. `tools/snowpark.py` ajusta el apoyo y la orientación según los ejes y pivotes de cada modelo.
+
+- **Prado top:** dos ramales pisados y una cuña de nieve profunda entre ellos, según `resources/Correction_Prado_top.png`.
+- **Carrusel:** queda el trazado con anclas (antes llamado Telecuerda), con cuatro torres y una sola salida. **Candonga:** 335,8 m de recorrido en planta y diez torres. La nieve de su llegada queda 1,28 m por debajo de la plataforma superior de Bajo Cero.
+- **Góndola:** Map Tools 0.5 exporta la trayectoria, la transformación y los parámetros de circulación. La posición del pasajero en la cabina no figura en los datos del mapa.
+
+```bash
+.venv/bin/python tools/build_base.py --config tools/prado14.json
+.venv/bin/python tools/validate_jbrmap.py output/prado-1.4/valle-nevado-prado-14.jbrmap
+install -Dm644 output/prado-1.4/valle-nevado-prado-14.jbrmap ~/.config/Jibbers/Maps/valle-nevado-prado-14.jbrmap
+```
+
+Escena: `UnityProject/Assets/Scenes/valle-nevado-prado-14_base.unity`. Reimportación: **Jibbers → Valle Nevado → Importar Prado 1.4** o `ImportPrado14Batch`. Se comprobó el guardado, la reapertura y la reexportación en Unity. Falta probar en Jibbers las velocidades de entrada, el deslizamiento y los aterrizajes.
 
 ### Probar Prado 1.3
 
@@ -146,7 +163,7 @@ Los datos ya están descargados y el extracto OSM procesado:
 - `data/raw/Copernicus_DSM_COG_10_S34_00_W071_00_DEM.tif` — DEM (40 MB)
 - `data/raw/chile-latest.osm.pbf` — extracto Geofabrik Chile (338 MB)
 - `data/processed/osm_valle_nevado.json` — pistas/remontes ya filtrados al bbox amplio de Valle Nevado
-- `data/raw/gem15-prado.tif` — DTM GEM-15 (15 m) para 1.2 y 1.3; es una entrada **local** (no versionada), ver «Repositorio».
+- `data/raw/gem15-prado.tif` — DTM GEM-15 (15 m) desde la 1.2; es una entrada **local** (no versionada), ver «Repositorio».
 
 Para reconstruir el `.jbrmap` **1.1** y copiarlo a Jibbers:
 
@@ -224,7 +241,7 @@ Cómo reobtener las entradas locales de `data/raw/`:
 
 - **DEM Copernicus GLO-30:** tile `Copernicus_DSM_COG_10_S34_00_W071_00_DEM.tif` (nombre exacto que espera `tools/build_base.py`); descarga pública de Copernicus DEM.
 - **Extracto OSM:** `chile-latest.osm.pbf` de Geofabrik; `tools/extract_osm.py` regenera `data/processed/osm_valle_nevado.json` (si cambia el extracto, revisar IDs e índices de vértice de la selección, como se indica más abajo).
-- **DTM GEM-15 (1.2 y 1.3):** ventana de 174 × 174 px a 15 m en EPSG:32719 (E 382395–385005, N 6307650–6310260) del ítem `gem-15_wm71sm34` de Google GEM-15 v1.1.0, CC BY 4.0 — fuente: <https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/m40_m80/wm71sm34/dtm/zall/mosaic.tif>.
+- **DTM GEM-15 (desde 1.2):** ventana de 174 × 174 px a 15 m en EPSG:32719 (E 382395–385005, N 6307650–6310260) del ítem `gem-15_wm71sm34` de Google GEM-15 v1.1.0, CC BY 4.0 — fuente: <https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/m40_m80/wm71sm34/dtm/zall/mosaic.tif>.
 
 ## Limitaciones conocidas
 
@@ -238,5 +255,5 @@ Cómo reobtener las entradas locales de `data/raw/`:
 - **Copernicus DEM GLO-30 Public** — © ESA / Copernicus; uso gratuito con atribución.
 - **OpenStreetMap** — © OpenStreetMap contributors, datos bajo ODbL 1.0.
 - **Jibbers Map Tools** — MIT (https://github.com/jibbers-ski/Map-Tools). La copia vendorizada en `UnityProject/Packages/fun.jibbers.map-tools/` conserva su propia licencia (`LICENSE` en esa carpeta).
-- **GEM-15 v1.1.0** (Prado 1.2 y 1.3) — This dataset is produced by Google. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Recorte, interpolación y adaptación de pendientes para el juego. **TessaDEM** (fuente opcional, no usada en esta generación) — <https://tessadem.com/>, ODbL 1.0.
+- **GEM-15 v1.1.0** (desde Prado 1.2) — This dataset is produced by Google. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Recorte, interpolación y adaptación de pendientes para el juego. **TessaDEM** (fuente opcional, no usada en esta generación) — <https://tessadem.com/>, ODbL 1.0.
 - **Código y textos de este repositorio** — MIT (ver [`LICENSE`](LICENSE)), sin perjuicio de las licencias de terceros indicadas arriba, que aplican a sus respectivos datos y al plano de referencia local `3MAPA_compressed.pdf` (no incluido en git).

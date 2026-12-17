@@ -20,6 +20,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinat
 
 from sector import Terrain, make_lift, select_routes, shape_snow, spawn_on_piste, vector
 from height_reference import apply_reference
+from snowpark import direction, make_park, rail_frame, sculpt_park
 
 ROOT = Path(__file__).resolve().parents[1]
 DEM_PATH = ROOT / "data" / "raw" / "Copernicus_DSM_COG_10_S34_00_W071_00_DEM.tif"
@@ -45,6 +46,9 @@ def load_config(path):
     cfg = json.loads(path.read_text())
     if "base_config" in cfg:
         base = load_config(path.parent / cfg["base_config"])
+        for areas in ("groomed_areas_xz", "powder_areas_xz"):
+            if areas in cfg["sector"]:
+                cfg["sector"][areas] = {**base["sector"].get(areas, {}), **cfg["sector"][areas]}
         for key in ("sector", "map"):
             base[key].update(cfg[key])
         cfg = base
@@ -170,7 +174,7 @@ def make_map(cfg, terrain, base_y, size_y, raw, snow, flow, objects, spawns):
     }
 
 
-def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_exits=False):
+def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_exits=False, park=None):
     """North-up relief, including actual spawn positions and headings."""
     h = resize(terrain.h, size)
     sx = (size-1) / (terrain.dx * (terrain.h.shape[1]-1))
@@ -196,6 +200,17 @@ def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_e
     colors = {"novice": "#007e59", "easy": "#125ba2", "intermediate": "#b72b3f"}
     for (line, _), record in zip(pistes, records):
         draw.line([px(*p) for p in line.coords], colors[record["difficulty"]], width=2)
+    if park:
+        for spec in park["rails"]:
+            frame, _, ends, _ = rail_frame(spec)
+            points = spec["xz"] + ends[:, ::2]
+            if spec["id"] == "c_rail_wide":
+                middle = spec["xz"] + frame.apply([0, 1.65, -6.45])[::2]*spec["scale"]
+                points = [points[0], middle, points[1]]
+            draw.line([px(*p) for p in points], "#0846ee", width=3)
+        for jump in park["jumps"]:
+            right = direction(jump["yaw"]+90)
+            draw.line([px(*(jump["lip_xz"] + i*right)) for i in (-4, 4)], "#f22638", width=4)
     for lift in lifts:
         draw.line([px(*p) for p in lift.line.coords], ink, width=3)
         for p in lift.masts:
@@ -215,19 +230,28 @@ def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_e
             continue
         pt = line.interpolate(labels.pop(name), normalized=True)
         x, y = px(pt.x, pt.y)
+        if park and name in ("Tap I", "Tap II"):
+            # Move the labels off the modules at this overview scale.
+            draw.line((x, y, x-60, y), colors[record["difficulty"]], 1)
+            x -= 90
         text = font(15)
         w = text.getlength(name)/2 + 7
         draw.rounded_rectangle((x-w, y-12, x+w, y+12), 5, colors[record["difficulty"]])
         draw.text((x, y-1), name, "white", text, anchor="mm")
+    names = [lift.name for lift in lifts]
+    if park:
+        names.append("Snowpark")
     offsets = {"Prado": (-27, -19), "Vaivén": (26, 21), "Candonga": (-27, -13),
                "Bajo Cero": (19, -25), "Carrusel": (-28, 18), "Telecuerda": (9, -30),
                "Baby": (21, -22)}
+    if park:
+        offsets.update({"Snowpark": (-21, -31), "Candonga": (17, 25), "Carrusel": (9, -30)})
     for i, sp in enumerate(spawns, 1):
         x, y = px(sp["position-x"], sp["position-z"])
         yaw = math.radians(sp["rotation-y"])
         if station_exits:
             # Mark the exact spawn separately so its number does not hide the terminal.
-            dx, dy = offsets[lifts[i-1].name]
+            dx, dy = offsets[names[i-1]]
             draw.line((x, y, x+dx, y+dy), ink, 1)
             draw.line((x, y, x + 12*math.sin(yaw), y - 12*math.cos(yaw)), ink, 2)
             draw.circle((x, y), radius=3, fill="#ffda62", outline=ink)
@@ -245,11 +269,11 @@ def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_e
     x, y = size-263, size-360
     draw.rounded_rectangle((x, y, size-35, size-35), 12, "#f8fbff")
     draw.text((x+22, y+18), "PUNTOS DE SALIDA", ink, font(16))
-    for i, lift in enumerate(lifts, 1):
+    for i, name in enumerate(names, 1):
         cy = y+31+35*i
         draw.circle((x+33, cy), radius=11, fill="#ffda62", outline=ink)
         draw.text((x+33, cy), str(i), ink, font(13), anchor="mm")
-        draw.text((x+58, cy), lift.name, ink, font(17), anchor="lm")
+        draw.text((x+58, cy), name, ink, font(17), anchor="lm")
     img.save(path)
 
 
@@ -282,6 +306,8 @@ def main():
     base_y = math.floor(terrain.h.min()) - 10
     size_y = math.ceil(float(terrain.h.max()) - base_y) + 10
     powder = shape_snow(terrain, sector, pistes, lifts)
+    if "snowpark" in sector:
+        sculpt_park(terrain, sector)
     normalized = (terrain.h - base_y) / size_y
     if normalized.min() < 0 or normalized.max() > 1:
         raise ValueError("Terrain exceeds the vertical range of the chunk")
@@ -304,6 +330,10 @@ def main():
     snow, flow = snow_masks(terrain, powder, sector["mask_resolution"], sector["flow_resolution"])
     objects, lift_records = zip(*(make_lift(terrain, sector, lift) for lift in lifts))
     spawns = [spawn_on_piste(terrain, sector, l.name, *starts[l.name]) for l in lifts]
+    if "snowpark" in sector:
+        rails, park_spawn = make_park(terrain, sector)
+        objects = [*objects, *rails]
+        spawns.append(park_spawn)
     data = make_map(cfg, terrain, base_y, size_y, r16.tobytes(), snow, flow, objects, spawns)
     xmin, zmin, xmax, zmax = terrain.bounds.bounds
     info = {
@@ -338,6 +368,8 @@ def main():
             info["credits"]["dem"] = "TessaDEM (https://tessadem.com/, ODbL 1.0)"
     if "height_reference" in sector:
         info["terrain"]["height_reference"] = registration
+    if "snowpark" in sector:
+        info["snowpark"] = sector["snowpark"]
     if crossfalls:
         values = np.concatenate(crossfalls)
         info["terrain"]["crossfall"] = {
@@ -355,7 +387,7 @@ def main():
     out = args.out_dir or ROOT / "output" / cfg["map"].get("output_subdir", "")
     out.mkdir(parents=True, exist_ok=True)
     preview(out / "preview.png", terrain, snow, pistes, records, lifts, spawns,
-            sector["preview_resolution"], "station_exits" in sector)
+            sector["preview_resolution"], "station_exits" in sector, sector.get("snowpark"))
     (out / "base_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     path = out / f"{data['id']}.jbrmap"
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
