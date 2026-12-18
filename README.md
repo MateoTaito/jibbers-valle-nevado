@@ -310,13 +310,13 @@ Para generar la base 1.1 y las versiones 1.2–1.8 se usa `tools/config.json` o
 dependencias de datos están documentadas en
 [Créditos, datos y licencias](#créditos-datos-y-licencias).
 
-**Unity:** abre `UnityProject/` con `./abrir-unity.sh` y usa **Jibbers → Valle
-Nevado → Importar…**; para ejecutar sin interfaz, cierra Unity antes y llama al
-método de editor correspondiente (`ImportPrado18Batch`, `ImportValle20Batch`,
-etc.). Definir `VN_CHECK_EXPORT_DIR` hace que, tras reabrir y comprobar la
-escena, Unity exporte una copia para volver a validarla con Python. El flujo
-completo, el entorno local y los respaldos están en
-[`docs/REVISION-INTERNA.md`](docs/REVISION-INTERNA.md).
+**Unity:** `./abrir-unity.sh` abre directamente **Valle Nevado 2.0** y genera su
+escena la primera vez si falta; las demás versiones se importan desde **Jibbers
+→ Valle Nevado → Importar…**. Los argumentos adicionales se pasan a Unity y el
+modo sin interfaz conserva `-projectPath`. Definir `VN_CHECK_EXPORT_DIR` hace
+que, tras reabrir y comprobar la escena, Unity exporte una copia para volver a
+validarla con Python. El flujo completo, el entorno local y los respaldos están
+en [`docs/REVISION-INTERNA.md`](docs/REVISION-INTERNA.md).
 
 ## Créditos, datos y licencias
 

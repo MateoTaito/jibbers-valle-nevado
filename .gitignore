@@ -13,6 +13,11 @@ UnityProject/*.csproj
 UnityProject/*.sln
 UnityProject/mono_crash*
 
+# Escena y assets de 2.0: se reconstruyen al importar (~480 MB, ver README.md)
+UnityProject/Assets/Scenes/valle-nevado-20_base.unity
+UnityProject/Assets/Scenes/valle-nevado-20_base.unity.meta
+UnityProject/Assets/ValleNevado/Generated/valle-nevado-20_*
+
 # Sistema
 .DS_Store
 Thumbs.db

@@ -21,7 +21,7 @@ Se cotejaron el PDF, [el listado del centro](https://vallenevado.com/es/pistas) 
 blender --background --factory-startup --python "$PWD/tools/relief_review.py"
 ```
 
-Reimportación en Unity: **Jibbers → Valle Nevado → Importar Valle Nevado 2.0** o `ImportValle20Batch`. La importación crea la escena `UnityProject/Assets/Scenes/valle-nevado-20_base.unity` y sus assets en `Assets/ValleNevado/Generated/`; esos archivos generados de 2.0 no se versionan por tamaño (unos 480 MB) y se reconstruyen al importar.
+Reimportación en Unity: `./abrir-unity.sh` crea la escena si falta y abre directamente `Valle Nevado 2.0`; con Unity ya abierto también se puede usar **Jibbers → Valle Nevado → Importar Valle Nevado 2.0** o `ImportValle20Batch`. La importación crea la escena `UnityProject/Assets/Scenes/valle-nevado-20_base.unity` y sus assets en `Assets/ValleNevado/Generated/`; esos archivos generados de 2.0 no se versionan por tamaño (unos 480 MB) y se reconstruyen al importar. El lanzador usa `-openfile` para no restaurar la última escena (por ejemplo, Prado 1.8).
 
 Revisión superada en una copia aislada de Unity 6000.3.12f1 + Map Tools 0.5.0: importación, guardado, reapertura, comprobación de los 14 remontes y 15 salidas, y reexportación. El mapa reexportado pasa `tools/validate_jbrmap.py` y la auditoría (`chunks=1 spawns=15 native=28 custom=416 parts=528 colliders=14 jib=0 meshes=369 textures=64`). Las suelas quedan entre −1,3 y +1,9 cm del `TerrainCollider`; la reexportación de Map Tools trunca el R16 y puede desplazar un vértice un cuantum (2,74 cm), tolerancia que aplica el validador a las balizas y al apoyo de esquís. Prado 1.8 se regenera byte a byte igual (SHA-256 `7d69506141399055ff59770ba03f425da05d3ce10eb31cab01f4213e858d94c5`). Las rocas y la cordillera son visuales; la colisión del esquiador sigue el terreno. Falta confirmar el aspecto, el rendimiento y el comportamiento dentro de Jibbers.
 
@@ -197,7 +197,7 @@ Las estaciones tienen plataformas niveladas y las torres se apoyan en el relieve
    ```bash
    ~/Proyectos/Personal/jibbers-valle-nevado/abrir-unity.sh
    ```
-   En la primera apertura Unity resolverá paquetes (URP, Input System, Newtonsoft JSON) y compilará el proyecto; puede tardar unos minutos.
+   Sin argumentos abre Valle Nevado 2.0 y, si su escena no existe, la importa primero desde `~/.config/Jibbers/Maps/valle-nevado-20.jbrmap` (la primera vez tarda unos minutos). Cierra cualquier Unity abierto sobre el proyecto antes de repetir el lanzamiento. En la primera apertura Unity resolverá paquetes (URP, Input System, Newtonsoft JSON) y compilará el proyecto.
 
 > Nota CachyOS/Arch: Unity 6000.3.12f1 pide `libxml2.so.2` y `libicuuc.so.76`, que ya no son las versiones del sistema. Se extrajeron en `~/.local/lib/unity-compat/` y el script `abrir-unity.sh` / `~/.local/bin/unity-editor` configura `LD_LIBRARY_PATH` automáticamente.
 
