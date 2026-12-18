@@ -46,6 +46,7 @@ def texture_data(arr: np.ndarray) -> dict:
 
 def load_config(path, osm=OSM_PATH):
     cfg = json.loads(path.read_text())
+    expand_summits = "summits" in cfg["sector"]
     if "base_config" in cfg:
         base = load_config(path.parent / cfg["base_config"], osm)
         for areas in ("groomed_areas_xz", "powder_areas_xz"):
@@ -65,10 +66,13 @@ def load_config(path, osm=OSM_PATH):
         route.update(edits.pop(str(route["id"]), {}))
     if edits:
         raise ValueError(f"Unknown piste IDs: {list(edits)}")
-    if "summits" in sector:
+    if expand_summits:
         from valle import expand
         _, ways, project = route_inputs(sector, osm)
         expand(sector, ways, project)
+    if "c_1218" in sector:
+        from december import configure
+        configure(sector)
     return cfg
 
 
@@ -283,7 +287,8 @@ def preview(path, terrain, snow, pistes, records, lifts, spawns, size, station_e
         draw.circle((x, y), radius=10, fill="#ffda62", outline=ink, width=2)
         draw.text((x, y), str(i), ink, font(12), anchor="mm")
     draw.text((42, 38), "Valle Nevado", ink, font(37))
-    draw.text((44, 88), "2.0  /  PLANO DE REVISIÓN" if full else "PRADO  /  VAIVÉN  /  BAJO CERO", ink, font(16))
+    version = "2.1" if len(lifts) == 15 else "2.0"
+    draw.text((44, 88), version+"  /  PLANO DE REVISIÓN" if full else "PRADO  /  VAIVÉN  /  BAJO CERO", ink, font(16))
     draw.text((size-60, 48), "N", ink, font(20), anchor="mm")
     draw.polygon([(size-60, 65), (size-49, 95), (size-60, 88), (size-71, 95)], ink)
     draw.line((46, size-49, 46+200*sx, size-49), ink, width=4)
@@ -327,7 +332,7 @@ def main():
     terrain = load_terrain(args.dem, (e0, n0), sector)
     pistes, records, lifts, starts = select_routes(ways, project, sector, terrain)
     if "height_reference" in sector:
-        registration = apply_reference(terrain, lifts, sector["height_reference"], ROOT / "resources")
+        registration = apply_reference(terrain, lifts, sector["height_reference"], ROOT / "resources/Formas")
     if "grade_multiplier" in sector:
         anchor = sector["grade_anchor_m"]
         terrain.h = anchor + (terrain.h - anchor) * sector["grade_multiplier"]
@@ -344,6 +349,9 @@ def main():
                            if r["name"] in ("Retorno Medio", "Momia")])
     if "snowpark" in sector:
         sculpt_park(terrain, sector)
+    if "c_1218" in sector:
+        from december import sculpt
+        changes = sculpt(terrain, powder, sector, pistes, records, lifts)
     if "summits" in sector:
         from valle import fit_soles
         fit_soles(terrain, sector, starts, base_y, size_y)
@@ -419,6 +427,8 @@ def main():
     if "summits" in sector:
         data["allow-background-mountains"] = False
         info["landscape"] = landscape
+        if "c_1218" in sector:
+            info["c_1218"] = changes
         to_geo = Transformer.from_crs(UTM_EPSG, 4326, always_xy=True)
         info["bbox_lonlat_west_south_east_north"] = to_geo.transform_bounds(
             e0+xmin, n0+zmin, e0+xmax, n0+zmax)

@@ -7,7 +7,7 @@
     "mod_version": "1.4"
   },
   "sector": {
-    "reference": ["resources/Correction_references_0.png", "resources/Correction_Prado_top.png", "resources/Correction_snowpark.png"],
+    "reference": ["resources/Correcciones/c_old/Correction_references_0.png", "resources/Correcciones/c_old/Correction_Prado_top.png", "resources/Correcciones/c_old/Correction_snowpark.png"],
     "include_lifts": ["Prado", "Vaivén", "Candonga", "Bajo Cero", "Carrusel", "Baby"],
     "lift_edits": {
       "Vaivén": {"base_xz": [-131, -109.5], "base_clear_radius_m": 10.5},

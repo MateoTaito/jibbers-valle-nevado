@@ -78,12 +78,17 @@ def scenery(t, powder, s, dem, objects, meshes, textures):
     step = 8
     dx = t.dx*step
     h = t.h[::step,::step]
-    far = distance_transform_edt(powder[::step,::step] > .999)*dx > 58
+    near = "c_1218" in s
+    margin = distance_transform_edt(powder[::step,::step] > .999)*dx
+    far = margin > (0 if near else 58)
     grade = np.hypot(*np.gradient(gaussian_filter(h, 1.1), dx))
-    ids, _ = label((grade > np.tan(np.radians(39))) & far)
+    ids, _ = label((grade > np.tan(np.radians(36 if near else 39))) & far)
     sizes = np.bincount(ids.ravel())
-    steep = (ids > 0) & (sizes[ids] >= 20)
-    stats["outcrops"] = int((sizes[1:] >= 20).sum())
+    minimum = 4 if near else 20
+    steep = (ids > 0) & (sizes[ids] >= minimum)
+    stats["outcrops"] = int((sizes[1:] >= minimum).sum())
+    if near:
+        stats["near_runs"] = int(len(np.unique(ids[steep & (margin <= 58)])))
     if not stats["outcrops"]:
         raise ValueError("No isolated cliffs")
     j, i = np.indices(h.shape)
@@ -93,6 +98,10 @@ def scenery(t, powder, s, dem, objects, meshes, textures):
     rock = np.clip(grain[...,None]+[96, 89, 85], 35, 165).astype("uint8")
     textures[prefix+"Roca"] = _pack_texture(Image.fromarray(rock))
     valid = steep[1:,1:] | steep[:-1,1:] | steep[1:,:-1] | steep[:-1,:-1]
+    if near:
+        # Keep entire triangles off groomed snow, even across narrow links.
+        from scipy.ndimage import minimum_filter
+        valid &= minimum_filter(powder, size=step+1)[step//2::step,step//2::step] > .98
     add("Roca", np.stack([t.xmin+i*dx, height, t.zmin+j*dx], -1),
         np.stack([i*.19, j*.23+h*.05], -1), valid, False)
     return stats

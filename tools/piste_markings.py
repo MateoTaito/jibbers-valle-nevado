@@ -120,6 +120,9 @@ def visual(mesh, texture, position, yaw=0):
 def clear_zones(sector, lifts, spawns, buildings):
     """Keep openings for the lift lanes, launches, park lines and buildings."""
     zones = [Polygon(b["footprint_xz"]).buffer(2) for b in buildings]
+    for jump in sector.get("side_jumps", []):
+        p, f = np.array(jump["xz"]), np.array(jump["forward"])
+        zones.append(LineString([p-11*f,p+17*f]).buffer(4))
     for lift in lifts:
         if lift.kind in ("tbar", "ropetow"):
             zones.append(lift.line.buffer(4))
@@ -353,7 +356,7 @@ def marking_preview(path, terrain, snow, markings, textures):
         cx, cy = px(*entry["position"][::2])
         pen.rounded_rectangle((cx-13, cy-9, cx+13, cy+9), 3, entry["color"], "white", 3)
     pen.rectangle((width, 0, img.width, height), ink)
-    pen.text((width+42, 42), "VALLE NEVADO   /   2.0" if full else "PRADO   /   PISTAS", "white", title)
+    pen.text((width+42, 42), "VALLE NEVADO   /   "+markings.get("version","2.0") if full else "PRADO   /   PISTAS", "white", title)
     pen.text((width+42, 113), f"{len(markings['entries'])} accesos  ·  {markings['pole_count']} balizas",
              "#bcdaed", small)
     for i, tex in enumerate(t for k, t in textures.items() if "_Trail_" in k):

@@ -4,6 +4,30 @@ Documento de trabajo para probar versiones, revisar decisiones de trazado y
 repetir importaciones locales. La presentación del proyecto, el proceso de
 generación y los datos técnicos están en el [README](../README.md).
 
+## Valle Nevado 2.1 · correcciones c_1218
+
+Copia `output/valle-2.1/valle-nevado-21.jbrmap` a `~/.config/Jibbers/Maps/`. El lanzador `./abrir-unity.sh` abre `Assets/Scenes/valle-nevado-21_base.unity` y la crea si falta. Para actualizarla después de regenerar usa **Jibbers → Valle Nevado → Importar Valle Nevado 2.1**. La reimportación actualiza las mallas y texturas generadas de 2.1. Si las editaste a mano, duplica esos recursos junto con tu escena antes de reimportar.
+
+El mapa incluye 355 torres, 43 carteles y 7.246 balizas. Sobre 38.727 cortes de pista, la inclinación transversal mediana es 0,69° y el percentil 90 es 2,64°. La subida residual máxima de los ejes es 0,36 m.
+
+1. Desde **Mirador top**, recorre Camino Bajo. Prueba la entrada y la salida del medio tubo, con labios alternos a 95, 211, 340 y 438 m de su inicio. Comprueba también los aterrizajes laterales: `c_1218.side_jumps` en `base_info.json` da pista, posición, dirección y altura de cada uno.
+2. Desde **Arrastre Andes top**, comprueba el descenso hacia Bajo Cero y el embarque. Revisa la ubicación del refugio y el paso hacia Candonga. Desde **Vaivén top**, revisa el nuevo embarque y las dos filas de edificios del hotel.
+3. Compara el [mosaico de nieve](../output/valle-2.1/correcciones.png) con las [14 capturas](../resources/Correcciones/c_1218). La proyección desde píxeles es aproximada. Se ajustaron los edificios para dejar paso y se mantuvo nieve pisada en los carriles de salida y arrastre cuando coinciden con rojo. Verifica especialmente Inca, Momia y los cruces en Andes.
+4. Prueba el rendimiento y la distancia visual a las rocas en laderas pronunciadas. Las mallas de roca son decorativas. La respuesta del esquiador y la visibilidad en el juego requieren prueba manual.
+
+```bash
+.venv/bin/python tools/fetch_valle.py
+.venv/bin/python tools/build_base.py --config tools/valle21.json
+.venv/bin/python tools/validate_jbrmap.py output/valle-2.1/valle-nevado-21.jbrmap
+.venv/bin/python tools/review_december.py
+blender --background --factory-startup --python "$PWD/tools/relief_review.py"
+cp output/valle-2.1/valle-nevado-21.jbrmap ~/.config/Jibbers/Maps/
+# Con el editor cerrado, guardar, reabrir, comprobar y reexportar:
+export VN_CHECK_EXPORT_DIR="$(mktemp -d)"
+./abrir-unity.sh -batchmode -nographics -quit -executeMethod ValleNevado.EditorTools.ValleNevadoTools.ImportValle21Batch -logFile "$VN_CHECK_EXPORT_DIR/import.log"
+.venv/bin/python tools/validate_jbrmap.py "$VN_CHECK_EXPORT_DIR"/*.jbrmap
+```
+
 ## Valle Nevado 2.0 · primera revisión del centro
 
 Copia `output/valle-2.0/valle-nevado-20.jbrmap` en `~/.config/Jibbers/Maps/` y abre **Valle Nevado 2.0**. Para recorrer la ampliación empieza por **Andes Express top** (Momia), **Mirador top** (Camino Bajo) o **Tres Puntas top** (Vals). El plano muestra las 15 salidas, incluido el snowpark. El terreno mide 5,5 × 5,5 km, con una muestra cada 1,34 m. Las coordenadas locales conservan el origen de Prado. Las alturas de juego incluyen el factor de pendiente 1,20 de las versiones anteriores, la nivelación transversal, el rebaje de 60 cm y los 75 cm añadidos fuera de pista.
@@ -18,16 +42,16 @@ Se cotejaron el PDF, [el listado del centro](https://vallenevado.com/es/pistas) 
 .venv/bin/python tools/fetch_valle.py
 .venv/bin/python tools/build_base.py --config tools/valle20.json
 .venv/bin/python tools/validate_jbrmap.py output/valle-2.0/valle-nevado-20.jbrmap
-blender --background --factory-startup --python "$PWD/tools/relief_review.py"
+VN_VERSION=2.0 blender --background --factory-startup --python "$PWD/tools/relief_review.py"
 ```
 
-Reimportación en Unity: `./abrir-unity.sh` crea la escena si falta y abre directamente `Valle Nevado 2.0`; con Unity ya abierto también se puede usar **Jibbers → Valle Nevado → Importar Valle Nevado 2.0** o `ImportValle20Batch`. La importación crea la escena `UnityProject/Assets/Scenes/valle-nevado-20_base.unity` y sus assets en `Assets/ValleNevado/Generated/`; esos archivos generados de 2.0 no se versionan por tamaño (unos 480 MB) y se reconstruyen al importar. El lanzador usa `-openfile` para no restaurar la última escena (por ejemplo, Prado 1.8).
+Reimportación en Unity: con Unity abierto usa **Jibbers → Valle Nevado → Importar Valle Nevado 2.0** o `ImportValle20Batch`. La importación crea la escena `UnityProject/Assets/Scenes/valle-nevado-20_base.unity` y sus assets en `Assets/ValleNevado/Generated/`; esos archivos generados de 2.0 no se versionan por tamaño (unos 480 MB) y se reconstruyen al importar. El lanzador usa `-openfile` para no restaurar la última escena (por ejemplo, Prado 1.8).
 
 Revisión superada en una copia aislada de Unity 6000.3.12f1 + Map Tools 0.5.0: importación, guardado, reapertura, comprobación de los 14 remontes y 15 salidas, y reexportación. El mapa reexportado pasa `tools/validate_jbrmap.py` y la auditoría (`chunks=1 spawns=15 native=28 custom=416 parts=528 colliders=14 jib=0 meshes=369 textures=64`). Las suelas quedan entre −1,3 y +1,9 cm del `TerrainCollider`; la reexportación de Map Tools trunca el R16 y puede desplazar un vértice un cuantum (2,74 cm), tolerancia que aplica el validador a las balizas y al apoyo de esquís. Prado 1.8 se regenera byte a byte igual (SHA-256 `7d69506141399055ff59770ba03f425da05d3ce10eb31cab01f4213e858d94c5`). Las rocas y la cordillera son visuales; la colisión del esquiador sigue el terreno. Falta confirmar el aspecto, el rendimiento y el comportamiento dentro de Jibbers.
 
 ## Probar Prado 1.8
 
-Abre **Valle Nevado - Prado 1.8** en Jibbers. Desde **Prado top** se ven los carteles de Cuando y Polka. Los **15 accesos** de los 12 recorridos locales tienen carteles de doble cara con el nombre y el símbolo de dificultad de `resources/3MAPA_compressed.pdf`. Cuando tiene tres tramos señalizados y Tap I tiene dos, incluido el enlace hacia Sol.
+Abre **Valle Nevado - Prado 1.8** en Jibbers. Desde **Prado top** se ven los carteles de Cuando y Polka. Los **15 accesos** de los 12 recorridos locales tienen carteles de doble cara con el nombre y el símbolo de dificultad de `resources/Formas/3MAPA_compressed.pdf`. Cuando tiene tres tramos señalizados y Tap I tiene dos, incluido el enlace hacia Sol.
 
 | Símbolo y color del plano | Pistas | Balizas |
 |---|---|---:|
@@ -51,7 +75,7 @@ Escena editable: `UnityProject/Assets/Scenes/valle-nevado-prado-18_base.unity`. 
 
 ## Probar Prado 1.7
 
-Abre **Valle Nevado - Prado 1.7** en Jibbers o `UnityProject/Assets/Scenes/valle-nevado-prado-17_base.unity` en Unity. Sustituye los nueve volúmenes de óxido por composiciones aproximadas a partir de las ocho imágenes de referencia `resources/Hotel_vista_*.png` y `resources/Vista_*.png`:
+Abre **Valle Nevado - Prado 1.7** en Jibbers o `UnityProject/Assets/Scenes/valle-nevado-prado-17_base.unity` en Unity. Sustituye los nueve volúmenes de óxido por composiciones aproximadas a partir de las ocho imágenes de referencia `resources/Fotos/Hotel_vista_*.png` y `resources/Fotos/Vista_*.png`:
 
 - **Bajo Cero:** refugio de madera con cubierta de nieve, ventanal mirador, chimeneas, terraza con barandilla, banderines azules y kiosco naranja; anexo bajo y cabaña con porche.
 - **Hotel Vaivén:** torre central de 21,5 m con techo inclinado, podio acristalado, franja de escalera y antenas; ala oeste abuhardillada y chalet de entrada con balcón, chimenea y ventanal en el hastial.
@@ -117,9 +141,9 @@ La importación, guardado, reapertura y reexportación con Unity 6000.3.12f1 y M
 
 ## Probar Prado 1.4
 
-En **Valle Nevado - Prado 1.4**, selecciona **Snowpark** (salida 7) para entrar al parque entre Tap I y Tap II. La flecha verde de `resources/Correction_snowpark.png` determina la dirección de salida. Los cinco saltos medianos tienen rampa, meseta y recepción esculpidas en el terreno. Los 14 rieles usan modelos distintos del catálogo de Jibbers, incluido el último en C. `tools/snowpark.py` ajusta el apoyo y la orientación según los ejes y pivotes de cada modelo.
+En **Valle Nevado - Prado 1.4**, selecciona **Snowpark** (salida 7) para entrar al parque entre Tap I y Tap II. La flecha verde de `resources/Correcciones/c_old/Correction_snowpark.png` determina la dirección de salida. Los cinco saltos medianos tienen rampa, meseta y recepción esculpidas en el terreno. Los 14 rieles usan modelos distintos del catálogo de Jibbers, incluido el último en C. `tools/snowpark.py` ajusta el apoyo y la orientación según los ejes y pivotes de cada modelo.
 
-- **Prado top:** dos ramales pisados y una cuña de nieve profunda entre ellos, según `resources/Correction_Prado_top.png`.
+- **Prado top:** dos ramales pisados y una cuña de nieve profunda entre ellos, según `resources/Correcciones/c_old/Correction_Prado_top.png`.
 - **Carrusel:** queda el trazado con anclas (antes llamado Telecuerda), con cuatro torres y una sola salida. **Candonga:** 335,8 m de recorrido en planta y diez torres. La nieve de su llegada queda 1,28 m por debajo de la plataforma superior de Bajo Cero.
 - **Góndola:** Map Tools 0.5 exporta la trayectoria, la transformación y los parámetros de circulación. La posición del pasajero en la cabina no figura en los datos del mapa.
 
@@ -153,7 +177,7 @@ Para reimportar, usa **Jibbers → Valle Nevado → Importar Prado 1.3** o el m�
 
 Busca **Valle Nevado - Prado 1.2** en la lista de mapas locales. La escena editable es `UnityProject/Assets/Scenes/valle-nevado-prado-12_base.unity`; usa terreno, material y máscaras propios. Para volver a importarla desde el mapa instalado: **Jibbers → Valle Nevado → Importar Prado 1.2**.
 
-- Las marcas de `resources/Correction_references_0.png` se aplicaron a Tap I y II, Cuando, Diablada y sus enlaces. A ambos lados de Candonga se recuperó nieve profunda. La pista baja 0,60 m y el terreno fuera de pista sube 0,75 m, con transición de 5 m. La nieve visual del shader se suma al relieve físico.
+- Las marcas de `resources/Correcciones/c_old/Correction_references_0.png` se aplicaron a Tap I y II, Cuando, Diablada y sus enlaces. A ambos lados de Candonga se recuperó nieve profunda. La pista baja 0,60 m y el terreno fuera de pista sube 0,75 m, con transición de 5 m. La nieve visual del shader se suma al relieve físico.
 - El desnivel de Bajo Cero pasa de 158,76 a 188,72 m. Las estaciones tienen plataformas despejadas de 28 × 40 m. En la escena reabierta, los pivotes quedaron a 0,487 y 0,493 m de la nieve; los mínimos de cable a nieve fueron 1,10 m en Telecuerda y 1,09 m en Carrusel.
 - Se validaron las siete salidas y los siete remontes en Unity, incluida la reexportación con Map Tools 0.5.0. Falta comprobar el comportamiento en Jibbers; Unity representa la góndola con el modelo de una silla.
 
@@ -197,7 +221,7 @@ Las estaciones tienen plataformas niveladas y las torres se apoyan en el relieve
    ```bash
    ~/Proyectos/Personal/jibbers-valle-nevado/abrir-unity.sh
    ```
-   Sin argumentos abre Valle Nevado 2.0 y, si su escena no existe, la importa primero desde `~/.config/Jibbers/Maps/valle-nevado-20.jbrmap` (la primera vez tarda unos minutos). Cierra cualquier Unity abierto sobre el proyecto antes de repetir el lanzamiento. En la primera apertura Unity resolverá paquetes (URP, Input System, Newtonsoft JSON) y compilará el proyecto.
+   Sin argumentos abre Valle Nevado 2.1 y, si su escena no existe, la importa primero desde `~/.config/Jibbers/Maps/valle-nevado-20.jbrmap` (la primera vez tarda unos minutos). Cierra cualquier Unity abierto sobre el proyecto antes de repetir el lanzamiento. En la primera apertura Unity resolverá paquetes (URP, Input System, Newtonsoft JSON) y compilará el proyecto.
 
 > Nota CachyOS/Arch: Unity 6000.3.12f1 pide `libxml2.so.2` y `libicuuc.so.76`, que ya no son las versiones del sistema. Se extrajeron en `~/.local/lib/unity-compat/` y el script `abrir-unity.sh` / `~/.local/bin/unity-editor` configura `LD_LIBRARY_PATH` automáticamente.
 

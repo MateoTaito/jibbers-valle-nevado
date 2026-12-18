@@ -80,7 +80,7 @@ def check_park(rails, spawns, surface):
         print(f"  Salto {i}: recepción despejada, riel más próximo a {clearance:.1f} m")
 
 
-def check_placements(ch, heights, alpha, spawns, revised=False, station_exits=False, park=False, full=False):
+def check_placements(ch, heights, alpha, spawns, revised=False, station_exits=False, park=False, full=False, december=False):
     origin = xyz(ch)
     size = xyz(ch, "size")
 
@@ -167,9 +167,9 @@ def check_placements(ch, heights, alpha, spawns, revised=False, station_exits=Fa
         print(f"  {key} {obj['id']}: {count} torres, tramo máximo {spans.max():.1f} m")
 
     if full:
-        assert len(lines) == 14 and len(spawns) == 15
+        assert len(lines) == 14+december and len(spawns) == 15+december
         kinds = [o["id"] for _, _, o in terminals.values()]
-        assert sorted(kinds) == sorted(["chairlift"]*5 + ["gondola", "ropetow"] + ["tbar"]*7)
+        assert sorted(kinds) == sorted(["chairlift"]*5 + ["gondola", "ropetow"] + ["tbar"]*(7+december))
         check_park(rails, spawns, surface)
     elif park:
         assert len(lines) == 6 and len(spawns) == 7
@@ -206,7 +206,12 @@ def check_placements(ch, heights, alpha, spawns, revised=False, station_exits=Fa
                 gondola, = [t for _, t, o in terminals.values() if o["id"] == "gondola"]
                 assert obj["id"] == "tbar" and 0 < gondola[1]-top[1] < 4
                 assert 15 < np.linalg.norm(top[::2]-gondola[::2]) < 40
-            if name == "Vaivén top":
+            if december and name == "Vaivén top":
+                assert np.allclose(base[::2], [-158,-51]) and obj["id"] == "chairlift"
+            elif december and name == "Arrastre Andes top":
+                assert np.allclose(base[::2], [-300,624]) and obj["id"] == "tbar"
+                assert np.allclose(top[::2], [-303,693])
+            elif name == "Vaivén top":
                 assert -133 < base[0] < -129 and obj["id"] == "chairlift"
                 assert surface(base[0]+15, base[2])[1] > 0.5, "Vaivén too far from east edge"
         if station_exits:
@@ -516,8 +521,9 @@ def check_detailed_buildings(objects, mesh_library, texture_library, sector_cfg,
     for spec in expected:
         x, z = map(float, spec["center_xz"])
         yaw = float(spec.get("yaw", 0.0))
-        width, depth = map(float, spec["size_m"])
-        wall, roof_h = float(spec["wall_m"]), float(spec["roof_m"])
+        factor = spec.get("scale",1)
+        width, depth = np.multiply(spec["size_m"],factor)
+        wall, roof_h = spec["wall_m"]*factor, spec["roof_m"]*factor
         cand = [(o, k) for k, o in enumerate(objects)
                 if abs(o["position-x"] - x) < 0.01 and abs(o["position-z"] - z) < 0.01]
         assert len(cand) == 1, f"{spec['name']}: objeto ausente o duplicado"
@@ -561,10 +567,10 @@ def check_detailed_buildings(objects, mesh_library, texture_library, sector_cfg,
             world = (verts_l * scale) @ _euler_matrix(rot).T + pos
             assert np.isfinite(world).all()
             top_y = max(top_y, float(world[:, 1].max()))
-            assert world[:, 1].min() >= base_y - 0.35
+            assert world[:, 1].min() >= base_y - 0.35*factor
             assert world[:, 1].max() <= base_y + wall + roof_h + 10.0
-            assert abs(world[:, 0] - x).max() <= max(width, depth)/2 + 9.0
-            assert abs(world[:, 2] - z).max() <= max(width, depth)/2 + 9.0
+            assert abs(world[:, 0] - x).max() <= max(width, depth)/2 + 9.0*factor
+            assert abs(world[:, 2] - z).max() <= max(width, depth)/2 + 9.0*factor
         assert top_y >= base_y + wall + roof_h - 0.5, f"{spec['name']}: altura insuficiente"
         total_parts += len(parts)
         col_polys = []
@@ -586,7 +592,7 @@ def check_detailed_buildings(objects, mesh_library, texture_library, sector_cfg,
         col_union = unary_union(col_polys)
         wall_poly = _box_poly(x, z, width, depth, yaw)
         assert col_union.area >= 0.80 * width * depth, f"{spec['name']}: colisión incompleta"
-        assert col_union.difference(wall_poly.buffer(6.0)).area < 0.5, "Colisión demasiado grande"
+        assert col_union.difference(wall_poly.buffer(6.0*factor)).area < 0.5, "Colisión demasiado grande"
         col_top = max(col_tops)
         # Foundation and free-wall checks over the collider footprint.
         parts = col_union.geoms if col_union.geom_type == "MultiPolygon" else [col_union]
@@ -758,14 +764,16 @@ def main(path: Path):
         assert ch["snow-mask-4channel"]
         heights = ch["position-y"] + arr.astype(float) * (ch["size-y"]/65535)
         variant = d["id"].removeprefix("valle-nevado-prado-")
-        full = d["id"] == "valle-nevado-20"
+        december = d["id"] == "valle-nevado-21"
+        full = december or d["id"] == "valle-nevado-20"
         park = full or variant in ("14", "15", "16", "17", "18")
         station_exits = park or d["id"] == "valle-nevado-prado-13"
         check_placements(ch, heights, alpha, d["spawnpoints"],
-                         station_exits or d["id"] == "valle-nevado-prado-12", station_exits, park, full)
+                         station_exits or d["id"] == "valle-nevado-prado-12", station_exits, park, full, december)
         if full or variant in ("15", "16", "17", "18"):
             from build_base import load_config
-            sector_cfg = load_config(Path(__file__).with_name("valle20.json" if full else f"prado{variant}.json"))["sector"]
+            config = "valle21.json" if december else "valle20.json" if full else f"prado{variant}.json"
+            sector_cfg = load_config(Path(__file__).with_name(config))["sector"]
             origin = xyz(ch)
             size = xyz(ch, "size")
             def surface(x, z):

@@ -42,8 +42,10 @@ def surface(scene, name, verts, faces, color):
 
 
 def main():
-    out = Path(__file__).resolve().parents[1]/"output/valle-2.0"
-    data = json.loads((out/"valle-nevado-20.jbrmap").read_text())
+    import os
+    version = os.environ.get("VN_VERSION", "2.1")
+    out = Path(__file__).resolve().parents[1]/f"output/valle-{version}"
+    data = json.loads((out/f"valle-nevado-{version.replace('.', '')}.jbrmap").read_text())
     scene = bpy.data.scenes.new("Relieve")
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 5

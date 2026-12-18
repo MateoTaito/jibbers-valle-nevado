@@ -293,7 +293,7 @@ def make_buildings(terrain, powder, sector, pistes, lifts, starts=None):
 def _validate_clearances(footprints, records, sector, pistes, lifts, starts):
     """Reject a building footprint that collides with a groomed piste or lift."""
     for footprint, rec in zip(footprints, records):
-        for line, width in pistes:
+        for line, width in [*pistes, *sector.get("extra_benches", [])]:
             if line.distance(footprint) < width / 2 + 2.5:
                 raise ValueError(f"Building {rec['name']} is too close to a piste")
         for spec in sector.get("station_exits", {}).values():

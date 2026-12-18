@@ -91,6 +91,10 @@ def select_routes(ways, project, sector, terrain):
     lifts = []
     for name in sector["include_lifts"]:
         edit = sector.get("lift_edits", {}).get(name, {})
+        if edit.get("manual"):
+            line = LineString([edit["base_xz"], edit["top_xz"]])
+            lifts.append(Lift(name, None, "t-bar", "tbar", line, [], line))
+            continue
         w = aerialways[edit.get("source", name)]
         aerialway = w["tags"]["aerialway"]
         kind = "tbar" if aerialway == "t-bar" else types[aerialway]
@@ -123,7 +127,7 @@ def select_routes(ways, project, sector, terrain):
             spacing = min(spacing, 32)
         if lift.name in sector.get("summits", {}):
             if lift.kind == "tbar":
-                spacing = 22
+                spacing = 24 if lift.name == "Arrastre Andes" else 22
             elif lift.name == "Andes Express":
                 spacing = 30
         spans = math.ceil(lift.line.length / spacing)
@@ -308,6 +312,8 @@ def shape_snow(terrain, sector, pistes, lifts):
         for spec, (line, width) in zip(sector["pistes"], pistes):
             if spec.get("ease_crossfall"):
                 ease_crossfall(terrain, line, width)
+    if "c_1218" in sector:
+        bench_pistes(terrain, sector["extra_benches"], .93)
     clearings = [line.buffer(width/2) for line, width in pistes]
     for coords in sector.get("groomed_areas_xz", {}).values():
         clearings.append(Polygon(coords))
@@ -322,6 +328,11 @@ def shape_snow(terrain, sector, pistes, lifts):
         park_runs = [run for spec, run in zip(sector["pistes"], pistes)
                      if spec["id"] in (294739796, 696789835)]
         clearings.append(grade_park(terrain, sector["snowpark"], park_runs))
+    if "c_1218" in sector:
+        clearings.extend(sector["extra_snow"])
+        clearings = [shapely.union_all(clearings).difference(shapely.union_all(sector["red"]))]
+        # Red marks meet the Ballicas summit: keep the ski launch strip clear.
+        clearings.extend(line.buffer(4.5) for line, _ in exits)
     # Keep the tow lane and terminals usable even next to a powder exclusion.
     for lift in lifts:
         narrow_tow = lift.kind == "tbar" and "tbar_lane_half_width_m" in sector

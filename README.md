@@ -6,15 +6,15 @@ cartografía abierta, el plano oficial de pistas y fotografías de referencia. E
 proyecto produce mapas `.jbrmap` compatibles con **Jibbers Map Tools 0.5.0**,
 listos para jugar y para seguir editando en Unity.
 
-![Plano general de Valle Nevado 2.0](output/valle-2.0/preview.png)
+![Plano general de Valle Nevado 2.1](output/valle-2.1/preview.png)
 
-*Valle Nevado 2.0: pistas por dificultad, remontes y 15 salidas sobre un único
+*Valle Nevado 2.1: pistas por dificultad, remontes y 16 salidas sobre un único
 terreno continuo de 5,5 × 5,5 km.*
 
 ## Qué ofrece el proyecto
 
-- **Un mapa continuo del centro:** Valle Nevado 2.0 amplía el sector Prado a
-  5,5 × 5,5 km con 38 pistas (43 tramos, 38,7 km), 14 andariveles y 15 salidas.
+- **Un mapa continuo del centro:** Valle Nevado 2.1 amplía el sector Prado a
+  5,5 × 5,5 km con 38 pistas (43 tramos, 38,9 km), 15 andariveles y 16 salidas.
 - **Un sector base muy trabajado:** Prado 1.8 conserva el relieve afinado,
   el snowpark, los edificios y la señalización del sector Prado / Vaivén /
   Bajo Cero.
@@ -30,6 +30,18 @@ terreno continuo de 5,5 × 5,5 km.*
   Unity, y se puede regenerar.
 
 ## Mapas disponibles
+
+### Valle Nevado 2.1 — correcciones de pistas y saltos naturales
+
+[Mapa](output/valle-2.1/valle-nevado-21.jbrmap) · [14 correcciones sobre el terreno](output/valle-2.1/correcciones.png) · [señalización](output/valle-2.1/pistas.png) · [cordillera](output/valle-2.1/cordillera.png) · [laderas](output/valle-2.1/laderas.png) · [datos](output/valle-2.1/base_info.json)
+
+- **Camino Bajo** incorpora un medio tubo natural de 506,5 m con cuatro saltos en sus paredes. Las 38 pistas tienen uno o dos saltos laterales cada una, 42 en total, modelados en el propio terreno.
+- **Andes** suma un arrastre T de 69 m y una salida a 18 km/h. Se trasladaron el refugio Bajo Cero y el embarque de Vaivén.
+- **15 edificios** al doble de ancho, fondo y altura, con seis en el hotel y tres refugios nuevos. Las colisiones y las terrazas siguen la escala de cada edificio.
+- **111 grupos de rocas** en laderas pronunciadas, incluidos 14 a menos de 58 m de la nieve pisada. Una de las 16 salidas da acceso directo al snowpark.
+
+Las [notas de revisión por versión](docs/REVISION-INTERNA.md) incluyen los puntos que conviene probar en Jibbers.
+
 
 ### Valle Nevado 2.0 — primera cobertura del centro
 
@@ -66,6 +78,7 @@ snowpark, las velocidades de salida y los edificios del sector original.
 
 | Versión | Aporte principal |
 |---|---|
+| [Valle Nevado 2.1](output/valle-2.1/valle-nevado-21.jbrmap) | Correcciones c_1218, medio tubo, saltos, arrastre Andes, hotel y rocas |
 | [Valle Nevado 2.0](output/valle-2.0/valle-nevado-20.jbrmap) | Terreno continuo de 5,5 × 5,5 km, 8 remontes nuevos, pistas y señalización del centro, cordillera y rocas |
 | [Prado 1.8](output/prado-1.8/valle-nevado-prado-18.jbrmap) | 6 edificios redimensionados y señalización completa de las 12 pistas locales |
 | [Prado 1.7](output/prado-1.7/valle-nevado-prado-17.jbrmap) | Edificios detallados con fachadas procedurales |
@@ -83,7 +96,7 @@ manuales, notas de entorno y pasos por versión se guardan aparte en
 ## Las pistas
 
 La dificultad, el nombre y las conexiones salen del plano de referencia
-`resources/3MAPA_compressed.pdf`; la geometría procede de vías de
+`resources/Formas/3MAPA_compressed.pdf`; la geometría procede de vías de
 OpenStreetMap contrastadas con el relieve. Las pistas siguen el mismo código
 visual que el plano:
 
@@ -134,7 +147,7 @@ Cada aspecto del mapa tiene un proceso reproducible:
   (en 2.0, una ventana de 400 × 400 muestras; en Prado, 174 × 174) y
   **Copernicus DEM GLO-30** para bordes y horizonte.
 - **Corrección de alturas:** `tools/height_reference.py` alinea la imagen
-  `resources/Height_map_gondola.png` con ocho estaciones de remonte y lee su
+  `resources/Formas/Height_map_gondola.png` con ocho estaciones de remonte y lee su
   escala de color. Aplica el 40 % de la diferencia suavizada y calibrada
   respecto al DTM, acotada a ±4 m, para corregir pendientes amplias.
 - **Conversión a Jibbers:** las alturas se normalizan a 16 bits con el rango
@@ -177,7 +190,7 @@ pistas se ven y se sienten más bajas que la nieve que las rodea.
 ### Edificios
 
 Los edificios son aproximaciones paramétricas a partir de las fotografías de
-referencia `resources/Hotel_vista_*.png` y `resources/Vista_*.png`:
+referencia `resources/Fotos/Hotel_vista_*.png` y `resources/Fotos/Vista_*.png`:
 
 - **Prado 1.8** conserva seis edificios: refugio de Bajo Cero con terraza,
   chalet, torre de 30,5 m y ala larga del hotel, pabellón de la plaza y nave de
@@ -222,10 +235,11 @@ Para rodear el dominio esquiable con la montaña real:
 - La cordillera ocupa 167.872 triángulos en 9 lotes y usa
   `disable-distance-culling`; se desactiva `allow-background-mountains` para no
   duplicar montañas de fondo.
-- Los afloramientos rocosos se generan donde la pendiente supera 39°, la zona
+- En 2.0 los afloramientos rocosos se generan donde la pendiente supera 39°, la zona
   está a más de 58 m de la nieve pisada y el grupo tiene al menos 20 muestras
   conectadas. En 2.0 hay 68 grupos (103.394 triángulos en 13 lotes), elevados
   entre 1,3 y 3,05 m sobre el terreno, que emergen de la nieve como crestas.
+- En 2.1 el umbral baja a 36° y cuatro muestras conectadas. Se elimina el margen de 58 m y se excluyen los triángulos sobre nieve pisada.
 - Rocas y cordillera son **solo visuales**; la física del esquiador sigue
   apoyada en el terreno.
 
@@ -260,6 +274,7 @@ detallados están en [`docs/REVISION-INTERNA.md`](docs/REVISION-INTERNA.md).
 tools/                  generadores, configuraciones y validadores
   build_base.py         orquestador principal: terreno, pistas, nieve y mapa
   sector.py             geometría de terreno, remontes y nivelación de pistas
+  december.py / valle21.json  correcciones y saltos de diciembre
   valle.py / valle20.json   ampliación a todo Valle Nevado
   height_reference.py   calibración de pendientes con imagen de alturas
   snowpark.py           saltos y rieles del snowpark
@@ -292,10 +307,11 @@ importación/exportación.
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-# Valle Nevado 2.0: descarga la ventana GEM-15 si falta y genera el mapa
+# Valle Nevado 2.1: descarga la ventana GEM-15 si falta y genera el mapa
 .venv/bin/python tools/fetch_valle.py
-.venv/bin/python tools/build_base.py --config tools/valle20.json
-.venv/bin/python tools/validate_jbrmap.py output/valle-2.0/valle-nevado-20.jbrmap
+.venv/bin/python tools/build_base.py --config tools/valle21.json
+.venv/bin/python tools/validate_jbrmap.py output/valle-2.1/valle-nevado-21.jbrmap
+.venv/bin/python tools/review_december.py
 
 # Vistas de relieve en Blender
 blender --background --factory-startup --python "$PWD/tools/relief_review.py"
@@ -310,7 +326,7 @@ Para generar la base 1.1 y las versiones 1.2–1.8 se usa `tools/config.json` o
 dependencias de datos están documentadas en
 [Créditos, datos y licencias](#créditos-datos-y-licencias).
 
-**Unity:** `./abrir-unity.sh` abre directamente **Valle Nevado 2.0** y genera su
+**Unity:** `./abrir-unity.sh` abre directamente **Valle Nevado 2.1** y genera su
 escena la primera vez si falta; las demás versiones se importan desde **Jibbers
 → Valle Nevado → Importar…**. Los argumentos adicionales se pasan a Unity y el
 modo sin interfaz conserva `-projectPath`. Definir `VN_CHECK_EXPORT_DIR` hace
@@ -329,7 +345,7 @@ en [`docs/REVISION-INTERNA.md`](docs/REVISION-INTERNA.md).
 - **OpenStreetMap** — © OpenStreetMap contributors, ODbL 1.0. El extracto ya
   procesado está en `data/processed/osm_valle_nevado.json`; se regenera desde
   el PBF de Geofabrik con `tools/extract_osm.py`.
-- **Plano de pistas** — `resources/3MAPA_compressed.pdf` es la referencia local
+- **Plano de pistas** — `resources/Formas/3MAPA_compressed.pdf` es la referencia local
   de nombres, dificultades y enlaces; no se distribuye en git.
 - **Jibbers Map Tools 0.5.0** — MIT; copia vendorizada en
   `UnityProject/Packages/fun.jibbers.map-tools/` con su propia licencia.

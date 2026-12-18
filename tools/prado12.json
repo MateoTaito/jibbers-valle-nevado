@@ -14,7 +14,7 @@
     "piste_cut_m": 0.60,
     "off_piste_raise_m": 0.75,
     "piste_transition_m": 5.0,
-    "reference": "resources/Correction_references_0.png",
+    "reference": "resources/Correcciones/c_old/Correction_references_0.png",
     "height_reference": {
       "image": "Height_map_gondola.png",
       "legend": "Height_color_reference_gondola.png",

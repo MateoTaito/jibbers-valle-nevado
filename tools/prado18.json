@@ -42,7 +42,7 @@
       }
     ],
     "piste_markings": {
-      "reference": "resources/3MAPA_compressed.pdf",
+      "reference": "resources/Formas/3MAPA_compressed.pdf",
       "spacing_m": 10,
       "pole_height_m": 1.60,
       "pole_diameter_m": 0.055,

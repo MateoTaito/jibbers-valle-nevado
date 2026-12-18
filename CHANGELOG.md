@@ -2,8 +2,16 @@
 
 Cambios del mapa y del proyecto. Las versiones del mapa siguen el campo
 `mod_version` alcanzado por la salida en `output/` (`tools/config.json` =
-1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3; `tools/prado14.json` = 1.4; `tools/prado15.json` = 1.5; `tools/prado16.json` = 1.6; `tools/prado17.json` = 1.7; `tools/prado18.json` = 1.8; `tools/valle20.json` = 2.0). La versión de formato
+1.1; `tools/prado12.json` = 1.2; `tools/prado13.json` = 1.3; `tools/prado14.json` = 1.4; `tools/prado15.json` = 1.5; `tools/prado16.json` = 1.6; `tools/prado17.json` = 1.7; `tools/prado18.json` = 1.8; `tools/valle20.json` = 2.0; `tools/valle21.json` = 2.1). La versión de formato
 (`version: 0.5` de Jibbers Map Tools) es independiente.
+
+## 2.1 — 2026-12-18
+
+- Incorporadas las 14 capturas de `resources/Correcciones/c_1218`: cambios de nieve pisada, embarque de Vaivén, refugio Bajo Cero y arrastre Andes con salida propia.
+- Medio tubo de Camino Bajo con cuatro labios y 42 saltos laterales en 38 pistas.
+- Escala doble en los edificios, tres residencias y tres refugios adicionales. El hotel pasa de tres a seis edificios.
+- Afloramientos en laderas cercanas a las pistas, sin colisión propia.
+- Nuevo cotejo gráfico de la máscara final, rutas de recursos actualizadas y escena 2.1 predeterminada en `abrir-unity.sh`.
 
 ## 2.0 — 2026-12-17
 
@@ -46,12 +54,12 @@ Cambios del mapa y del proyecto. Las versiones del mapa siguen el campo
 ## 1.8 — 2026-12-17
 
 - Se redimensionaron seis edificios y se retiraron el anexo y la cabaña independientes de Bajo Cero y el anexo de la plaza. El refugio tiene techo oscuro y colisión en la terraza. El hotel tiene una torre más alta con pisos horizontales, ala larga y balcón elevado. Se quitó la pantalla del mapa de la Plaza de la Góndola, incluido su material emisivo.
-- 15 carteles de doble cara para los 15 tramos de las 12 pistas locales, según `resources/3MAPA_compressed.pdf`. 1.475 balizas de bambú sobre ambos bordes, con una separación mediana de 9,98 m y aperturas para cruces, remontes y parque. [Vistas de revisión](output/prado-1.8/edificios.png) y [plano de señalización](output/prado-1.8/pistas.png).
+- 15 carteles de doble cara para los 15 tramos de las 12 pistas locales, según `resources/Formas/3MAPA_compressed.pdf`. 1.475 balizas de bambú sobre ambos bordes, con una separación mediana de 9,98 m y aperturas para cruces, remontes y parque. [Vistas de revisión](output/prado-1.8/edificios.png) y [plano de señalización](output/prado-1.8/pistas.png).
 - Escena y recursos propios de 1.8. Mapa y reexportación Unity validados: 90 objetos propios, 181 partes, 11 colisiones, 74 mallas y 34 texturas. Se conservaron los píxeles de las 34 texturas al reexportar. El relieve, las máscaras, los objetos de catálogo y las siete salidas coinciden con 1.7.
 
 ## 1.7 — 2026-12-17
 
-- Nueve edificios rediseñados como composiciones aproximadas a partir de las ocho imágenes de referencia `resources/Hotel_vista_*.png` y `resources/Vista_*.png`.
+- Nueve edificios rediseñados como composiciones aproximadas a partir de las ocho imágenes de referencia `resources/Fotos/Hotel_vista_*.png` y `resources/Fotos/Vista_*.png`.
 - **Bajo Cero:** refugio de madera con cubierta de nieve, ventanal mirador, chimeneas, terraza con barandilla, banderines azules y kiosco naranja; anexo bajo y cabaña con porche. **Hotel Vaivén:** torre de 21,5 m con techo inclinado, podio acristalado, franja de escalera y antenas; ala oeste abuhardillada y chalet con balcón, chimenea y ventanal en el hastial. **Plaza de la Góndola:** pabellón con zócalo de escaparates, bay central, pantalla LED emisiva y ala de ventanas pequeñas; nave con portal oscuro, panel naranja y cartel azul; anexo A-frame con balcón y hastial de madera.
 - Generador `tools/buildings_v2.py` (`building_style.generator = 2`): 4 mallas compartidas, 23 texturas PNG procedurales, 27 materiales `Custom/CustomObjectLit`, 133 partes y 13 `BoxCollider`. Bases de 0,38 a 0,71 m bajo la nieve mínima de la huella y muros libres de 1,4 a 14,7 m.
 - La escena 1.7 persiste las texturas como PNG sRGB con `TextureImporter` y conserva mallas, texturas y materiales al reabrir y reexportar. El validador Python comprueba mallas, texturas, materiales, apoyos, colisiones y despejes; el mapa reexportado pasa el validador y la auditoría (9 objetos, 133 partes, 13 colliders, 4 mallas, 23 texturas).
@@ -94,8 +102,8 @@ con Unity 6000.3.12f1 y Map Tools 0.5.0. Pendiente la prueba en juego.
 - DTM GEM-15 v1.1.0 de Google, 15 m (`data/raw/gem15-prado.tif`, entrada
   local no versionada), mezclado con el DEM regional en los bordes.
 - Corrección de pendientes amplias desde la imagen de relieve
-  `resources/Height_map_gondola.png` + leyenda
-  `resources/Height_color_reference_gondola.png`
+  `resources/Formas/Height_map_gondola.png` + leyenda
+  `resources/Formas/Height_color_reference_gondola.png`
   (`tools/height_reference.py`, peso 0.40, calibrada contra el DTM).
 - `grade_multiplier` ×1,20 anclado a 2.950 m, `piste_cut_m` 0,60 m,
   relieve fuera de pista 0,75 m y transición de 5 m.

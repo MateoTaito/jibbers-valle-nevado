@@ -825,6 +825,7 @@ class _Draft:
         self.x, self.z = map(float, spec["center_xz"])
         self.yaw = float(spec.get("yaw", 0.0))
         self.W, self.D = map(float, spec["size_m"])
+        self.factor = spec.get("scale", 1)
         self.wall = float(spec["wall_m"])
         self.roof_h = float(spec["roof_m"])
         self.front_z = int(spec.get("front_z", 1))
@@ -839,6 +840,7 @@ class _Draft:
 
     # --- coordinate helpers -------------------------------------------------
     def _world(self, lx, ly, lz):
+        lx, ly, lz = lx*self.factor, ly*self.factor, lz*self.factor
         a = math.radians(self.yaw)
         c, s = math.cos(a), math.sin(a)
         return (self.x + lx * c + lz * s,
@@ -847,7 +849,7 @@ class _Draft:
 
     def _local_polygon(self, rect):
         """World XZ polygon of a rectangle (cx, cz, sx, sz) in building frame."""
-        cx, cz, sx, sz = rect
+        cx, cz, sx, sz = (v*self.factor for v in rect)
         poly = box(cx - sx / 2, cz - sz / 2, cx + sx / 2, cz + sz / 2)
         poly = affinity.rotate(poly, -self.yaw, origin=(0, 0))
         return affinity.translate(poly, self.x, self.z)
@@ -875,7 +877,7 @@ class _Draft:
             "mesh": mesh_key,
             **vector("local-position", *position),
             **vector("local-rotation", *rotation),
-            **vector("local-scale", *scale),
+            **vector("local-scale", *(v*self.factor for v in scale)),
             "materials-count": 1,
             "materials": {"value-0": dict(mat)},
             "lod-group-index": -1,
@@ -943,7 +945,7 @@ class _Draft:
             **vector("local-rotation", 0.0, self.yaw, 0.0),
             **vector("local-scale", 1.0, 1.0, 1.0),
             "center-x": 0.0, "center-y": 0.0, "center-z": 0.0,
-            **vector("size", sx, height, sz),
+            **vector("size", sx*self.factor, height*self.factor, sz*self.factor),
             "radius": 0.0, "height": 0.0, "direction": 0, "mesh-ref": "",
         })
 
@@ -954,7 +956,7 @@ class _Draft:
         cz = wall_face + fz * depth / 2
         rect = (cx, cz, width, depth)
         poly = self._local_polygon(rect)
-        top = self._polygon_snow_max(poly) - self.base_y + 0.22
+        top = (self._polygon_snow_max(poly) - self.base_y)/self.factor + 0.22
         top = max(top, 0.42)
         # Solid base/deck volume down to the foundation, wood-floored on top.
         self.box("deck_wood", cx, top / 2, cz, width, top, depth)
@@ -983,9 +985,9 @@ class _Draft:
         return {
             "zone": zone, "name": self.name, "kind": self.kind,
             "center_xz": [self.x, self.z], "base_y": self.base_y,
-            "top_y": self.base_y + wall_top,
-            "yaw_deg": self.yaw, "size_m": [self.W, self.D],
-            "wall_height_m": self.wall, "roof_height_m": self.roof_h,
+            "top_y": self.base_y + wall_top*self.factor,
+            "yaw_deg": self.yaw, "size_m": [self.W*self.factor, self.D*self.factor],
+            "wall_height_m": self.wall*self.factor, "roof_height_m": self.roof_h*self.factor,
             "footprint_xz": coords.round(3).tolist(),
             "snow_surface_y": [surface_min, surface_max],
             "parts": len(self.parts), "colliders": len(self.colliders),
@@ -1358,7 +1360,7 @@ def _build_one(terrain, powder, spec, style, materials):
     foundation = float(style.get("foundation_m", 0.4))
     d.base_y = surface_min - foundation
     # The top of every building (wall + roof) must clear the uphill snow.
-    if d.base_y + d.wall + d.roof_h < surface_max + 0.65:
+    if d.base_y + (d.wall + d.roof_h)*d.factor < surface_max + 0.65:
         raise ValueError(f"Building {spec['name']} is too low on the slope")
 
     BUILDERS[kind](d)
